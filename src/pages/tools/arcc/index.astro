@@ -1,0 +1,74 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'ARCC card builder',
+  description: 'Fill in an Agent Responsibility and Collaboration Card in the browser, check it against the fill-in guide, and export it.',
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any (browser)',
+  isAccessibleForFree: true,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  author: { '@type': 'Person', name: 'Martin Schmidt', url: 'https://schmidthappens.de' },
+};
+---
+<Base title="ARCC card builder" description="Fill in an Agent Responsibility and Collaboration Card in your browser, check it for gaps, and export it as text, Markdown, a link or a printout." og="arcc" jsonLd={jsonLd}>
+<header class="page-head builder-head">
+  <p class="kicker"><a href="/projects/#arcc">Projects</a> / ARCC toolbox</p>
+  <h1>ARCC card <em>builder</em></h1>
+  <p class="lede">Write the card for one agent: who it answers to, what it does, how much it may decide alone, and who it works with. The checks on the right follow the <a href="https://github.com/schmidthappens/ai-agentic-architecture/blob/main/arcc/fill-in-guide.md">fill-in guide</a>. New to the card? <a href="/articles/arcc/">Read the article first</a>.</p>
+  <p class="fine privacy-note"><Icon name="shield" size={16} />Your card stays in this browser. Nothing is sent anywhere; a share link carries the card in the part of the URL that browsers never send to a server.</p>
+  <a class="btn secondary jump no-print" href="#card-preview">Jump to the card and checks <span class="arrow" aria-hidden="true"></span></a>
+</header>
+
+<div class="builder">
+  <form id="arcc-editor" class="editor no-print" aria-label="Card editor" onsubmit="return false">
+    <p class="fine">Loading the editor…</p>
+  </form>
+
+  <div class="preview" id="card-preview">
+    <div class="preview-sticky">
+      <div class="pair flip" id="flip" aria-live="off">
+        <button type="button" id="flipbtn" class="swoosh no-print" aria-pressed="false" aria-controls="flip"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12.95 43 A22 22 0 1 1 51.05 43"/><path d="M58.2 41.2 L50 45 L49.2 36"/></svg><span class="hint">turn over</span></button>
+      </div>
+
+      <div class="actions-row no-print" role="group" aria-label="Export">
+        <button type="button" class="btn primary" id="act-print"><Icon name="check-square" size={18} />Print</button>
+        <button type="button" class="btn ghost" id="act-text">Copy as text card</button>
+        <button type="button" class="btn ghost" id="act-md">Copy Markdown</button>
+        <button type="button" class="btn ghost" id="act-dl">Download .md</button>
+        <button type="button" class="btn ghost" id="act-link">Copy share link</button>
+      </div>
+      <p class="status no-print" id="arcc-status" role="status" aria-live="polite"></p>
+
+      <section class="checks panel no-print" aria-labelledby="checks-h">
+        <div class="checks-top"><h2 id="checks-h">Checks</h2><span class="badge" id="arcc-score"></span></div>
+        <ul id="arcc-checks"></ul>
+        <p class="fine">The checks find gaps in form, not flaws in design. Those show up when you play a story through with the cards of everyone involved.</p>
+      </section>
+
+      <div class="start-over no-print">
+        <button type="button" class="btn ghost" id="act-example">Load the example</button>
+        <button type="button" class="btn ghost" id="act-clear">Start a new card</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="levels no-print" aria-labelledby="levels-h">
+  <div class="sec-title"><h2 id="levels-h">The four autonomy levels</h2></div>
+  <div class="lvgrid">
+    <div><span class="lv">SUGGEST</span><p>The agent proposes; a human decides and carries it out.</p></div>
+    <div><span class="lv approve">APPROVE</span><p>The agent acts only after a human approves. Name the approver.</p></div>
+    <div><span class="lv">NOTIFY</span><p>The agent acts, then informs a human who can intervene.</p></div>
+    <div><span class="lv auto">AUTO</span><p>The agent acts without routine human involvement; actions are logged.</p></div>
+  </div>
+  <p class="fine">ARCC v0.2, a draft. Card format licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</section>
+
+<script>
+  import '../../../scripts/arcc-ui';
+</script>
+</Base>

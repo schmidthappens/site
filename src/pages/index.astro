@@ -7,10 +7,34 @@ import { experience } from '../data/experience';
 import { projects } from '../data/projects';
 import { focus } from '../data/focus';
 import { Picture } from 'astro:assets';
-import portrait from '../assets/portrait.jpg';
+import portrait from '../assets/portrait-round.jpg';
+import { conifers, circuitTrees } from '../lib/forest';
 
 const featured = articles.find((a) => a.featured) ?? articles[0];
 const recent = experience.slice(0, 4);
+
+// hero rings: growth rings that double as circuit traces
+const C = 200;
+const polar = (r: number, deg: number) => {
+  const a = ((deg - 90) * Math.PI) / 180;
+  return [+(C + r * Math.cos(a)).toFixed(1), +(C + r * Math.sin(a)).toFixed(1)];
+};
+const pads = [18, 74, 131, 196, 248, 305].map((deg, i) => {
+  const [x1, y1] = polar(166, deg);
+  const [x2, y2] = polar(182 + (i % 2) * 6, deg);
+  const [x3, y3] = polar(182 + (i % 2) * 6, deg + (i % 2 ? 9 : -9));
+  return { d: `M${x1} ${y1}L${x2} ${y2}L${x3} ${y3}`, x: x3, y: y3 };
+});
+const leaves = [42, 162, 284].map((deg) => {
+  const [x, y] = polar(198, deg);
+  return { x, y, deg };
+});
+
+// closing forest
+const forestBack = conifers(7, 26, 196, 80, 150);
+const forestMid = conifers(19, 20, 214, 60, 115);
+const forestFront = conifers(31, 30, 232, 34, 74);
+const circuits = circuitTrees(5, [170, 520, 905, 1090], 214);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -35,19 +59,29 @@ const jsonLd = {
       <a class="btn ghost" href="/cv/">CV</a>
     </div>
   </div>
-  <aside class="panel now-card" aria-label="Currently">
-    <figure class="portrait">
-      <Picture src={portrait} formats={['avif', 'webp']} width={1040} height={1040} widths={[480, 760, 1040]} sizes="(max-width: 980px) 92vw, 440px" alt="Portrait of Martin Schmidt" loading="eager" fetchpriority="high" />
-    </figure>
-    <p class="top">Currently</p>
-    <div class="row"><b>Role</b><span>{site.role} at {site.employer}</span></div>
-    <div class="row"><b>Writing</b><a href={`/articles/${featured.slug}/`}>{featured.title}</a></div>
-    <div class="row"><b>Building</b><a href="/tools/arcc/">The ARCC card builder</a></div>
-    <div class="row"><b>Based in</b><span>{site.city}, Germany</span></div>
-  </aside>
+  <div class="halo">
+    <svg class="rings" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <g class="ra"><circle cx="200" cy="200" r="146" /></g>
+      <g class="rb">
+        <circle cx="200" cy="200" r="166" pathLength="100" />
+        {pads.map((p) => <><path class="trace" d={p.d} /><circle class="pad" cx={p.x} cy={p.y} r="3.6" /></>)}
+      </g>
+      <g class="rc">
+        <circle cx="200" cy="200" r="198" />
+        {leaves.map((l) => <path class="leaf" d="M0 0C6-7 16-7 22 0C16 7 6 7 0 0Z" transform={`translate(${l.x} ${l.y}) rotate(${l.deg})`} />)}
+      </g>
+    </svg>
+    <Picture class="face" src={portrait} formats={['avif', 'webp']} width={640} height={640} widths={[320, 480, 640]} sizes="(max-width: 860px) 200px, 290px" alt="Portrait of Martin Schmidt" loading="eager" fetchpriority="high" />
+  </div>
+  <dl class="now-strip" aria-label="Currently">
+    <div><dt>Role</dt><dd>{site.role} at {site.employer}</dd></div>
+    <div><dt>Writing</dt><dd><a href={`/articles/${featured.slug}/`}>{featured.title}</a></dd></div>
+    <div><dt>Building</dt><dd><a href="/tools/arcc/">The ARCC card builder</a></dd></div>
+    <div><dt>Based in</dt><dd>{site.city}, Germany</dd></div>
+  </dl>
 </header>
 
-<section aria-labelledby="focus-h">
+<section class="home-sec" aria-labelledby="focus-h">
   <div class="sec-title"><h2 id="focus-h"><span class="no">01</span>What I work on</h2></div>
   <div class="focus">
     {focus.map((f) => (
@@ -60,7 +94,7 @@ const jsonLd = {
   </div>
 </section>
 
-<section aria-labelledby="writing-h">
+<section class="home-sec" aria-labelledby="writing-h">
   <div class="sec-title"><h2 id="writing-h"><span class="no">02</span>Writing</h2><a href="/writing/">All writing <span class="arrow" aria-hidden="true"></span></a></div>
   <a class="panel feature" href={`/articles/${featured.slug}/`}>
     <div>
@@ -86,7 +120,7 @@ const jsonLd = {
   </a>
 </section>
 
-<section aria-labelledby="projects-h">
+<section class="home-sec" aria-labelledby="projects-h">
   <div class="sec-title"><h2 id="projects-h"><span class="no">03</span>Projects and tools</h2><a href="/projects/">All projects <span class="arrow" aria-hidden="true"></span></a></div>
   <div class="projects">
     {projects.map((p) => (
@@ -101,7 +135,7 @@ const jsonLd = {
   </div>
 </section>
 
-<section aria-labelledby="exp-h">
+<section class="home-sec" aria-labelledby="exp-h">
   <div class="sec-title"><h2 id="exp-h"><span class="no">04</span>Experience</h2><a href="/cv/">Full CV <span class="arrow" aria-hidden="true"></span></a></div>
   <ol class="exp">
     {recent.map((r) => (
@@ -114,11 +148,21 @@ const jsonLd = {
   </ol>
 </section>
 
-<section class="closing" aria-label="Get in touch">
+<section class="closing-wrap" aria-label="Get in touch">
+<svg class="forest" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <path class="f-back" d={forestBack} />
+  <path class="f-mid" d={forestMid} />
+  <g class="f-circ">
+    {circuits.map((t) => <><path d={t.trunk} />{t.nodes.map((n) => <circle cx={n.x} cy={n.y} r="3.4" />)}</>)}
+  </g>
+  <path class="f-front" d={forestFront} />
+</svg>
+<div class="closing">
   <p>Working on agents, identity or platforms? <em>I am happy to compare notes.</em></p>
   <div class="cta">
     {site.linkedin && <a class="btn primary" href={site.linkedin}>LinkedIn</a>}
     <a class={`btn ${site.linkedin ? 'ghost' : 'primary'}`} href={site.github}>GitHub</a>
   </div>
+</div>
 </section>
 </Base>

@@ -27,5 +27,5 @@ Martin Schmidt's personal website: about, focus, experience, writing. Astro (sta
 
 ## Sources
 
-- The ARCC article mirrors the claude.ai artifact THnQ (https://claude.ai/artifact/THnQ38rZomE7bSQHJTUiZY), version 1796302755-12bc. Edit here from now on.
+- The ARCC article mirrors the claude.ai artifact THnQ (https://claude.ai/artifact/THnQ38rZomE7bSQHJTUiZY), version 1796307005-56ce. Edit here from now on; the artifact is no longer kept in sync.
 - ARCC toolbox: github.com/schmidthappens/ai-agentic-architecture (`arcc/`).

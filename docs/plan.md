@@ -29,38 +29,38 @@ Read: lethain.com (Will Larson), architectelevator.com (Gregor Hohpe), brittanyc
 ## Phases
 
 ### 1. Brand assets from the inputs
-- [ ] Trace the B3-02 "Chromatic Flow" mark from the v2.1 board into a clean vector (potrace per colour layer), replacing the hand-drawn approximation.
-- [ ] Logo lockup in the nav, favicon (SVG, light and dark), PNG favicons, Apple touch icon.
-- [ ] Use the design system's own icon set (`design/system/icons`) on the site.
-- [ ] Trace the SF-B3-02 Factory master as a vector for the Software Factory project card (spec: tracing from the reference is the sanctioned way to get a vector master).
-- [ ] Open Graph image (1200 × 630) for link previews, per page type.
+- [x] Trace the B3-02 "Chromatic Flow" mark from the v2.1 board into a clean vector (potrace per colour layer), replacing the hand-drawn approximation.
+- [x] Logo lockup in the nav, favicon (SVG, light and dark), PNG favicons, Apple touch icon.
+- [x] Use the design system's own icon set (`design/system/icons`) on the site.
+- [x] Trace the SF-B3-02 Factory master as a vector for the Software Factory project card (spec: tracing from the reference is the sanctioned way to get a vector master).
+- [x] Open Graph image (1200 × 630) for link previews, per page type.
 
 ### 2. Align with design system v2.2 and extend it where the web needs more
-- [ ] Tokens: adopt `--sh-*` names, add Moss and Mist, radii 8/14/22, soft shadow, 4 px spacing.
-- [ ] Components: primary, secondary, ghost buttons (14 px radius, not pills); cards (22 px radius, raised cream, soft shadow); status badges (Sage/Mist).
-- [ ] Extension document (`design/EXTENSIONS.md`, proposal v2.3): dark theme tokens, light-mode text highlight (copper, because Amber fails contrast on cream), web components (section label, timeline, article card, ARCC index card, sketch diagrams), logo usage on dark ground.
+- [x] Tokens: adopt `--sh-*` names, add Moss and Mist, radii 8/14/22, soft shadow, 4 px spacing.
+- [x] Components: primary, secondary, ghost buttons (14 px radius, not pills); cards (22 px radius, raised cream, soft shadow); status badges (Sage/Mist).
+- [x] Extension document (`design/EXTENSIONS.md`, proposal v2.3): dark theme tokens, light-mode text highlight (copper, because Amber fails contrast on cream), web components (section label, timeline, article card, ARCC index card, sketch diagrams), logo usage on dark ground.
 
 ### 3. Information architecture and content
-- [ ] Home: positioning line, featured writing, focus areas, selected projects, experience timeline, quiet contact line.
-- [ ] Writing index (`/writing/`) with dates, one-line hooks, reading time, and RSS feed.
-- [ ] Projects: ARCC toolbox and the Software Factory, as cards with status. Both marked `[?]` for Martin to confirm what may be public.
-- [ ] ARCC gets a signature-idea landing via the article; article gets date, reading time, back link, "more writing".
-- [ ] CV page (`/cv/`) that prints cleanly to PDF (print stylesheet), linked from the timeline.
-- [ ] Colophon in the footer.
+- [x] Home: positioning line, featured writing, focus areas, selected projects, experience timeline, quiet contact line.
+- [x] Writing index (`/writing/`) with dates, one-line hooks, reading time, and RSS feed.
+- [~] Projects: ARCC toolbox and the Software Factory, as cards with status. Both marked `[?]` for Martin to confirm what may be public.
+- [x] ARCC gets a signature-idea landing via the article; article gets date, reading time, back link, "more writing".
+- [x] CV page (`/cv/`) that prints cleanly to PDF (print stylesheet), linked from the timeline.
+- [x] Colophon in the footer.
 - [?] Personal paragraph, LinkedIn URL, photo, contact email: only Martin can supply these.
 
 ### 4. Professional polish
-- [ ] Meta description, canonical, Open Graph and Twitter tags on every page.
-- [ ] JSON-LD (`Person` on home, `Article` on articles).
-- [ ] Sitemap, robots.txt, RSS, 404 page.
-- [ ] Accessibility: skip link, focus styles, reduced motion, contrast in both themes, alt texts.
-- [ ] Performance: static, self-hosted fonts, no tracking, small JS.
+- [x] Meta description, canonical, Open Graph and Twitter tags on every page.
+- [x] JSON-LD (`Person` on home, `Article` on articles).
+- [x] Sitemap, robots.txt, RSS, 404 page.
+- [x] Accessibility: skip link, focus styles, reduced motion, contrast in both themes, alt texts.
+- [x] Performance: static, self-hosted fonts, no tracking, small JS.
 
 ### 5. Quality
-- [ ] Build passes; internal links checked.
-- [ ] Screenshots of every page in light and dark at desktop and phone width.
-- [ ] Lighthouse run (performance, accessibility, best practices, SEO).
-- [ ] Docs: `AGENTS.md`, this plan, open questions for Martin.
+- [x] Build passes; internal links checked.
+- [x] Screenshots of every page in light and dark at desktop and phone width.
+- [x] Lighthouse run (performance, accessibility, best practices, SEO).
+- [x] Docs: `AGENTS.md`, this plan, open questions for Martin.
 
 ## Not in scope now
 
@@ -69,3 +69,9 @@ Contact form, talks page, newsletter, analytics, comments, a second language. Go
 ## Open questions for Martin
 
 Collected in `docs/open-questions.md` as they come up.
+
+## Result of the run (2026-12-03)
+
+- Lighthouse (mobile): accessibility, best practices and SEO at 100 on home, article and colophon after fixes. No horizontal overflow at 390 px on any page.
+- Projects are built but marked `[~]`: Martin must confirm what may be public.
+- The Factory vector is a draft trace (see `design/EXTENSIONS.md`, open points).

@@ -1,6 +1,6 @@
 # schmidthappens.de
 
-Martin Schmidt's personal website: about, focus, experience, writing. Astro (static) with MDX, deployed to GitHub Pages under the custom domain schmidthappens.de.
+Martin Schmidt's personal website: home, writing, projects, CV, colophon. Astro (static) with MDX, deployed to GitHub Pages under the custom domain schmidthappens.de.
 
 ## Rules
 
@@ -9,17 +9,19 @@ Martin Schmidt's personal website: about, focus, experience, writing. Astro (sta
 - Do not invent personal facts (address, contact, CV entries). Mark gaps as TODO.
 - Imprint and privacy pages contain TODOs and must be completed before the site goes live.
 - Repo is private for now; the deploy workflow is manual only until the repo is public.
-- Commits: conventional commits (`feat:`, `fix:`, `docs:`), no ticket ids.
+- Commits: conventional commits (`feat:`, `fix:`, `docs:`), no ticket id## Structure
 
-## Structure
+- Design: `design/system/` is design system v2.2 (do not edit; it is Martin's download). `design/EXTENSIONS.md` lists what the site adds (dark theme, copper highlight, web components), proposed as v2.3. Brand marks are traced from the boards in `design/sources/` (`design/tools/README.md`). The SF-B3-02 Factory is a locked master: scale only, never recolour or redraw.
+- `src/styles/global.css`: tokens and all components. Light = cream with copper highlight; dark = night green with amber highlight. Default follows the OS; the top-bar button stores the choice in `localStorage.theme`.
+- `src/layouts/Base.astro`: page frame (top bar, optional in-page nav, footer), SEO/Open Graph/JSON-LD head, inline script (theme, card flip, copy button, sketch animation).
+- Components: `Mark.astro` (B3-02), `Factory.astro` (SF-B3-02), `Icon.astro` (icons from `design/system/icons`), `ProjectArt.astro`.
+- Data: `src/data/site.ts` (site info, positioning, main nav, articles), `experience.ts`, `skills.ts` (draft), `projects.ts`, `focus.ts`.
+- Pages: `/` home, `/writing/`, `/articles/<slug>/`, `/projects/`, `/cv/` (prints to PDF), `/colophon/` (design system showcase), `/404`, `/rss.xml`, `/imprint/`, `/privacy/`.
+- New article: add a page under `src/pages/articles/`, an entry in `articles`, and an Open Graph card in `design/tools/og.mjs` (`node design/tools/og.mjs` writes `public/og/*.png`).
+- `public/`: favicons, `og/`, `robots.txt`, `CNAME`.
+- Plan and open questions: `docs/plan.md`, `docs/open-questions.md`.
 
-- `src/styles/global.css`: design tokens and all components (schmidthappens kit v2.1: Forest, Pine, Sage, Bernstein, Cream; Newsreader + Inter, self-hosted via Fontsource, no Google Fonts requests). Light theme = cream (as in the schmidthappens factory dashboard), dark theme = night green. Default follows the OS; the nav button stores the choice in `localStorage.theme`.
-- Home is a one-page CV (numbered sections, label column left), deliberately different from the article layout.
-- `src/layouts/Base.astro`: page frame, section nav, footer, sketch filters and the small inline script (sketch animation, card flip, copy button).
-- `src/pages/index.astro`: home. Data in `src/data/site.ts` (site info, article list), `src/data/experience.ts` (CV) and `src/data/skills.ts` (draft, to be confirmed by Martin).
-- `src/pages/articles/<slug>.astro`: one page per article; add each to `articles` in `src/data/site.ts`. New articles may be `.mdx`.
-- `src/pages/imprint.astro`, `src/pages/privacy.astro`: legal pages.
-- `public/CNAME`: custom domain.
+n.
 
 ## Commands
 

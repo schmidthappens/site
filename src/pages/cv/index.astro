@@ -51,21 +51,6 @@ import portrait from '../../assets/portrait-head.jpg';
   </div>
 </section>
 
-<section class="cv" aria-labelledby="edu-h">
-  <header><h2 id="edu-h">Education</h2></header>
-  <div class="body">
-    <ol class="timeline">
-      {education.map((e) => (
-        <li>
-          <span class="when">{e.when}</span>
-          <span class="pin" aria-hidden="true"></span>
-          <div class="what"><h3>{e.title}</h3><span class="org">{e.org}</span><p>{e.text}</p></div>
-        </li>
-      ))}
-    </ol>
-  </div>
-</section>
-
 <section class="cv" aria-labelledby="skills-h">
   <header><h2 id="skills-h">Skills</h2></header>
   <div class="body skills">
@@ -73,16 +58,15 @@ import portrait from '../../assets/portrait-head.jpg';
   </div>
 </section>
 
-<section class="cv" aria-labelledby="cert-h">
-  <header><h2 id="cert-h">Certifications</h2></header>
+<section class="cv" aria-labelledby="edu-h">
+  <header><h2 id="edu-h">Background</h2></header>
   <div class="body">
-    <ul class="plain">{certifications.map((c) => <li>{c}</li>)}</ul>
+    <ul class="plain">
+      <li>{education}</li>
+      {certifications.map((c) => <li>{c}</li>)}
+      <li>Languages: {languages.join(', ')}</li>
+    </ul>
   </div>
-</section>
-
-<section class="cv" aria-labelledby="lang-h">
-  <header><h2 id="lang-h">Languages</h2></header>
-  <div class="body"><p>{languages.join(' · ')}</p></div>
 </section>
 
 <section class="cv" aria-labelledby="pub-h">

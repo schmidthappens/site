@@ -1,5 +1,6 @@
 // Sources: Martin's LinkedIn experience section and his 2025 CV (both 2026-12-03). Newest first.
 // Titles and dates follow LinkedIn; descriptions add detail from the 2025 CV.
+// Kept to roles that matter today: student jobs and an overlapping research post were dropped on purpose.
 export type Role = { when: string; role: string; org: string; text?: string; now?: boolean };
 
 export const experience: Role[] = [
@@ -26,21 +27,18 @@ export const experience: Role[] = [
     when: 'Jun 2016 – Oct 2019',
     role: 'Software Architect / IT Consultant',
     org: 'itemis AG, Berlin',
-    text: 'Lead software architect and agile coach for international teams. Modernized large legacy systems (more than 1.4 million lines of code) and led architecture work across distributed teams of 25+ developers. Coaching on test-driven development, agile testing and architecture patterns. Transformation chains in the automotive industry (AUTOSAR).',
+    text: 'Lead software architect and agile coach for international teams. Modernized large legacy systems (more than 1.4 million lines of code) and led architecture work across distributed teams of 25+ developers. Coaching on test-driven development and architecture patterns, mostly for automotive clients.',
   },
   {
     when: 'Jul 2013 – May 2016',
     role: 'Research Assistant, PhD student',
     org: 'Humboldt-Universität zu Berlin',
-    text: 'Research on the coupled evolution of domain-specific languages. Built language toolchains with Xtext and EMF and taught computer science courses.',
+    text: 'Research on how domain-specific languages and the models built with them evolve together. Taught computer science courses.',
   },
-  { when: 'Jan 2012 – Jun 2013', role: 'Research Assistant, PhD student', org: 'Beuth Hochschule für Technik Berlin' },
   {
     when: 'Nov 2011 – May 2013',
     role: 'CEO',
     org: 'Qyotta GmbH',
     text: 'Founded and ran a small software consultancy of six to ten people: project acquisition, architecture and team coaching.',
   },
-  { when: 'Feb 2011 – Dec 2011', role: 'Student Research Assistant', org: 'Graduiertenkolleg METRIK, Humboldt-Universität zu Berlin' },
-  { when: 'Apr 2009 – Jan 2011', role: 'Student Research Assistant', org: 'Fraunhofer Institute for Production Systems and Design Technology IPK' },
 ];

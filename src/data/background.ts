@@ -1,24 +1,9 @@
 // Source: Martin's 2025 CV and his own note (2026-12-03).
-export const education = [
-  {
-    when: '2009 – 2011',
-    title: 'Master of Science, Computer Science and Media',
-    org: 'Beuth University of Applied Sciences, Berlin',
-    text: 'Focus: software testing, model-driven development, process design.',
-  },
-  {
-    when: '2006 – 2009',
-    title: 'Bachelor of Science, Computer Science and Media',
-    org: 'Beuth University of Applied Sciences, Berlin',
-    text: 'Focus: software development, usability engineering, computer graphics.',
-  },
-];
+export const education = 'Master of Science, Computer Science and Media, Beuth University of Applied Sciences Berlin, 2011';
 
 export const certifications = [
-  'iSAQB Certified Professional for Software Architecture, Advanced Level (FLEX, IMPROVE, SOFT)',
-  'iSAQB Certified Professional for Software Architecture, Foundation Level',
+  'iSAQB Certified Professional for Software Architecture, Advanced Level',
   'Technical Leadership Masterclass with Patrick Kua',
-  'Working Effectively with Legacy Code, workshop with Michael Feathers',
 ];
 
 export const languages = ['German (native)', 'English (fluent)'];

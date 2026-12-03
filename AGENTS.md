@@ -13,9 +13,10 @@ Martin Schmidt's personal website: about, focus, experience, writing. Astro (sta
 
 ## Structure
 
-- `src/styles/global.css`: design tokens and all components (schmidthappens kit v2.1: Forest, Pine, Sage, Bernstein, Cream; Newsreader + Inter, self-hosted via Fontsource, no Google Fonts requests).
+- `src/styles/global.css`: design tokens and all components (schmidthappens kit v2.1: Forest, Pine, Sage, Bernstein, Cream; Newsreader + Inter, self-hosted via Fontsource, no Google Fonts requests). Light theme = cream (as in the schmidthappens factory dashboard), dark theme = night green. Default follows the OS; the nav button stores the choice in `localStorage.theme`.
+- Home is a one-page CV (numbered sections, label column left), deliberately different from the article layout.
 - `src/layouts/Base.astro`: page frame, section nav, footer, sketch filters and the small inline script (sketch animation, card flip, copy button).
-- `src/pages/index.astro`: home. Data in `src/data/site.ts` (site info, article list) and `src/data/experience.ts` (CV).
+- `src/pages/index.astro`: home. Data in `src/data/site.ts` (site info, article list), `src/data/experience.ts` (CV) and `src/data/skills.ts` (draft, to be confirmed by Martin).
 - `src/pages/articles/<slug>.astro`: one page per article; add each to `articles` in `src/data/site.ts`. New articles may be `.mdx`.
 - `src/pages/imprint.astro`, `src/pages/privacy.astro`: legal pages.
 - `public/CNAME`: custom domain.

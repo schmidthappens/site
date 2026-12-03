@@ -2,82 +2,70 @@
 import Base from '../layouts/Base.astro';
 import { site, articles } from '../data/site';
 import { experience } from '../data/experience';
+import { skills } from '../data/skills';
 
-const nav: [string, string][] = [['#about', 'About'], ['#focus', 'Focus'], ['#experience', 'Experience'], ['#writing', 'Writing']];
-const focus = [
-  ['Identity and access management', 'Authentication, access control and organizational modeling for a platform in a regulated fintech environment.'],
-  ['Platform modernization', 'Core infrastructure, migrating critical services to AWS, scalability, observability and cost awareness.'],
-  ['Engineering leadership', 'Technical strategy, 1:1s, coaching and clear alignment across teams and seniority levels.'],
-  ['Agentic architecture', 'How agents share responsibilities, autonomy and handoffs with each other and with humans.'],
-];
+const nav: [string, string][] = [['#about', 'About'], ['#skills', 'Skills'], ['#experience', 'Experience'], ['#writing', 'Writing']];
 ---
 <Base title={site.name} description="Martin Schmidt, engineering leader in Berlin: software architecture, platform modernization, identity and access management, and team leadership." nav={nav}>
-<header class="hero">
-  <div class="top"><span>Engineering leadership and architecture</span><span>Berlin</span></div>
+<header class="intro">
   <div>
-    <div class="rule"></div>
-    <h1>Martin <em>Schmidt</em></h1>
-    <p class="lede">Engineering leader. I combine architectural clarity with a people-first mindset, to build resilient systems and sustainable teams.</p>
+    <p class="kicker">Engineering leader in Berlin</p>
+    <h1>Martin Schmidt</h1>
+    <p class="role">Engineering Manager, IAM &amp; Platform Architecture at Europace</p>
+    <p class="lede">I combine architectural clarity with a people-first mindset, to build resilient systems and sustainable teams.</p>
+    <div class="links">
+      <a class="main" href="#writing">Read my writing</a>
+      <a href={site.github}>GitHub</a>
+    </div>
   </div>
-  <div>
-    <div class="stat"><b>15+</b><span>years in software architecture, platform modernization and team leadership</span></div>
-    <div class="stat"><b>7</b><span>years at Europace, from senior engineer to engineering manager</span></div>
-    <div class="stat"><b>1</b><span>company-wide identity and access management platform I lead today</span></div>
-  </div>
+  <svg class="mono" viewBox="0 0 200 200" role="img" aria-label="Monogram MS">
+    <circle class="ring sk" cx="100" cy="100" r="92"/>
+    <text x="100" y="124" text-anchor="middle">MS</text>
+    <circle class="dotm" cx="160" cy="150" r="9"/>
+  </svg>
 </header>
 
-<section id="about">
-  <div class="head">
-    <span class="idx">About</span>
-    <h2>Architectural clarity, <em>people first</em></h2>
-    <p>Engineering leader with over 15 years of experience in software architecture, platform modernization, and technical team leadership.</p>
-  </div>
-  <div class="prose">
+<section class="cv" id="about">
+  <header><span class="no">01</span><h2>About</h2></header>
+  <div class="body">
+    <p class="note">Engineering leader with over 15 years of experience in software architecture, platform modernization, and technical team leadership.</p>
     <p>I'm currently leading the development of a company-wide identity and access management platform at Europace. This includes not only classical IAM, but also the design and implementation of a complex organizational and user management system, powering security, flexibility, and scalability for the broader product landscape.</p>
     <p>I drive technical strategy, lead engineering teams, and support personal growth through 1:1s, coaching, and clear alignment. Previous missions included modernizing core infrastructure, migrating critical services to AWS, and shaping the platform organization itself.</p>
-    <p>I enjoy combining architectural clarity with a people-first mindset, to build resilient systems and sustainable teams.</p>
   </div>
 </section>
 
-<section id="focus">
-  <div class="head">
-    <span class="idx">Focus</span>
-    <h2>What I work on</h2>
-    <p>Where systems and teams meet: platforms other teams build on, and the people who build them.</p>
-  </div>
-  <div class="cards">
-    {focus.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}
-  </div>
-</section>
-
-<section id="experience">
-  <div class="head">
-    <span class="idx">Experience</span>
-    <h2>From research to platform leadership</h2>
-    <p>Research in Berlin, a start-up, consulting for architecture and agile teams, then seven years building and leading the Europace platform.</p>
-  </div>
-  <ol class="timeline">
-    {experience.map((r) => (
-      <li class={r.now ? 'now' : undefined}>
-        <span class="when">{r.when}</span>
-        <span class="pin" aria-hidden="true"></span>
-        <div class="what"><h3>{r.role}</h3><span class="org">{r.org}</span>{r.text && <p>{r.text}</p>}</div>
-      </li>
+<section class="cv" id="skills">
+  <header><span class="no">02</span><h2>Skills</h2></header>
+  <div class="body skills">
+    {skills.map((g) => (
+      <div><h3>{g.title}</h3><ul>{g.items.map((i) => <li>{i}</li>)}</ul></div>
     ))}
-  </ol>
+  </div>
 </section>
 
-<section id="writing">
-  <div class="head">
-    <span class="idx">Writing</span>
-    <h2>Notes from the <em>workbench</em></h2>
-    <p>Tools and ideas I use when designing systems and teams, written up so others can try them.</p>
+<section class="cv" id="experience">
+  <header><span class="no">03</span><h2>Experience</h2></header>
+  <div class="body">
+    <ol class="timeline">
+      {experience.map((r) => (
+        <li class={r.now ? 'now' : undefined}>
+          <span class="when">{r.when}</span>
+          <span class="pin" aria-hidden="true"></span>
+          <div class="what"><h3>{r.role}</h3><span class="org">{r.org}</span>{r.text && <p>{r.text}</p>}</div>
+        </li>
+      ))}
+    </ol>
   </div>
-  <div class="posts">
+</section>
+
+<section class="cv" id="writing">
+  <header><span class="no">04</span><h2>Writing</h2></header>
+  <div class="body posts">
     {articles.map((a) => (
       <a class="post" href={`/articles/${a.slug}/`}>
-        <div><p class="big">{a.title}</p><p class="meta">{a.date}{a.status && ` · ${a.status}`}</p></div>
+        <p class="big">{a.title}</p>
         <p>{a.summary}</p>
+        <p class="meta">{a.date}{a.status && ` · ${a.status}`}</p>
       </a>
     ))}
   </div>

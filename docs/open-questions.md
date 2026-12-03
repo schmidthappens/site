@@ -6,7 +6,7 @@ Collected during the autonomous build on 2026-12-03. Each item says where it sho
 
 1. **LinkedIn URL**: `src/data/site.ts` → `linkedin`. Footer, home closing band and CV show it once set.
 2. **Contact**: do you want an email on the site? Not shown anywhere yet. The imprint needs one in any case.
-3. **Photo**: asked for on 2026-12-03 (portrait 4:5 or square, ≥1200 px, calm background). Goes into the home hero and the CV head once supplied.
+3. **Photo**: done 2026-12-03. Home "Currently" card and CV head (`src/assets/portrait.jpg`, `portrait-head.jpg`; metadata stripped). Swap the files to change it.
 4. **Personal paragraph**: home has no "about me as a person" text yet. A two-line paragraph (what you like outside work, why you write) would make the page warmer.
 5. **Skills**: `src/data/skills.ts` is derived from LinkedIn and the repos. Please confirm or edit.
 6. **Education**: the CV lists research roles, but no degrees. Add them if you want them shown.

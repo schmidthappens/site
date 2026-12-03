@@ -20,6 +20,7 @@ Martin Schmidt's personal website: home, writing, projects, CV, colophon. Astro 
 - New article: add a page under `src/pages/articles/`, an entry in `articles`, and an Open Graph card in `design/tools/og.mjs` (`node design/tools/og.mjs` writes `public/og/*.png`).
 - ARCC card builder: pure logic in `src/scripts/arcc.ts` (checks, text/Markdown export, share-link encoding), DOM in `src/scripts/arcc-ui.ts`. Everything renders via `textContent`, never `innerHTML`; the card lives in `localStorage` (`arcc-card-v1`) or the URL fragment `#c=`. Checks follow the fill-in guide in `schmidthappens/ai-agentic-architecture`; change both together.
 - Page transitions: CSS-only cross-document view transitions at the end of `global.css`, off for reduced motion.
+- Portrait: `src/assets/portrait.jpg` (home, 1600 px square) and `portrait-head.jpg` (CV, tight crop), rendered via `astro:assets` `<Picture>` as AVIF/WebP. Resize with sharp so EXIF is stripped; `public/og/portrait.jpg` is the JSON-LD image.
 - `public/`: favicons, `og/`, `robots.txt`, `CNAME`.
 - Plan and open questions: `docs/plan.md`, `docs/open-questions.md`.
 

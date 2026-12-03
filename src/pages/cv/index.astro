@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import { site, articles, fmtDate } from '../../data/site';
 import { experience } from '../../data/experience';
 import { skills } from '../../data/skills';
+import { education, certifications, languages, outside } from '../../data/background';
 import { Picture } from 'astro:assets';
 import portrait from '../../assets/portrait-head.jpg';
 ---
@@ -16,7 +17,7 @@ import portrait from '../../assets/portrait-head.jpg';
     <p class="cv-contact">
       <span class="print-only">{site.url.replace('https://', '')}</span>
       <a href={site.github}>{site.github.replace('https://', '')}</a>
-      {site.linkedin && <a href={site.linkedin}>{site.linkedin.replace('https://', '')}</a>}
+      {site.linkedin && <a href={site.linkedin}>{site.linkedin.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a>}
     </p>
   </div>
   <div class="cv-side">
@@ -50,11 +51,38 @@ import portrait from '../../assets/portrait-head.jpg';
   </div>
 </section>
 
+<section class="cv" aria-labelledby="edu-h">
+  <header><h2 id="edu-h">Education</h2></header>
+  <div class="body">
+    <ol class="timeline">
+      {education.map((e) => (
+        <li>
+          <span class="when">{e.when}</span>
+          <span class="pin" aria-hidden="true"></span>
+          <div class="what"><h3>{e.title}</h3><span class="org">{e.org}</span><p>{e.text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
 <section class="cv" aria-labelledby="skills-h">
   <header><h2 id="skills-h">Skills</h2></header>
   <div class="body skills">
     {skills.map((g) => <div><h3>{g.title}</h3><ul>{g.items.map((i) => <li>{i}</li>)}</ul></div>)}
   </div>
+</section>
+
+<section class="cv" aria-labelledby="cert-h">
+  <header><h2 id="cert-h">Certifications</h2></header>
+  <div class="body">
+    <ul class="plain">{certifications.map((c) => <li>{c}</li>)}</ul>
+  </div>
+</section>
+
+<section class="cv" aria-labelledby="lang-h">
+  <header><h2 id="lang-h">Languages</h2></header>
+  <div class="body"><p>{languages.join(' · ')}</p></div>
 </section>
 
 <section class="cv" aria-labelledby="pub-h">
@@ -64,6 +92,11 @@ import portrait from '../../assets/portrait-head.jpg';
       {articles.map((a) => <li><a href={`/articles/${a.slug}/`}>{a.title}</a> <span class="muted">· {fmtDate(a.date)}</span></li>)}
     </ul>
   </div>
+</section>
+
+<section class="cv" aria-labelledby="out-h">
+  <header><h2 id="out-h">Outside work</h2></header>
+  <div class="body"><p>{outside.short}</p></div>
 </section>
 
 <script is:inline>document.getElementById('print')?.addEventListener('click',()=>window.print())</script>

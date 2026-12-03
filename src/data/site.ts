@@ -3,8 +3,7 @@ export const site = {
   brand: 'schmidthappens',
   url: 'https://schmidthappens.de',
   github: 'https://github.com/schmidthappens',
-  // TODO(Martin): LinkedIn profile URL. Left empty on purpose; links render only when set.
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/martin-schmidt-8560b354/',
   role: 'Engineering Manager, IAM & Platform Architecture',
   employer: 'Europace',
   city: 'Berlin',

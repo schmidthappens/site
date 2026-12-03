@@ -6,6 +6,7 @@ import { site, articles, fmtDate } from '../data/site';
 import { experience } from '../data/experience';
 import { projects } from '../data/projects';
 import { focus } from '../data/focus';
+import { outside } from '../data/background';
 import { Picture } from 'astro:assets';
 import portrait from '../assets/portrait-round.jpg';
 import { conifers, circuitTrees } from '../lib/forest';
@@ -146,6 +147,11 @@ const jsonLd = {
       </li>
     ))}
   </ol>
+</section>
+
+<section class="home-sec outside" aria-labelledby="out-h">
+  <div class="sec-title"><h2 id="out-h"><span class="no">05</span>Away from the keyboard</h2></div>
+  <p class="big">{outside.long}</p>
 </section>
 
 <section class="closing-wrap" aria-label="Get in touch">

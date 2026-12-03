@@ -508,7 +508,7 @@ a.panel:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 @media print{
   @page{margin:13mm 14mm 14mm}
   body{font-size:9.6pt;line-height:1.42}
-  .cv{grid-template-columns:6.2em 1fr;gap:6px 18px;padding-top:8px}
+  .cv{grid-template-columns:7.6em 1fr;gap:6px 18px;padding-top:8px}
   .cv h2{font-size:13pt}
   .cv .note{font-size:12pt;max-width:none}
   .cv .body{gap:10px}
@@ -601,3 +601,6 @@ a.panel:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 @keyframes rise-circ{from{transform:translateY(120px);opacity:0}}
 @keyframes rise-near{from{transform:translateY(40px)}}
 @media print{.halo,.forest{display:none}}
+/* personal note on home and plain lists on the CV */
+.outside .big{font-family:var(--serif);font-size:clamp(24px,2.8vw,38px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);max-width:32ch;text-wrap:balance}
+ul.plain{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}

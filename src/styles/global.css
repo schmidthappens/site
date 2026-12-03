@@ -539,16 +539,17 @@ a.panel:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 @media print{.cv-head{grid-template-columns:1fr auto}.cv-photo{width:30mm;height:30mm;border-radius:3mm}}
 
 /* ---------- home: tech grows into forest ---------- */
-.halo{position:relative;width:min(100%,440px);aspect-ratio:1;justify-self:center}
+.halo{position:relative;width:min(100%,440px);aspect-ratio:1;justify-self:center;container-type:inline-size}
+.halo .disc{position:absolute;left:12%;top:16.5%;width:76%;height:76%;border-radius:50%;background:radial-gradient(circle at 38% 30%,color-mix(in srgb,var(--sage) 70%,#fff) 0%,var(--sage) 62%,color-mix(in srgb,var(--sage) 82%,var(--m3)) 100%)}
 .halo .rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
-.halo .rings g{transform-box:view-box;transform-origin:50% 50%}
-.halo .ra circle{stroke:var(--m1);stroke-width:1.5}
-.halo .rb>circle{stroke:var(--m2);stroke-width:2.2;stroke-dasharray:22 3 6 3 14 4 3 3 31 5 9 3;stroke-linecap:round}
+.halo .rings g{transform-box:view-box;transform-origin:50% 54.5%}
+.halo .rb>circle{stroke:var(--m2);stroke-width:1.6;stroke-dasharray:74 7 19;stroke-dashoffset:-2;stroke-linecap:round}
 .halo .rb .trace{stroke:var(--m2);stroke-width:1.6;stroke-linejoin:round}
-.halo .rb .pad{fill:var(--bg);stroke:var(--m3);stroke-width:1.6}
-.halo .rc circle{stroke:var(--m3);stroke-width:2.2;stroke-dasharray:.1 9;stroke-linecap:round;opacity:.7}
-.halo .rc .leaf{fill:var(--m2)}
-.halo .face{position:absolute;inset:17%;width:66%;height:66%;border-radius:50%;object-fit:cover;object-position:50% 40%;box-shadow:0 0 0 6px var(--bg),0 18px 40px rgb(13 36 24 / 18%)}
+.halo .rb .pad{fill:var(--bg);stroke:var(--m2);stroke-width:1.6}
+.halo .rb .leaf{fill:var(--m2)}
+.halo .face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateY(-1%) scale(1.02);
+  -webkit-mask-image:radial-gradient(circle 38cqw at 50% 54.5%,#000 99.4%,transparent 100%),linear-gradient(#000 54.5%,transparent 54.5%);
+  mask-image:radial-gradient(circle 38cqw at 50% 54.5%,#000 99.4%,transparent 100%),linear-gradient(#000 54.5%,transparent 54.5%)}
 .now-strip{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 32px;margin:8px 0 0;padding-top:22px;border-top:1px solid var(--line)}
 .now-strip dt{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
 .now-strip dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
@@ -577,11 +578,8 @@ a.panel:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 
 @media(prefers-reduced-motion:no-preference){
   @supports(animation-timeline:scroll()){
-    .halo .ra{animation:turn-cw linear both;animation-timeline:scroll(root);animation-range:0 140vh}
-    .halo .rb{animation:turn-ccw linear both;animation-timeline:scroll(root);animation-range:0 140vh}
-    .halo .rc{animation:turn-cw-far linear both;animation-timeline:scroll(root);animation-range:0 140vh}
-    .halo .face{animation:face-drift linear both;animation-timeline:scroll(root);animation-range:0 100vh}
-    .home-sec::before{animation:grow-line linear both;animation-timeline:view();animation-range:entry 25% exit 55%}
+        .halo .rb{animation:turn-ccw linear both;animation-timeline:scroll(root);animation-range:0 140vh}
+            .home-sec::before{animation:grow-line linear both;animation-timeline:view();animation-range:entry 25% exit 55%}
     .home-sec .sec-title::before{animation:chip-to-leaf linear both;animation-timeline:view();animation-range:entry 80% cover 42%}
     .closing-wrap{view-timeline:--forest}
     .forest .f-back{animation:rise-far linear both;animation-timeline:--forest;animation-range:entry 0% cover 55%}

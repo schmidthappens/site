@@ -9,27 +9,27 @@ import { focus } from '../data/focus';
 import { outside } from '../data/background';
 import { stack } from '../data/stack';
 import { Picture } from 'astro:assets';
-import portrait from '../assets/portrait-round.jpg';
+import portrait from '../assets/portrait-cut.png';
 import { conifers, circuitTrees } from '../lib/forest';
 
 const featured = articles.find((a) => a.featured) ?? articles[0];
 const recent = experience.slice(0, 4);
 
-// hero rings: growth rings that double as circuit traces
-const C = 200;
+// hero: one growth ring that is also a circuit trace, ending in a leaf
+const C = { x: 200, y: 218 };
 const polar = (r: number, deg: number) => {
   const a = ((deg - 90) * Math.PI) / 180;
-  return [+(C + r * Math.cos(a)).toFixed(1), +(C + r * Math.sin(a)).toFixed(1)];
+  return [+(C.x + r * Math.cos(a)).toFixed(1), +(C.y + r * Math.sin(a)).toFixed(1)];
 };
-const pads = [18, 74, 131, 196, 248, 305].map((deg, i) => {
-  const [x1, y1] = polar(166, deg);
-  const [x2, y2] = polar(182 + (i % 2) * 6, deg);
-  const [x3, y3] = polar(182 + (i % 2) * 6, deg + (i % 2 ? 9 : -9));
-  return { d: `M${x1} ${y1}L${x2} ${y2}L${x3} ${y3}`, x: x3, y: y3 };
-});
-const leaves = [42, 162, 284].map((deg) => {
-  const [x, y] = polar(198, deg);
-  return { x, y, deg };
+const [t1x, t1y] = polar(172, 122);
+const [t2x, t2y] = polar(192, 122);
+const [t3x, t3y] = polar(192, 136);
+const trace = `M${t1x} ${t1y}L${t2x} ${t2y}L${t3x} ${t3y}`;
+const leafAt = { x: t3x, y: t3y, deg: 136 - 90 + 35 };
+const pads = [218, 300].map((deg) => {
+  const [x1, y1] = polar(172, deg);
+  const [x2, y2] = polar(186, deg);
+  return { d: `M${x1} ${y1}L${x2} ${y2}`, x: x2, y: y2 };
 });
 
 // closing forest
@@ -62,18 +62,16 @@ const jsonLd = {
     </div>
   </div>
   <div class="halo">
+    <span class="disc" aria-hidden="true"></span>
     <svg class="rings" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-      <g class="ra"><circle cx="200" cy="200" r="146" /></g>
       <g class="rb">
-        <circle cx="200" cy="200" r="166" pathLength="100" />
+        <circle cx={C.x} cy={C.y} r="172" pathLength="100" />
+        <path class="trace" d={trace} />
+        <path class="leaf" d="M0 0C6-8 18-8 26 0C18 8 6 8 0 0Z" transform={`translate(${leafAt.x} ${leafAt.y}) rotate(${leafAt.deg})`} />
         {pads.map((p) => <><path class="trace" d={p.d} /><circle class="pad" cx={p.x} cy={p.y} r="3.6" /></>)}
       </g>
-      <g class="rc">
-        <circle cx="200" cy="200" r="198" />
-        {leaves.map((l) => <path class="leaf" d="M0 0C6-7 16-7 22 0C16 7 6 7 0 0Z" transform={`translate(${l.x} ${l.y}) rotate(${l.deg})`} />)}
-      </g>
     </svg>
-    <Picture class="face" src={portrait} formats={['avif', 'webp']} width={640} height={640} widths={[320, 480, 640]} sizes="(max-width: 860px) 200px, 290px" alt="Portrait of Martin Schmidt" loading="eager" fetchpriority="high" />
+    <Picture class="face" src={portrait} formats={['avif', 'webp']} width={1200} height={1200} widths={[480, 800, 1200]} sizes="(max-width: 860px) 230px, 440px" alt="Portrait of Martin Schmidt" loading="eager" fetchpriority="high" />
   </div>
   <dl class="now-strip" aria-label="Currently">
     <div><dt>Role</dt><dd>{site.role} at {site.employer}</dd></div>

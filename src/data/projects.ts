@@ -22,11 +22,14 @@ export const projects: Project[] = [
     detail: [
       'One card per agent: purpose, owner, responsibilities with an autonomy level each, the tools, systems and data it uses, and who it works with.',
       'Played through a story, card in hand, the cards show gaps before anyone writes code: missing owners, unclear handoffs, too much autonomy in the wrong place.',
-      'The repository holds the definition, a usage guide, a plain-text template and a worked example.',
+      'The repository holds the definition, a usage guide, a plain-text template and a worked example. The card builder on this site checks a card against the fill-in guide and exports it as text, Markdown, a share link or a printout.',
     ],
-    stack: ['Markdown', 'Workshop format', 'CC BY 4.0'],
+    stack: ['Markdown', 'Workshop format', 'TypeScript', 'CC BY 4.0'],
     status: 'Repository goes public with the article',
-    links: [{ href: '/articles/arcc/', label: 'Read the article' }],
+    links: [
+      { href: '/tools/arcc/', label: 'Build a card in your browser' },
+      { href: '/articles/arcc/', label: 'Read the article' },
+    ],
     mark: 'card',
   },
   {

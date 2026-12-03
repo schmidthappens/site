@@ -4,6 +4,8 @@ import Icon from '../../components/Icon.astro';
 import { site, articles, fmtDate } from '../../data/site';
 import { experience } from '../../data/experience';
 import { skills } from '../../data/skills';
+import { Picture } from 'astro:assets';
+import portrait from '../../assets/portrait-head.jpg';
 ---
 <Base title="CV" description="Curriculum vitae of Martin Schmidt: engineering leadership, identity and access management, platform architecture." type="profile">
 <header class="page-head cv-head" style="max-width:none">
@@ -17,8 +19,11 @@ import { skills } from '../../data/skills';
       {site.linkedin && <a href={site.linkedin}>{site.linkedin.replace('https://', '')}</a>}
     </p>
   </div>
-  <div class="actions no-print">
+  <div class="cv-side">
+    <Picture class="cv-photo" src={portrait} formats={['avif', 'webp']} width={320} height={320} widths={[160, 320]} sizes="160px" alt="Portrait of Martin Schmidt" />
+    <div class="actions no-print">
     <button type="button" class="btn ghost" id="print"><Icon name="check-square" size={18} />Print or save as PDF</button>
+    </div>
   </div>
 </header>
 

@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Mark from '../components/Mark.astro';
 import ProjectArt from '../components/ProjectArt.astro';
 import { site, articles, fmtDate } from '../data/site';
 import { experience } from '../data/experience';
 import { projects } from '../data/projects';
 import { focus } from '../data/focus';
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
 
 const featured = articles.find((a) => a.featured) ?? articles[0];
 const recent = experience.slice(0, 4);
@@ -19,6 +20,7 @@ const jsonLd = {
   worksFor: { '@type': 'Organization', name: site.employer },
   homeLocation: { '@type': 'Place', name: site.city },
   sameAs: [site.github, site.linkedin].filter(Boolean),
+  image: `${site.url}/og/portrait.jpg`,
   knowsAbout: ['Identity and access management', 'Platform architecture', 'Engineering leadership', 'Agentic architecture'],
 };
 ---
@@ -34,7 +36,9 @@ const jsonLd = {
     </div>
   </div>
   <aside class="panel now-card" aria-label="Currently">
-    <Mark size={170} class="flow" />
+    <figure class="portrait">
+      <Picture src={portrait} formats={['avif', 'webp']} width={1040} height={1040} widths={[480, 760, 1040]} sizes="(max-width: 980px) 92vw, 440px" alt="Portrait of Martin Schmidt" loading="eager" fetchpriority="high" />
+    </figure>
     <p class="top">Currently</p>
     <div class="row"><b>Role</b><span>{site.role} at {site.employer}</span></div>
     <div class="row"><b>Writing</b><a href={`/articles/${featured.slug}/`}>{featured.title}</a></div>

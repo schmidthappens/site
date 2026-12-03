@@ -1,0 +1,37 @@
+/* schmidthappens. — Design tokens v2.0 */
+:root {
+  --sh-forest: #183D2B;
+  --sh-pine: #2E5D45;
+  --sh-moss: #647D63;
+  --sh-sage: #A8B59A;
+  --sh-amber: #E0A84A;
+  --sh-mist: #D6DFCB;
+  --sh-cream: #F4F1E7;
+
+  --sh-text: var(--sh-forest);
+  --sh-surface: var(--sh-cream);
+  --sh-surface-raised: #FBF9F2;
+  --sh-border: var(--sh-mist);
+  --sh-highlight: var(--sh-amber);
+
+  --sh-font-headline: "Newsreader", "Helvetica Neue", Helvetica, serif;
+  --sh-font-headline-alternative: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sh-font-body: "Inter", system-ui, sans-serif;
+  --sh-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --sh-radius-sm: 8px;
+  --sh-radius-md: 14px;
+  --sh-radius-lg: 22px;
+  --sh-radius-pill: 999px;
+
+  --sh-space-1: 4px;
+  --sh-space-2: 8px;
+  --sh-space-3: 12px;
+  --sh-space-4: 16px;
+  --sh-space-6: 24px;
+  --sh-space-8: 32px;
+  --sh-space-12: 48px;
+  --sh-space-16: 64px;
+
+  --sh-shadow-soft: 0 8px 24px rgb(24 61 43 / 8%);
+}

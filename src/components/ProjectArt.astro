@@ -1,0 +1,24 @@
+---
+// The picture on a project card: the locked Factory master, a small ARCC card sketch, or the B3-02 mark.
+import Mark from './Mark.astro';
+import Factory from './Factory.astro';
+interface Props { mark?: 'factory' | 'card' | 'flow'; size?: number }
+const { mark = 'flow', size = 110 } = Astro.props;
+---
+{mark === 'factory' && <Factory size={size} label="SF-B3-02 Factory, the Software Factory mark" />}
+{mark === 'flow' && <Mark size={size} />}
+{mark === 'card' && (
+  <svg class="cardart" viewBox="0 0 120 110" width={size * 1.1} height={size} aria-hidden="true" focusable="false">
+    <rect class="b" x="16" y="10" width="96" height="92" rx="6" transform="rotate(5 64 56)" />
+    <rect x="6" y="6" width="96" height="92" rx="6" />
+    <rect class="t" x="16" y="17" width="44" height="6" rx="2" />
+    <line x1="6" y1="31" x2="102" y2="31" />
+    <rect class="s" x="16" y="40" width="56" height="5" rx="2" />
+    <rect class="p" x="80" y="39" width="14" height="7" rx="3.5" />
+    <rect class="s" x="16" y="53" width="48" height="5" rx="2" />
+    <rect class="t" x="80" y="52" width="14" height="7" rx="3.5" />
+    <rect class="s" x="16" y="66" width="52" height="5" rx="2" />
+    <line x1="6" y1="80" x2="102" y2="80" />
+    <rect class="s" x="16" y="87" width="34" height="4" rx="2" />
+  </svg>
+)}

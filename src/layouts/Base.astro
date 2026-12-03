@@ -3,16 +3,27 @@ import '@fontsource-variable/inter/opsz.css';
 import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
 import '../styles/global.css';
-import { site } from '../data/site';
+import { site, mainNav } from '../data/site';
 import Mark from '../components/Mark.astro';
 
 interface Props {
   title: string;
   description: string;
+  /** In-page section links, shown as a second row (long pages only). */
   nav?: [string, string][];
+  /** Open Graph image path under /og/, without extension. */
+  og?: string;
+  type?: 'website' | 'article' | 'profile';
+  published?: string;
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
 }
-const { title, description, nav = [] } = Astro.props;
-const pageTitle = title === site.name ? site.name : `${title} · ${site.name}`;
+const { title, description, nav = [], og = 'default', type = 'website', published, jsonLd, noindex = false } = Astro.props;
+const pageTitle = title === site.name ? `${site.name} · Engineering leader and architect` : `${title} · ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url);
+const ogImage = new URL(`/og/${og}.png`, site.url);
+const path = Astro.url.pathname;
+const current = (href: string) => path === href || path.startsWith(href) || (href === '/writing/' && path.startsWith('/articles/'));
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -22,9 +33,28 @@ const pageTitle = title === site.name ? site.name : `${title} · ${site.name}`;
 <script is:inline>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>{pageTitle}</title>
 <meta name="description" content={description}>
+<meta name="author" content={site.name}>
+{noindex && <meta name="robots" content="noindex">}
+<meta name="theme-color" content="#FBF6EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D2418" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="canonical" href={new URL(Astro.url.pathname, site.url)}>
+<link rel="canonical" href={canonical}>
+<link rel="alternate" type="application/rss+xml" title={`${site.name}: writing`} href="/rss.xml">
+<link rel="sitemap" href="/sitemap-index.xml">
+<meta property="og:site_name" content={site.brand}>
+<meta property="og:type" content={type}>
+<meta property="og:title" content={title === site.name ? pageTitle : title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+{published && <meta property="article:published_time" content={published}>}
+<meta name="twitter:card" content="summary_large_image">
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -34,19 +64,38 @@ const pageTitle = title === site.name ? site.name : `${title} · ${site.name}`;
   <marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1.5L10.5 6L1 10.5" fill="none" style="stroke:var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
 </defs></svg>
 
-<nav class="toc" aria-label="Sections"><a class="mark" href="/" aria-label="schmidthappens, home"><Mark size={30} /><span>{site.brand}<i>.</i></span></a>{nav.map(([href, label]) => <a href={href}>{label}</a>)}<button type="button" class="theme" id="theme" aria-label="Switch colour theme">Theme</button></nav>
+<header class="bar">
+  <a class="mark" href="/" aria-label={`${site.brand}, home`}><Mark size={30} /><span>{site.brand}<i>.</i></span></a>
+  <nav class="main-nav" aria-label="Main">{mainNav.map(([href, label]) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}</nav>
+  <button type="button" class="theme" id="theme" aria-label="Switch colour theme"><span class="sun" aria-hidden="true"></span><span class="lbl">Theme</span></button>
+</header>
+{nav.length > 0 && <nav class="toc" aria-label="On this page">{nav.map(([href, label]) => <a href={href}>{label}</a>)}</nav>}
 
 <main id="content">
 <slot />
 </main>
 
 <footer class="site-foot">
-  <span>© 2026 {site.name}, Berlin</span>
-  <nav aria-label="Footer">
-    <a href="/#writing">Writing</a>
-    <a href={site.github}>GitHub</a>
+  <div class="foot-brand">
+    <a class="mark" href="/" aria-label={`${site.brand}, home`}><Mark size={26} /><span>{site.brand}<i>.</i></span></a>
+    <p>{site.name}, engineering leader and architect in {site.city}.</p>
+    <p class="colo">Built with Astro on the schmidthappens. design system. No cookies, no tracking. <a href="/colophon/">Colophon</a></p>
+  </div>
+  <nav aria-label="Site">
+    <span class="h">Site</span>
+    {mainNav.map(([href, label]) => <a href={href}>{label}</a>)}
+  </nav>
+  <nav aria-label="Elsewhere">
+    <span class="h">Elsewhere</span>
+    <a href={site.github} rel="me">GitHub</a>
+    {site.linkedin && <a href={site.linkedin} rel="me">LinkedIn</a>}
+    <a href="/rss.xml">RSS feed</a>
+  </nav>
+  <nav aria-label="Legal">
+    <span class="h">Legal</span>
     <a href="/imprint/">Imprint</a>
     <a href="/privacy/">Privacy</a>
+    <span class="fine">© 2026 {site.name}</span>
   </nav>
 </footer>
 
@@ -54,12 +103,12 @@ const pageTitle = title === site.name ? site.name : `${title} · ${site.name}`;
 {
   const tb=document.getElementById('theme'),root=document.documentElement;
   const dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-  const label=()=>{if(tb)tb.textContent=dark()?'Light':'Dark'};
+  const label=()=>{if(!tb)return;const d=dark();tb.querySelector('.lbl').textContent=d?'Light':'Dark';tb.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme')};
   label();
   if(tb)tb.addEventListener('click',()=>{const next=dark()?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}label()});
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',label);
   const flip=document.getElementById('flip'),fb=document.getElementById('flipbtn');
-  if(flip&&fb)fb.addEventListener('click',()=>{const on=flip.classList.toggle('is-flipped');fb.setAttribute('aria-pressed',String(on));fb.setAttribute('aria-label',on?'Turn the card back':'Turn the card over');fb.querySelector('.hint').textContent=on?'turn back':'turn over'});
+  if(flip&&fb)fb.addEventListener('click',()=>{const on=flip.classList.toggle('is-flipped');fb.setAttribute('aria-pressed',String(on));fb.querySelector('.hint').textContent=on?'turn back':'turn over'});
   const btn=document.getElementById('copy'),tpl=document.getElementById('tpl');
   if(btn&&tpl)btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(tpl.textContent);btn.textContent='Copied'}catch(e){btn.textContent='Select and copy'}setTimeout(()=>{btn.textContent='Copy'},2000)});
   const NS='http://www.w3.org/2000/svg';

@@ -1,0 +1,10 @@
+---
+// The schmidthappens mark: three stacked swooshes. Colours come from CSS (--m1 top, --m2 middle, --m3 bottom).
+interface Props { size?: number }
+const { size = 28 } = Astro.props;
+---
+<svg class="logo-mark" width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <path style="fill:var(--m3)" d="M9 87C21 73 47 64 76 60C89 58 94 67 89 75C83 85 62 83 40 84C27 84 17 88 12 91C8 93 6 90 9 87Z"/>
+  <path style="fill:var(--m2)" d="M21 66C29 52 47 46 64 44C75 43 80 52 75 59C69 67 53 64 40 66C32 67 27 69 23 71C19 73 18 69 21 66Z"/>
+  <path style="fill:var(--m1)" d="M32 47C37 35 49 30 57 26C62 23 60 13 66 11C72 10 76 19 73 27C69 39 56 41 45 45C40 47 37 49 34 51C31 53 30 50 32 47Z"/>
+</svg>

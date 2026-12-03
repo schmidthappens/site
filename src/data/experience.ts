@@ -37,8 +37,8 @@ export const experience: Role[] = [
   },
   {
     when: 'Nov 2011 – May 2013',
-    role: 'CEO',
-    org: 'Qyotta GmbH',
-    text: 'Founded and ran a small software consultancy of six to ten people: project acquisition, architecture and team coaching.',
+    role: 'Co-founder, managing director and engineer',
+    org: 'Qyotta',
+    text: 'Started a software consultancy with one partner and grew it to six to ten people. Ran the company and engineered alongside the team: project acquisition, architecture and coaching.',
   },
 ];

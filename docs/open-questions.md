@@ -5,12 +5,12 @@ Collected during the autonomous build on 2026-12-03. Each item says where it sho
 ## Only you can answer
 
 1. **LinkedIn URL**: done 2026-12-03.
-2. **Contact**: do you want an email on the site? Not shown anywhere yet. The imprint needs one in any case.
+2. **Contact**: decided 2026-12-03: no email or phone on the site. The imprint still needs a contact route by law; see item 11.
 3. **Photo**: done 2026-12-03. Home "Currently" card and CV head (`src/assets/portrait.jpg`, `portrait-head.jpg`; metadata stripped). Swap the files to change it.
 4. **Personal paragraph**: done 2026-12-03 (home section 05, CV "Outside work").
 5. **Skills**: `src/data/skills.ts` is derived from LinkedIn and the repos. Please confirm or edit.
 6. **Education**: done from the 2025 CV (degrees, certifications, languages).
-6a. **Qyotta**: LinkedIn says "CEO, Qyotta GmbH, Nov 2011 – May 2013"; the 2025 CV says "Founder & CTO, qyotta UG, Nov 2011 – Apr 2013". The site follows LinkedIn. Which is right?
+6a. **Qyotta**: settled 2026-12-03: co-founder (started as two), managing director and engineer; grew to six to ten people.
 
 ## Decisions
 

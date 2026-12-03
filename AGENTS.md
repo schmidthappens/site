@@ -16,8 +16,10 @@ Martin Schmidt's personal website: home, writing, projects, CV, colophon. Astro 
 - `src/layouts/Base.astro`: page frame (top bar, optional in-page nav, footer), SEO/Open Graph/JSON-LD head, inline script (theme, card flip, copy button, sketch animation).
 - Components: `Mark.astro` (B3-02), `Factory.astro` (SF-B3-02), `Icon.astro` (icons from `design/system/icons`), `ProjectArt.astro`.
 - Data: `src/data/site.ts` (site info, positioning, main nav, articles), `experience.ts`, `skills.ts` (draft), `projects.ts`, `focus.ts`.
-- Pages: `/` home, `/writing/`, `/articles/<slug>/`, `/projects/`, `/cv/` (prints to PDF), `/colophon/` (design system showcase), `/404`, `/rss.xml`, `/imprint/`, `/privacy/`.
+- Pages: `/` home, `/writing/`, `/articles/<slug>/`, `/projects/`, `/cv/` (prints to PDF), `/colophon/` (design system showcase), `/tools/arcc/` (ARCC card builder), `/404`, `/rss.xml`, `/imprint/`, `/privacy/`.
 - New article: add a page under `src/pages/articles/`, an entry in `articles`, and an Open Graph card in `design/tools/og.mjs` (`node design/tools/og.mjs` writes `public/og/*.png`).
+- ARCC card builder: pure logic in `src/scripts/arcc.ts` (checks, text/Markdown export, share-link encoding), DOM in `src/scripts/arcc-ui.ts`. Everything renders via `textContent`, never `innerHTML`; the card lives in `localStorage` (`arcc-card-v1`) or the URL fragment `#c=`. Checks follow the fill-in guide in `schmidthappens/ai-agentic-architecture`; change both together.
+- Page transitions: CSS-only cross-document view transitions at the end of `global.css`, off for reduced motion.
 - `public/`: favicons, `og/`, `robots.txt`, `CNAME`.
 - Plan and open questions: `docs/plan.md`, `docs/open-questions.md`.
 
@@ -25,7 +27,7 @@ n.
 
 ## Commands
 
-- `npm install`, `npm run dev` (http://localhost:4321), `npm run build` (must pass before every commit).
+- `npm install`, `npm run dev` (http://localhost:4321), `npm run build` and `npm test` (Node test runner on `tests/*.test.ts`; both must pass before every commit).
 
 ## Sources
 

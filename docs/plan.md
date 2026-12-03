@@ -75,3 +75,11 @@ Collected in `docs/open-questions.md` as they come up.
 - Lighthouse (mobile): accessibility, best practices and SEO at 100 on home, article and colophon after fixes. No horizontal overflow at 390 px on any page.
 - Projects are built but marked `[~]`: Martin must confirm what may be public.
 - The Factory vector is a draft trace (see `design/EXTENSIONS.md`, open points).
+
+## Second run (2026-12-03): ARCC card builder
+
+- [x] `/tools/arcc/`: fill in a card, live front/back preview, checks from the fill-in guide, export as text card, Markdown, download, share link (URL fragment, never sent to a server) and print. Autosaves in the browser. 10 unit tests.
+- [x] Linked from home ("Currently"), projects and the article.
+- [x] Lighthouse mobile 100/100/100; layout shift reserved; no overflow at 390 px; script injection via share link renders as text.
+- [x] CV print tightened to two A4 pages; fixed a class collision that faded the current role in print.
+- [x] Soft page transitions (CSS view transitions, progressive).

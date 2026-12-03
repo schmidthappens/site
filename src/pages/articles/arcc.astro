@@ -1,13 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { site, articles, fmtDate } from '../../data/site';
+const a = articles.find((x) => x.slug === 'arcc')!;
+const more = articles.filter((x) => x.slug !== a.slug);
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.summary,
+  datePublished: a.date, author: { '@type': 'Person', name: site.name, url: site.url },
+  license: 'https://creativecommons.org/licenses/by/4.0/', inLanguage: 'en',
+};
 const nav: [string, string][] = [
   ['#why', 'Why'], ['#origin', 'Origin'], ['#card', 'The card'], ['#example', 'Example'],
   ['#use', 'How to use it'], ['#found', 'What it found'], ['#try', 'Try it'],
 ];
 ---
-<Base title="A thinking tool for designing agents" description="ARCC, the Agent Responsibility and Collaboration Card: a card per agent to talk through responsibilities, autonomy and handoffs." nav={nav}>
+<Base title={a.title} description="ARCC, the Agent Responsibility and Collaboration Card: a card per agent to talk through responsibilities, autonomy and handoffs." nav={nav} og="arcc" type="article" published={a.date} jsonLd={jsonLd}>
 <header class="hero">
-  <div class="top"><span>Agentic architecture</span><span>Draft v0.2</span></div>
+  <div class="top article-meta"><span><a href="/writing/">Writing</a> / {a.topic}</span><span><time datetime={a.date}>{fmtDate(a.date)}</time> · {a.minutes} min read · {a.status}</span></div>
   <div>
     <div class="rule"></div>
     <h1>A <em>thinking tool</em> for designing agents</h1>
@@ -241,7 +249,7 @@ const nav: [string, string][] = [
         <dt>Open</dt><dd>Who checks the ingredients after a change, and how.</dd>
       </dl></div>
     </div>
-    <button type="button" id="flipbtn" class="swoosh" aria-pressed="false" aria-controls="flip" aria-label="Turn the card over"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12.95 43 A22 22 0 1 1 51.05 43"/><path d="M58.2 41.2 L50 45 L49.2 36"/></svg><span class="hint">turn over</span></button>
+    <button type="button" id="flipbtn" class="swoosh" aria-pressed="false" aria-controls="flip"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12.95 43 A22 22 0 1 1 51.05 43"/><path d="M58.2 41.2 L50 45 L49.2 36"/></svg><span class="hint">turn over</span></button>
   </div>
   <p class="fine">Fill in the back only for what matters now. The full template also lists handoffs, approvals, memory, stop and override, and failure handling. The restaurant illustrates design thinking and is not food safety guidance.</p>
 </section>
@@ -340,4 +348,8 @@ const nav: [string, string][] = [
   </ol>
   <p class="fine">ARCC is licensed under Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </footer>
+<section class="more" aria-labelledby="more-h">
+  <div class="sec-title"><h2 id="more-h">More writing</h2><a href="/writing/">All writing <span class="arrow" aria-hidden="true"></span></a></div>
+  {more.length === 0 ? <p class="muted">This is the first article. New ones appear on the <a href="/writing/">writing page</a> and in the <a href="/rss.xml">RSS feed</a>.</p> : null}
+</section>
 </Base>

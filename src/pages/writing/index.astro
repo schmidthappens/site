@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { articles, fmtDate } from '../../data/site';
+---
+<Base title="Writing" description="Articles by Martin Schmidt on agentic architecture, platforms, identity and engineering leadership.">
+<header class="page-head">
+  <p class="kicker">Writing</p>
+  <h1>Notes from the workbench</h1>
+  <p class="lede">Longer pieces on architecture and leadership. Few, but each one with a tool or an idea you can use on Monday.</p>
+  <a class="feed" href="/rss.xml"><Icon name="bell" size={18} />Subscribe via RSS</a>
+</header>
+<section aria-label="Articles">
+  <ol class="wlist">
+    {articles.map((a) => (
+      <li>
+        <a href={`/articles/${a.slug}/`}>
+          <time datetime={a.date}>{fmtDate(a.date)}</time>
+          <div><h2>{a.title}</h2><p>{a.summary}</p></div>
+          <div class="side"><span class="badge sage">{a.topic}</span><span>{a.minutes} min read</span>{a.status && <span>{a.status}</span>}</div>
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>
+</Base>

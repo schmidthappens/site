@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Mark from '../../components/Mark.astro';
+import Factory from '../../components/Factory.astro';
+
+const palette = [
+  ['Forest Green', '#183D2B', 'Primary brand, text'],
+  ['Pine', '#2E5D45', 'Secondary brand'],
+  ['Moss', '#647D63', 'Supporting accent'],
+  ['Sage', '#A8B59A', 'Logo highlight, badges'],
+  ['Amber', '#E0A84A', 'Highlight in dark theme'],
+  ['Mist', '#D6DFCB', 'Soft surfaces'],
+  ['Cream', '#F4F1E7', 'Main background'],
+  ['Copper', '#A65A2A', 'Highlight in light theme (web extension)'],
+  ['Night', '#0D2418', 'Dark ground (web extension)'],
+];
+const icons = import.meta.glob('../../../design/system/icons/*.svg');
+const iconNames = Object.keys(icons).map((p) => p.split('/').pop()!.replace('.svg', '')).filter((n) => n !== 'factory');
+const nav: [string, string][] = [['#site', 'This site'], ['#marks', 'Marks'], ['#colour', 'Colour'], ['#type', 'Type'], ['#icons', 'Icons'], ['#components', 'Components']];
+---
+<Base title="Colophon" description="How schmidthappens.de is built, and the schmidthappens. design system it uses: marks, colour, type, icons and components." nav={nav}>
+<header class="page-head">
+  <p class="kicker">Colophon</p>
+  <h1>How this site is made</h1>
+  <p class="lede">A static site on a small personal design system. It loads no third-party code, sets no cookies and tracks nobody.</p>
+</header>
+
+<section class="cv" id="site" aria-labelledby="site-h">
+  <header><h2 id="site-h">This site</h2></header>
+  <div class="body">
+    <p>Built with <a href="https://astro.build">Astro</a> and MDX, hosted on GitHub Pages. Fonts are self-hosted: Newsreader for headlines and Inter for text, both open source. The light theme is cream with a copper highlight; the dark theme is a night green derived from Forest Green, with amber as highlight. Your system setting decides, and the switch in the top bar remembers your choice on this device only.</p>
+    <div class="principles">
+      <div><b>Modular</b><p>Components compose cleanly.</p></div>
+      <div><b>Efficient</b><p>Clear hierarchy, little friction.</p></div>
+      <div><b>Consistent</b><p>Repeatable spacing, radii and icon geometry.</p></div>
+      <div><b>Distinctive</b><p>Restrained organic details, no generic gradients.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cv" id="marks" aria-labelledby="marks-h">
+  <header><h2 id="marks-h">Marks</h2></header>
+  <div class="body"><div class="marks">
+    <div class="panel">
+      <div class="stage light"><span class="wm"><Mark size={64} /><span>schmidthappens<i>.</i></span></span></div>
+      <b>B3-02 Chromatic Flow</b>
+      <p>The main mark: three layers flowing from Sage to Forest. Used in the top bar, the footer and the favicon.</p>
+    </div>
+    <div class="panel">
+      <div class="stage dark"><span class="wm"><Mark size={64} /><span>schmidthappens<i>.</i></span></span></div>
+      <b>On dark ground</b>
+      <p>Layers brighten one step so the mark keeps its depth on night green. Never recoloured with amber.</p>
+    </div>
+    <div class="panel">
+      <div class="stage light"><Factory size={130} /></div>
+      <b>SF-B3-02 Isometric Factory</b>
+      <p>The Software Factory's locked master. It may be scaled, never redrawn or recoloured.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="cv" id="colour" aria-labelledby="colour-h">
+  <header><h2 id="colour-h">Colour</h2></header>
+  <div class="body"><div class="swatches">
+    {palette.map(([n, hex, role]) => <div class="sw"><i style={`background:${hex}`}></i><div><b>{n}</b><code>{hex}</code><span class="fine">{role}</span></div></div>)}
+  </div></div>
+</section>
+
+<section class="cv" id="type" aria-labelledby="type-h">
+  <header><h2 id="type-h">Type</h2></header>
+  <div class="body type">
+    <div><span class="s1">Who decides what</span><span class="spec"><b>Newsreader</b>Headlines and editorial, 600</span></div>
+    <div><span class="s2">Clear boundaries, boring operations</span><span class="spec"><b>Inter</b>Text and interface, 400 to 600</span></div>
+    <div><span class="s3">autonomy: SUGGEST | APPROVE | NOTIFY | AUTO</span><span class="spec"><b>ui-monospace</b>Code and technical labels</span></div>
+  </div>
+</section>
+
+<section class="cv" id="icons" aria-labelledby="icons-h">
+  <header><h2 id="icons-h">Icons</h2></header>
+  <div class="body">
+    <p class="muted">Outline icons on a 24 px grid with a 1.8 px stroke and round joins. They take the text colour, so they work in both themes.</p>
+    <div class="icons">{iconNames.map((n) => <figure><Icon name={n} size={28} /><figcaption>{n}</figcaption></figure>)}</div>
+  </div>
+</section>
+
+<section class="cv" id="components" aria-labelledby="comp-h">
+  <header><h2 id="comp-h">Components</h2></header>
+  <div class="body">
+    <div class="comp">
+      <a class="btn primary" href="#components">Primary</a>
+      <a class="btn secondary" href="#components">Secondary</a>
+      <a class="btn ghost" href="#components">Ghost</a>
+    </div>
+    <div class="comp"><span class="badge sage">Sage badge</span><span class="badge">Mist badge</span><span class="badge hi">Highlight</span></div>
+    <div class="panel"><b>Raised card</b><p class="muted">22 px radius, raised cream surface, soft shadow.</p></div>
+    <p class="fine">Source: design system v2.2 plus a proposed web extension (dark theme, copper highlight, page components), kept in the site repository.</p>
+  </div>
+</section>
+</Base>

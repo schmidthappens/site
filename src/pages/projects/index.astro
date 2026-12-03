@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectArt from '../../components/ProjectArt.astro';
+import { projects } from '../../data/projects';
+---
+<Base title="Projects" description="Tools and projects by Martin Schmidt: the ARCC toolbox, a personal software factory, and this site.">
+<header class="page-head">
+  <p class="kicker">Projects and tools</p>
+  <h1>Things I build on the side</h1>
+  <p class="lede">Small tools that came out of real questions at work: how to design agents with a team, how to let coding agents help without losing control, and how to keep a personal site simple.</p>
+</header>
+{projects.map((p) => (
+  <section class="pdetail" id={p.slug} aria-labelledby={`${p.slug}-h`}>
+    <div class="side">
+      <div class="art"><ProjectArt mark={p.mark} size={130} /></div>
+      <span class="badge">{p.status}</span>
+    </div>
+    <div class="body">
+      <span class="kind">{p.kind}</span>
+      <h2 id={`${p.slug}-h`}>{p.name}</h2>
+      <p class="lead">{p.summary}</p>
+      {p.detail.map((d) => <p class="muted">{d}</p>)}
+      <div class="stack">{p.stack.map((s) => <span>{s}</span>)}</div>
+      {p.links.length > 0 && (
+        <div class="facts">{p.links.map((l) => <a class="btn ghost" href={l.href}>{l.label} <span class="arrow" aria-hidden="true"></span></a>)}</div>
+      )}
+    </div>
+  </section>
+))}
+</Base>

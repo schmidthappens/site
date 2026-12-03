@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { site, articles, fmtDate } from '../../data/site';
+import { experience } from '../../data/experience';
+import { skills } from '../../data/skills';
+---
+<Base title="CV" description="Curriculum vitae of Martin Schmidt: engineering leadership, identity and access management, platform architecture." type="profile">
+<header class="page-head cv-head" style="max-width:none">
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <p class="kicker">Curriculum vitae</p>
+    <h1>{site.name}</h1>
+    <p class="lede">{site.role} at {site.employer}, {site.city}</p>
+    <p class="cv-contact">
+      <span class="print-only">{site.url.replace('https://', '')}</span>
+      <a href={site.github}>{site.github.replace('https://', '')}</a>
+      {site.linkedin && <a href={site.linkedin}>{site.linkedin.replace('https://', '')}</a>}
+    </p>
+  </div>
+  <div class="actions no-print">
+    <button type="button" class="btn ghost" id="print"><Icon name="check-square" size={18} />Print or save as PDF</button>
+  </div>
+</header>
+
+<section class="cv" aria-labelledby="sum-h">
+  <header><h2 id="sum-h">Summary</h2></header>
+  <div class="body">
+    <p class="note">Engineering leader with over 15 years in software architecture, platform modernization and technical team leadership.</p>
+    <p>I lead the development of a company-wide identity and access management platform, including organizational and user management, in a regulated fintech environment. I set technical direction, lead engineering teams and support people's growth through 1:1s, coaching and clear alignment. Earlier work: modernizing core infrastructure, migrating critical services to AWS, and shaping a platform organization.</p>
+  </div>
+</section>
+
+<section class="cv" aria-labelledby="exp-h">
+  <header><h2 id="exp-h">Experience</h2></header>
+  <div class="body">
+    <ol class="timeline">
+      {experience.map((r) => (
+        <li class={r.now ? 'now' : undefined}>
+          <span class="when">{r.when}</span>
+          <span class="pin" aria-hidden="true"></span>
+          <div class="what"><h3>{r.role}</h3><span class="org">{r.org}</span>{r.text && <p>{r.text}</p>}</div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="cv" aria-labelledby="skills-h">
+  <header><h2 id="skills-h">Skills</h2></header>
+  <div class="body skills">
+    {skills.map((g) => <div><h3>{g.title}</h3><ul>{g.items.map((i) => <li>{i}</li>)}</ul></div>)}
+  </div>
+</section>
+
+<section class="cv" aria-labelledby="pub-h">
+  <header><h2 id="pub-h">Writing</h2></header>
+  <div class="body">
+    <ul class="refs" style="list-style:none;padding:0">
+      {articles.map((a) => <li><a href={`/articles/${a.slug}/`}>{a.title}</a> <span class="muted">· {fmtDate(a.date)}</span></li>)}
+    </ul>
+  </div>
+</section>
+
+<script is:inline>document.getElementById('print')?.addEventListener('click',()=>window.print())</script>
+</Base>

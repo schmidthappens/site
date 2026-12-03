@@ -626,4 +626,5 @@ ul.plain{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;g
 }}
 @keyframes tb-in{from{opacity:0;transform:translateX(-14px)}}
 .skills .wide{grid-column:1/-1}
-.skills li.mono{font-family:var(--mono);font-size:13.5px}
+.skills li.tbi{font-family:var(--mono);font-size:13.5px}
+@media print{.skills li.tbi{font-size:8.2pt}}

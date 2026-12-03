@@ -7,6 +7,7 @@ import { experience } from '../data/experience';
 import { projects } from '../data/projects';
 import { focus } from '../data/focus';
 import { outside } from '../data/background';
+import { stack } from '../data/stack';
 import { Picture } from 'astro:assets';
 import portrait from '../assets/portrait-round.jpg';
 import { conifers, circuitTrees } from '../lib/forest';
@@ -136,8 +137,20 @@ const jsonLd = {
   </div>
 </section>
 
+<section class="home-sec" aria-labelledby="stack-h">
+  <div class="sec-title"><h2 id="stack-h"><span class="no">04</span>Toolbox</h2></div>
+  <div class="toolbox">
+    {stack.map((g) => (
+      <div class={`tb-row tone-${g.tone}`}>
+        <h3>{g.title}</h3>
+        <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+</section>
+
 <section class="home-sec" aria-labelledby="exp-h">
-  <div class="sec-title"><h2 id="exp-h"><span class="no">04</span>Experience</h2><a href="/cv/">Full CV <span class="arrow" aria-hidden="true"></span></a></div>
+  <div class="sec-title"><h2 id="exp-h"><span class="no">05</span>Experience</h2><a href="/cv/">Full CV <span class="arrow" aria-hidden="true"></span></a></div>
   <ol class="exp">
     {recent.map((r) => (
       <li>
@@ -150,7 +163,7 @@ const jsonLd = {
 </section>
 
 <section class="home-sec outside" aria-labelledby="out-h">
-  <div class="sec-title"><h2 id="out-h"><span class="no">05</span>Away from the keyboard</h2></div>
+  <div class="sec-title"><h2 id="out-h"><span class="no">06</span>Away from the keyboard</h2></div>
   <p class="big">{outside.long}</p>
 </section>
 

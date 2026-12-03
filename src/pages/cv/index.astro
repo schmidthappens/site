@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import { site, articles, fmtDate } from '../../data/site';
 import { experience } from '../../data/experience';
 import { skills } from '../../data/skills';
+import { stack } from '../../data/stack';
 import { education, certifications, languages, outside } from '../../data/background';
 import { Picture } from 'astro:assets';
 import portrait from '../../assets/portrait-head.jpg';
@@ -55,6 +56,7 @@ import portrait from '../../assets/portrait-head.jpg';
   <header><h2 id="skills-h">Skills</h2></header>
   <div class="body skills">
     {skills.map((g) => <div><h3>{g.title}</h3><ul>{g.items.map((i) => <li>{i}</li>)}</ul></div>)}
+    <div class="wide"><h3>Toolbox</h3><ul>{stack.flatMap((g) => g.items).map((i) => <li class="mono">{i}</li>)}</ul></div>
   </div>
 </section>
 

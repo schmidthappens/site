@@ -604,3 +604,26 @@ a.panel:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 /* personal note on home and plain lists on the CV */
 .outside .big{font-family:var(--serif);font-size:clamp(24px,2.8vw,38px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);max-width:32ch;text-wrap:balance}
 ul.plain{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+/* toolbox: tech badges styled as little chips on a board */
+.toolbox{display:flex;flex-direction:column}
+.tb-row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px 32px;align-items:baseline;padding:18px 0;border-top:1px dashed var(--line)}
+.tb-row:first-child{border-top:0;padding-top:4px}
+.tb-row h3{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tb-row ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.tb-row li{--pin:var(--m2);position:relative;display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 var(--mono);color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:9px 13px 9px 11px;box-shadow:0 1px 0 var(--line);transition:transform .2s cubic-bezier(.2,.7,.1,1),border-color .2s,box-shadow .2s}
+.tb-row li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--pin);box-shadow:0 0 0 3px color-mix(in srgb,var(--pin) 18%,transparent);transition:border-radius .3s,transform .3s}
+.tb-row li:hover{transform:translateY(-2px);border-color:var(--pin);box-shadow:0 6px 14px rgb(13 36 24 / 10%)}
+.tb-row li:hover::before{border-radius:0 80% 0 80%;transform:rotate(-45deg) scale(1.25)}
+.tone-code li{--pin:var(--m3)}
+.tone-cloud li{--pin:var(--m2)}
+.tone-trust li{--pin:var(--hi)}
+.tone-ai li{--pin:var(--dot)}
+:root[data-theme=dark] .tone-code li{--pin:var(--m1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tone-code li{--pin:var(--m1)}}
+@media(max-width:760px){.tb-row{grid-template-columns:1fr;gap:10px}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+  .tb-row ul{animation:tb-in linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+}}
+@keyframes tb-in{from{opacity:0;transform:translateX(-14px)}}
+.skills .wide{grid-column:1/-1}
+.skills li.mono{font-family:var(--mono);font-size:13.5px}

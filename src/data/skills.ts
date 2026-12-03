@@ -13,8 +13,4 @@ export const skills: { title: string; items: string[] }[] = [
     title: 'AI and agents',
     items: ['Agentic architecture', 'Agent responsibilities and guardrails', 'AI-assisted software delivery with coding agents'],
   },
-  {
-    title: 'Technologies',
-    items: ['AWS', 'AWS CDK', 'Terraform', 'Kubernetes', 'GitHub Actions', 'Java and Spring Boot', 'OAuth 2.0 and OpenID Connect', 'Keycloak', 'OpenTelemetry', 'TypeScript', 'Python'],
-  },
 ];

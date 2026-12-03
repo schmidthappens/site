@@ -185,8 +185,8 @@ const nav: [string, string][] = [
       </div>
     </article>
   </div>
-<p class="note">The card does not answer every question from the diagram. It says nothing about how an agent reasons or which model it uses. For how agents talk to each other and who keeps shared knowledge current, it shows who is involved and who may write, not the protocol or who owns the data. Those need their own design.</p>
-<p style="max-width:68ch">I am not the first to put an agent on a card. A2A Agent Cards<sup><a href="#fn3" id="r3" aria-label="Note 3">3</a></sup> (from the Agent2Agent protocol) describe an agent so that other agents can find and call it: skills, endpoint, authentication. Policy Cards<sup><a href="#fn4" id="r4" aria-label="Note 4">4</a></sup> encode allow, deny and escalate rules per action, for runtime checks and audits. Microsoft's agent design canvas<sup><a href="#fn5" id="r5" aria-label="Note 5">5</a></sup> and the Agentic Automation Canvas<sup><a href="#fn6" id="r6" aria-label="Note 6">6</a></sup> help teams plan an agent or an automation project. In what I read, I did not find a graded autonomy level for each responsibility, a default-deny line, collaborators labelled human or agent, or a card meant to be played through in a scenario. That last part matters most: the gaps show up when the cards meet a story.</p>
+<p class="note">The card does not answer every question from the diagram. It says nothing about how an agent reasons or which model it uses. It also leaves open how agents collaborate: direct calls over a protocol such as Agent2Agent (A2A), a shared context, or a blackboard that several agents read and write. "Works with" names the partner and what is exchanged, not the channel. That choice can wait until the cards show which handoffs exist. Who owns shared data needs its own design as well.</p>
+<p style="max-width:68ch">I am not the first to put an agent on a card. A2A Agent Cards<sup><a href="#fn3" id="r3" aria-label="Note 3">3</a></sup> describe an agent so that other agents can find and call it: skills, endpoint, authentication. Policy Cards<sup><a href="#fn4" id="r4" aria-label="Note 4">4</a></sup> encode allow, deny and escalate rules per action, for runtime checks and audits. Microsoft's agent design canvas<sup><a href="#fn5" id="r5" aria-label="Note 5">5</a></sup> and the Agentic Automation Canvas<sup><a href="#fn6" id="r6" aria-label="Note 6">6</a></sup> help teams plan an agent or an automation project. In what I read, I did not find a graded autonomy level for each responsibility, a default-deny line, collaborators labelled human or agent, or a card meant to be played through in a scenario. That last part matters most: the gaps show up when the cards meet a story.</p>
 </section>
 
 <section id="example">
@@ -258,7 +258,7 @@ const nav: [string, string][] = [
   <div class="head">
     <span class="idx">How to use it</span>
     <h2>Fill in a card, then play a scenario</h2>
-    <p>Filling in one card helps. Playing a story with several cards is where the gaps show up, and it is what sets the card apart from a canvas you fill in alone.</p>
+    <p>Filling in one card helps. The cards pay off as a set: one per agent, played through one story. That is where the gaps between agents show up, and it is what sets the card apart from a canvas you fill in alone.</p>
   </div>
   <div class="cards">
     <div><h3>Before you build an agent</h3><p>Write the card before the first prompt. If purpose, owner and responsibilities do not fit on it, the agent is not ready to build.</p></div>

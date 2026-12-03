@@ -1,73 +1,120 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, articles } from '../data/site';
+import Icon from '../components/Icon.astro';
+import Mark from '../components/Mark.astro';
+import ProjectArt from '../components/ProjectArt.astro';
+import { site, articles, fmtDate } from '../data/site';
 import { experience } from '../data/experience';
-import { skills } from '../data/skills';
+import { projects } from '../data/projects';
+import { focus } from '../data/focus';
 
-const nav: [string, string][] = [['#about', 'About'], ['#skills', 'Skills'], ['#experience', 'Experience'], ['#writing', 'Writing']];
+const featured = articles.find((a) => a.featured) ?? articles[0];
+const recent = experience.slice(0, 4);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  jobTitle: site.role,
+  worksFor: { '@type': 'Organization', name: site.employer },
+  homeLocation: { '@type': 'Place', name: site.city },
+  sameAs: [site.github, site.linkedin].filter(Boolean),
+  knowsAbout: ['Identity and access management', 'Platform architecture', 'Engineering leadership', 'Agentic architecture'],
+};
 ---
-<Base title={site.name} description="Martin Schmidt, engineering leader in Berlin: software architecture, platform modernization, identity and access management, and team leadership." nav={nav}>
-<header class="intro">
+<Base title={site.name} description={site.description} type="profile" jsonLd={jsonLd}>
+<header class="home-hero">
   <div>
-    <p class="kicker">Engineering leader in Berlin</p>
-    <h1>Martin Schmidt</h1>
-    <p class="role">Engineering Manager, IAM &amp; Platform Architecture at Europace</p>
-    <p class="lede">I combine architectural clarity with a people-first mindset, to build resilient systems and sustainable teams.</p>
-    <div class="links">
-      <a class="main" href="#writing">Read my writing</a>
-      <a href={site.github}>GitHub</a>
+    <p class="kicker"><span class="dotlive" aria-hidden="true"></span>Engineering leader and architect · {site.city}</p>
+    <h1>Martin Schmidt<em>builds platforms, and the teams behind them.</em></h1>
+    <p class="pos">{site.positioning}</p>
+    <div class="cta">
+      <a class="btn primary" href={`/articles/${featured.slug}/`}>Read the latest article <span class="arrow" aria-hidden="true"></span></a>
+      <a class="btn ghost" href="/cv/">CV</a>
     </div>
   </div>
-  <svg class="mono" viewBox="0 0 200 200" role="img" aria-label="Monogram MS">
-    <circle class="ring sk" cx="100" cy="100" r="92"/>
-    <text x="100" y="124" text-anchor="middle">MS</text>
-    <circle class="dotm" cx="160" cy="150" r="9"/>
-  </svg>
+  <aside class="panel now" aria-label="Currently">
+    <Mark size={170} class="flow" />
+    <p class="top">Currently</p>
+    <div class="row"><b>Role</b><span>{site.role} at {site.employer}</span></div>
+    <div class="row"><b>Writing</b><a href={`/articles/${featured.slug}/`}>{featured.title}</a></div>
+    <div class="row"><b>Building</b><a href="/projects/#arcc">The ARCC toolbox</a></div>
+    <div class="row"><b>Based in</b><span>{site.city}, Germany</span></div>
+  </aside>
 </header>
 
-<section class="cv" id="about">
-  <header><span class="no">01</span><h2>About</h2></header>
-  <div class="body">
-    <p class="note">Engineering leader with over 15 years of experience in software architecture, platform modernization, and technical team leadership.</p>
-    <p>I'm currently leading the development of a company-wide identity and access management platform at Europace. This includes not only classical IAM, but also the design and implementation of a complex organizational and user management system, powering security, flexibility, and scalability for the broader product landscape.</p>
-    <p>I drive technical strategy, lead engineering teams, and support personal growth through 1:1s, coaching, and clear alignment. Previous missions included modernizing core infrastructure, migrating critical services to AWS, and shaping the platform organization itself.</p>
-  </div>
-</section>
-
-<section class="cv" id="skills">
-  <header><span class="no">02</span><h2>Skills</h2></header>
-  <div class="body skills">
-    {skills.map((g) => (
-      <div><h3>{g.title}</h3><ul>{g.items.map((i) => <li>{i}</li>)}</ul></div>
+<section aria-labelledby="focus-h">
+  <div class="sec-title"><h2 id="focus-h"><span class="no">01</span>What I work on</h2></div>
+  <div class="focus">
+    {focus.map((f) => (
+      <div class="panel">
+        <span class="ico"><Icon name={f.icon} /></span>
+        <h3>{f.title}</h3>
+        <p>{f.text}</p>
+      </div>
     ))}
   </div>
 </section>
 
-<section class="cv" id="experience">
-  <header><span class="no">03</span><h2>Experience</h2></header>
-  <div class="body">
-    <ol class="timeline">
-      {experience.map((r) => (
-        <li class={r.now ? 'now' : undefined}>
-          <span class="when">{r.when}</span>
-          <span class="pin" aria-hidden="true"></span>
-          <div class="what"><h3>{r.role}</h3><span class="org">{r.org}</span>{r.text && <p>{r.text}</p>}</div>
-        </li>
-      ))}
-    </ol>
-  </div>
+<section aria-labelledby="writing-h">
+  <div class="sec-title"><h2 id="writing-h"><span class="no">02</span>Writing</h2><a href="/writing/">All writing <span class="arrow" aria-hidden="true"></span></a></div>
+  <a class="panel feature" href={`/articles/${featured.slug}/`}>
+    <div>
+      <div class="meta"><span class="badge sage">{featured.topic}</span><time datetime={featured.date}>{fmtDate(featured.date)}</time><span>{featured.minutes} min read</span></div>
+      <h3>{featured.title}</h3>
+      <p class="hook">{featured.hook}</p>
+      <p class="sum">{featured.summary}</p>
+      <p class="go">Read the article <span class="arrow" aria-hidden="true"></span></p>
+    </div>
+    <div class="card mini" aria-hidden="true">
+      <div class="nm"><b>Agent name</b><span class="fine">Owner</span></div>
+      <div><span class="ph">Purpose: the outcome it owns</span></div>
+      <div>
+        <div class="lbl"><span>Responsible for</span><span>Autonomy</span></div>
+        <ul>
+          <li><span class="ph">verb + object</span><span class="lv">SUGGEST</span></li>
+          <li><span class="ph">verb + object</span><span class="lv approve">APPROVE</span></li>
+          <li><span class="ph">verb + object</span><span class="lv auto">AUTO</span></li>
+        </ul>
+      </div>
+      <div class="deny">Anything not listed is not allowed.</div>
+    </div>
+  </a>
 </section>
 
-<section class="cv" id="writing">
-  <header><span class="no">04</span><h2>Writing</h2></header>
-  <div class="body posts">
-    {articles.map((a) => (
-      <a class="post" href={`/articles/${a.slug}/`}>
-        <p class="big">{a.title}</p>
-        <p>{a.summary}</p>
-        <p class="meta">{a.date}{a.status && ` · ${a.status}`}</p>
+<section aria-labelledby="projects-h">
+  <div class="sec-title"><h2 id="projects-h"><span class="no">03</span>Projects and tools</h2><a href="/projects/">All projects <span class="arrow" aria-hidden="true"></span></a></div>
+  <div class="projects">
+    {projects.map((p) => (
+      <a class="panel proj" href={`/projects/#${p.slug}`}>
+        <div class="art"><ProjectArt mark={p.mark} /></div>
+        <span class="kind">{p.kind}</span>
+        <h3>{p.name}</h3>
+        <p>{p.summary}</p>
+        <div class="foot"><span class="badge">{p.status}</span></div>
       </a>
     ))}
+  </div>
+</section>
+
+<section aria-labelledby="exp-h">
+  <div class="sec-title"><h2 id="exp-h"><span class="no">04</span>Experience</h2><a href="/cv/">Full CV <span class="arrow" aria-hidden="true"></span></a></div>
+  <ol class="exp">
+    {recent.map((r) => (
+      <li>
+        <span class="when">{r.when}</span>
+        <div><h3>{r.role}</h3><span class="org">{r.org}</span></div>
+        {r.now && <span class="badge sage">Now</span>}
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="closing" aria-label="Get in touch">
+  <p>Working on agents, identity or platforms? <em>I am happy to compare notes.</em></p>
+  <div class="cta">
+    {site.linkedin && <a class="btn primary" href={site.linkedin}>LinkedIn</a>}
+    <a class={`btn ${site.linkedin ? 'ghost' : 'primary'}`} href={site.github}>GitHub</a>
   </div>
 </section>
 </Base>

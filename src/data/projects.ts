@@ -1,0 +1,63 @@
+// Projects and tools. Status lines are honest about what is public.
+// TODO(Martin): confirm each entry may be shown publicly (employment / IP check).
+export type Project = {
+  slug: string;
+  name: string;
+  kind: string;
+  summary: string;
+  detail: string[];
+  stack: string[];
+  status: string;
+  links: { href: string; label: string }[];
+  mark?: 'factory' | 'card' | 'flow';
+};
+
+export const projects: Project[] = [
+  {
+    slug: 'arcc',
+    name: 'ARCC toolbox',
+    kind: 'Thinking tool',
+    summary:
+      'The Agent Responsibility and Collaboration Card: a printable card and a workshop format for designing systems of agents with a team.',
+    detail: [
+      'One card per agent: purpose, owner, responsibilities with an autonomy level each, the tools, systems and data it uses, and who it works with.',
+      'Played through a story, card in hand, the cards show gaps before anyone writes code: missing owners, unclear handoffs, too much autonomy in the wrong place.',
+      'The repository holds the definition, a usage guide, a plain-text template and a worked example.',
+    ],
+    stack: ['Markdown', 'Workshop format', 'CC BY 4.0'],
+    status: 'Repository goes public with the article',
+    links: [{ href: '/articles/arcc/', label: 'Read the article' }],
+    mark: 'card',
+  },
+  {
+    slug: 'software-factory',
+    name: 'Software Factory',
+    kind: 'Personal tooling',
+    summary:
+      'My personal software factory: coding agents take a task through spec, human approval, build, independent reviews and a final gate.',
+    detail: [
+      'Every task starts as a written spec. Nothing gets built until I approve it.',
+      'After the build, separate reviewers check security, user experience, interface and code, and an auditor checks that every change traces back to the spec.',
+      'A file-based board and a small dashboard show where each job stands. The factory runs on my own machine, for my own projects.',
+    ],
+    stack: ['Claude Code', 'Agents and skills', 'Markdown board'],
+    status: 'In daily use, write-up planned',
+    links: [],
+    mark: 'factory',
+  },
+  {
+    slug: 'this-site',
+    name: 'schmidthappens.de',
+    kind: 'This website',
+    summary:
+      'A static site built on my own small design system: no tracking, no cookies, no third-party requests, light and dark themes.',
+    detail: [
+      'Astro and MDX, self-hosted fonts, a few hundred lines of CSS, and very little JavaScript.',
+      'The logo, colours, type and icons come from the schmidthappens. design system, documented on the colophon page.',
+    ],
+    stack: ['Astro', 'MDX', 'GitHub Pages'],
+    status: 'Live soon',
+    links: [{ href: '/colophon/', label: 'Colophon and design system' }],
+    mark: 'flow',
+  },
+];

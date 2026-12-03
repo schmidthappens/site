@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Imprint" description="Imprint (Impressum) of schmidthappens.de.">
+<article class="legal">
+  <h1>Imprint</h1>
+  <p>Information according to § 5 DDG (Digitale-Dienste-Gesetz).</p>
+  <h2>Responsible</h2>
+  <p>{site.name}</p>
+  <p class="todo">TODO before going live: postal address (street, postcode, city) and a second fast contact channel besides email. Do not publish this page until filled in.</p>
+  <h2>Contact</h2>
+  <p class="todo">TODO: email address.</p>
+  <h2>Responsible for content according to § 18 (2) MStV</h2>
+  <p>{site.name}, address as above.</p>
+</article>
+</Base>

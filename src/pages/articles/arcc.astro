@@ -1,0 +1,343 @@
+---
+import Base from '../../layouts/Base.astro';
+const nav: [string, string][] = [
+  ['#why', 'Why'], ['#origin', 'Origin'], ['#card', 'The card'], ['#example', 'Example'],
+  ['#use', 'How to use it'], ['#found', 'What it found'], ['#try', 'Try it'],
+];
+---
+<Base title="A thinking tool for designing agents" description="ARCC, the Agent Responsibility and Collaboration Card: a card per agent to talk through responsibilities, autonomy and handoffs." nav={nav}>
+<header class="hero">
+  <div class="top"><span>Agentic architecture</span><span>Draft v0.2</span></div>
+  <div>
+    <div class="rule"></div>
+    <h1>A <em>thinking tool</em> for designing agents</h1>
+    <p class="lede">ARCC, the Agent Responsibility and Collaboration Card, helps a team talk through the architecture by playing a story through, card in hand. The result is a one-page contract for each agent: who does what, how much it may decide alone, and who it hands work to.</p>
+  </div>
+  <div class="wrapcard">
+    <div class="card tilt" role="img" aria-label="The front of an ARCC card: name and owner, purpose, responsibilities with an autonomy level each, uses, works with, and the line: anything not listed on this card is not allowed.">
+      <div class="nm"><b>Agent name</b><span class="fine">Owner: who answers for it</span></div>
+      <div><span class="ph">Purpose: one sentence on the outcome it owns</span></div>
+      <div>
+        <div class="lbl"><span>Responsible for</span><span>Autonomy</span></div>
+        <ul>
+          <li><span class="ph">verb + object</span><span class="lv">SUGGEST</span></li>
+          <li><span class="ph">verb + object</span><span class="lv approve">APPROVE</span></li>
+          <li><span class="ph">verb + object</span><span class="lv">NOTIFY</span></li>
+          <li><span class="ph">verb + object</span><span class="lv auto">AUTO</span></li>
+        </ul>
+      </div>
+      <div class="two">
+        <div><div class="lbl">Uses</div><span class="ph">tools, systems and data, read or write</span></div>
+        <div><div class="lbl">Works with</div><span class="tag">HUMAN</span><span class="tag">AGENT</span><br><span class="ph">who gives or takes work</span></div>
+      </div>
+      <div class="deny">Anything not listed on this card is not allowed.</div>
+    </div>
+  </div>
+</header>
+
+<section id="why">
+  <div class="head">
+    <span class="idx">From product idea to architecture</span>
+    <h2>Boxes and arrows are not an architecture yet</h2>
+  </div>
+  <p style="max-width:68ch">Lately I keep hearing the same request from product teams: could this be an agent? Some are building small agentic solutions, some are preparing them, and some are already in a pilot. I like the idea too. Take the tedious steps off our customers' hands, and give them a good recommendation for what to do next. Or even better, let the agent do it.</p>
+  <div class="split">
+    <div class="prose">
+      <p>As an architect, I get the next question: how does all of this fit together? How can we combine it into one seamless experience for our customers? How can separately built agentic solutions be combined into a platform?</p>
+      <p>The first answer usually comes as a diagram. Many boxes, many arrows, each box an agent doing a useful task. It looks like an architecture, but it does not answer the questions that matter once the agents have to work together.</p>
+    </div>
+  </div>
+  <div class="scroll">
+  <svg class="fig" viewBox="0 0 1180 330" role="img" aria-label="A typical diagram: four agent boxes connected by arrows and a dashed box for shared knowledge, with open questions written next to the arrows.">
+    <g class="sk">
+      <rect class="ink" x="20" y="60" width="240" height="92" rx="10"/>
+      <rect class="ink" x="320" y="60" width="240" height="92" rx="10"/>
+      <rect class="ink" x="920" y="60" width="240" height="92" rx="10"/>
+      <path class="ink thin" d="M262 106H314" marker-end="url(#ah)"/>
+      <path class="ink thin" d="M562 106H614" marker-end="url(#ah)"/>
+      <path class="ink thin" d="M862 106H914" marker-end="url(#ah)"/>
+      <rect class="ink faint dash" x="440" y="222" width="300" height="80" rx="10"/>
+      <path class="ink thin dash" d="M440 156C450 190 480 208 520 218" marker-end="url(#ah)"/>
+      <path class="ink thin dash" d="M740 156C730 190 700 208 660 218" marker-end="url(#ah)"/>
+    </g>
+    <g class="sk2"><rect class="ink thin" x="20" y="60" width="240" height="92" rx="10"/><rect class="ink thin" x="320" y="60" width="240" height="92" rx="10"/><rect class="ink thin" x="920" y="60" width="240" height="92" rx="10"/></g>
+    <rect class="sagefill sk" x="620" y="56" width="240" height="100" rx="10"/>
+    <text class="t" x="140" y="114" text-anchor="middle">Agent A</text>
+    <text class="t" x="440" y="114" text-anchor="middle">Agent B</text>
+    <text class="t on" x="740" y="114" text-anchor="middle">Agent C</text>
+    <text class="t" x="1040" y="114" text-anchor="middle">Agent D</text>
+    <text class="s" x="590" y="268" text-anchor="middle">shared knowledge?</text>
+    <text class="h" x="590" y="34" text-anchor="middle">what exactly flows here?</text>
+    <text class="h" x="250" y="270" text-anchor="middle">who keeps it current?</text>
+    <text class="h" x="960" y="270" text-anchor="middle">whose job is the gap?</text>
+  </svg>
+  </div>
+  <p style="max-width:68ch">But for me, those boxes are not enough for a first real draft of the architecture. Some questions emerge:</p>
+  <ul class="qs">
+    <li>How do they talk to each other?</li>
+    <li>What knowledge do they share, and who keeps it current?</li>
+    <li>What may each agent decide on its own, and when does a human step in?</li>
+    <li>Whose job is it when something falls between two boxes?</li>
+  </ul>
+  <p class="note">These questions reminded me of Class-Responsibility-Collaborator (CRC) cards. So I tried them on agents.</p>
+</section>
+
+<section id="origin">
+  <div class="head">
+    <span class="idx">Where the idea comes from</span>
+    <h2>CRC: a card method from 1989</h2>
+    <p>Kent Beck and Ward Cunningham presented Class-Responsibility-Collaborator (CRC) cards at OOPSLA '89, the Object-Oriented Programming, Systems, Languages and Applications conference, as a way to teach object-oriented thinking.<sup><a href="#fn1" id="r1" aria-label="Note 1">1</a></sup></p>
+  </div>
+  <div class="split">
+    <div class="wrapcard">
+      <div class="card" role="img" aria-label="A filled CRC card for a class called Reservation. Responsibilities: records guest and party size, holds a table for a time slot, releases the table after a no-show. Collaborators: Guest, Table.">
+        <div class="nm"><b>Reservation</b></div>
+        <div class="two" style="grid-template-columns:2fr 1fr">
+          <div><div class="lbl">Responsibilities</div><ul><li><span>Records guest and party size</span></li><li><span>Holds a table for a time slot</span></li><li><span>Releases the table after a no-show</span></li></ul></div>
+          <div><div class="lbl">Collaborators</div><ul><li><span>Guest</span></li><li><span>Table</span></li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>One index card per class: its name, a few responsibilities, and the classes it works with. Then you play through scenarios, each person holding a card, and you find out quickly whose job something is.</p>
+      <p>That works for agents too, with one important difference. A class does only what its code says. An agent that uses a model chooses its own steps within the access it has. Not listing something as its responsibility does not stop it from doing it.</p>
+      <p>So for agents, we need more than the CRC card offers.</p>
+    </div>
+  </div>
+</section>
+
+<section id="card">
+  <div class="head">
+    <span class="idx">The card</span>
+    <h2 style="grid-column:1/-1;max-width:none">ARCC · Agent Responsibility and Collaboration Card</h2>
+    <p style="grid-column:1/-1;max-width:68ch;color:var(--text)">My idea is one card per agent.<sup><a href="#fn2" id="r2" aria-label="Note 2">2</a></sup> It names the purpose, the responsibilities with an autonomy level for each, what the agent uses, and who it works with. The four additions to the CRC card that matter most:</p>
+  </div>
+  <div class="four">
+    <article class="item">
+      <div class="anchor" aria-hidden="true">
+        <div class="axis"><span>human does it</span><span>agent does it</span></div>
+        <div class="lvrow"><span class="lv">SUGGEST</span><div class="meter"><i style="width:22%"></i></div><p>A human decides and acts. The agent only proposes.</p></div>
+        <div class="lvrow"><span class="lv approve">APPROVE</span><div class="meter"><i style="width:48%"></i></div><p>A human approves before the agent acts.</p></div>
+        <div class="lvrow"><span class="lv">NOTIFY</span><div class="meter"><i style="width:74%"></i></div><p>A human is informed after the agent acts and can intervene.</p></div>
+        <div class="lvrow"><span class="lv auto">AUTO</span><div class="meter"><i style="width:100%"></i></div><p>No routine human involvement. Actions are logged.</p></div>
+      </div>
+      <div class="txt">
+        <span class="num">01</span>
+        <h3>Autonomy per responsibility, not per agent</h3>
+        <p>Each line of a card carries its own level, from the human doing it to the agent doing it on its own.</p>
+        <p>One agent often has steps at different levels. It may do some on its own and need approval for others. So autonomy belongs to each responsibility, not to the agent as a whole. A single label like "semi-autonomous" hides exactly that difference.</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="anchor" aria-hidden="true">
+        <div class="ln ok"><span class="tk">✓</span><span>books tables for up to 8 guests</span></div>
+        <div class="ln ok"><span class="tk">✓</span><span>cancels a guest's own reservation</span></div>
+        <div class="ln stop"><span class="tk">✕</span><span>anything not listed on this card</span></div>
+      </div>
+      <div class="txt">
+        <span class="num">02</span>
+        <h3>Default deny</h3>
+        <p>The last line of every card says that anything not listed is not allowed. It turns a description into a contract.</p>
+        <p>Vague wording becomes expensive. "Handles reservations" allows almost anything. "Books tables for up to 8 guests" allows exactly that.</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="anchor">
+        <svg class="fig" viewBox="0 0 360 150" role="img" aria-label="An agent and a human hand work to each other in both directions.">
+          <g class="sk">
+            <rect class="ink" x="12" y="44" width="100" height="62" rx="10"/>
+            <rect class="ink" x="248" y="44" width="100" height="62" rx="10"/>
+            <path class="ink thin" d="M118 62H242" marker-end="url(#ah)"/>
+            <path class="ink thin" d="M242 92H118" marker-end="url(#ah)"/>
+          </g>
+          <text class="t" x="62" y="82" text-anchor="middle">Agent</text>
+          <text class="t" x="298" y="82" text-anchor="middle">Human</text>
+          <text class="s" x="180" y="54" text-anchor="middle">hands off</text>
+          <text class="s" x="180" y="110" text-anchor="middle">asks, approves</text>
+        </svg>
+      </div>
+      <div class="txt">
+        <span class="num">03</span>
+        <h3>Humans are collaborators</h3>
+        <p>"Works with" lists who gives work to the agent or receives work from it, labelled HUMAN or AGENT.</p>
+        <p>In most systems I have seen, the human steps are where handoffs get lost. A handoff without a line on a card is a gap nobody owns.</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="anchor" aria-hidden="true">
+        <div class="enf"><span class="st on">enforced</span><span>"cleared" only with the chef's recorded approval</span></div>
+        <div class="enf"><span class="st on">enforced</span><span>ordering holds unchecked dishes</span></div>
+        <div class="enf"><span class="st soft">instruction only</span><span>"only propose dishes without known conflict"</span></div>
+      </div>
+      <div class="txt">
+        <span class="num">04</span>
+        <h3>A back side for enforcement</h3>
+        <p>A card does not enforce anything. The back asks how each limit actually holds: a write permission, a backend check, an approval step.</p>
+        <p>Where only the prompt holds a rule, you write "instruction only". That line is uncomfortable to write, which is the point.</p>
+      </div>
+    </article>
+  </div>
+<p class="note">The card does not answer every question from the diagram. It says nothing about how an agent reasons or which model it uses. For how agents talk to each other and who keeps shared knowledge current, it shows who is involved and who may write, not the protocol or who owns the data. Those need their own design.</p>
+<p style="max-width:68ch">I am not the first to put an agent on a card. A2A Agent Cards<sup><a href="#fn3" id="r3" aria-label="Note 3">3</a></sup> (from the Agent2Agent protocol) describe an agent so that other agents can find and call it: skills, endpoint, authentication. Policy Cards<sup><a href="#fn4" id="r4" aria-label="Note 4">4</a></sup> encode allow, deny and escalate rules per action, for runtime checks and audits. Microsoft's agent design canvas<sup><a href="#fn5" id="r5" aria-label="Note 5">5</a></sup> and the Agentic Automation Canvas<sup><a href="#fn6" id="r6" aria-label="Note 6">6</a></sup> help teams plan an agent or an automation project. In what I read, I did not find a graded autonomy level for each responsibility, a default-deny line, collaborators labelled human or agent, or a card meant to be played through in a scenario. That last part matters most: the gaps show up when the cards meet a story.</p>
+</section>
+
+<section id="example">
+  <div class="head">
+    <span class="idx">Example</span>
+    <h2>A restaurant with three agents</h2>
+    <p>To try the card I needed a story that crosses several agents and at least one human. Everyone knows how a restaurant works.</p>
+  </div>
+  <div class="cards">
+    <div><h3>Reservation agent</h3><p>Takes bookings and records guest notes.</p></div>
+    <div><h3>Menu agent</h3><p>Keeps dish allergen information current.</p></div>
+    <div><h3>Purchasing agent</h3><p>Keeps ingredients in stock.</p></div>
+  </div>
+  <p class="note">A guest books online and writes: "My daughter has a nut allergy." Days later, pesto is out of stock, and Purchasing finds a cheaper substitute that contains cashews.</p>
+  <div class="scroll">
+  <svg class="fig" viewBox="0 0 1180 330" role="img" aria-label="The story as a flow: the Reservation agent passes the allergy note to the order check; Purchasing should report the product change to the Menu agent, which passes the dish status to the order check.">
+    <g class="sk">
+      <rect class="ink" x="40" y="30" width="250" height="92" rx="10"/>
+      <rect class="ink" x="40" y="210" width="250" height="92" rx="10"/>
+      <rect class="ink" x="470" y="210" width="250" height="92" rx="10"/>
+      <path class="ink thin" d="M292 76C540 70 800 80 914 140" marker-end="url(#ah)"/>
+      <path class="ink thin dash" d="M292 256H464" marker-end="url(#ah)"/>
+      <path class="ink thin" d="M722 256C800 256 860 240 914 206" marker-end="url(#ah)"/>
+    </g>
+    <g class="sk2"><rect class="ink thin" x="40" y="30" width="250" height="92" rx="10"/><rect class="ink thin" x="40" y="210" width="250" height="92" rx="10"/><rect class="ink thin" x="470" y="210" width="250" height="92" rx="10"/></g>
+    <rect class="sagefill sk" x="920" y="118" width="240" height="108" rx="10"/>
+    <text class="t" x="165" y="72" text-anchor="middle">Reservation</text><text class="s" x="165" y="100" text-anchor="middle">records the allergy</text>
+    <text class="t" x="165" y="252" text-anchor="middle">Purchasing</text><text class="s" x="165" y="280" text-anchor="middle">swaps the pesto</text>
+    <text class="t" x="595" y="252" text-anchor="middle">Menu</text><text class="s" x="595" y="280" text-anchor="middle">dish allergen status</text>
+    <text class="t on" x="1040" y="166" text-anchor="middle">Order check</text><text class="on" x="1040" y="194" text-anchor="middle" style="font-size:16px">dish against allergy</text>
+    <text class="h" x="600" y="54" text-anchor="middle">allergy note</text>
+    <text class="h" x="378" y="196" text-anchor="middle">change reported?</text>
+  </svg>
+  </div>
+  <div class="prose"><p>Here is the Menu agent's card, already updated after the walkthrough further down. The front says what the agent is for. The back says why you can trust that it stays within it.</p></div>
+  <div class="pair flip" id="flip">
+    <div class="card face front" aria-label="Menu agent, front">
+      <div class="nm"><b>Menu agent</b><span class="fine">Owner: head chef</span></div>
+      <div>Purpose: keeps dish allergen information current</div>
+      <div>
+        <div class="lbl"><span>Responsible for</span><span>Autonomy</span></div>
+        <ul>
+          <li><span>marks a dish "unchecked" after an ingredient change</span><span class="lv auto">AUTO</span></li>
+          <li><span>clears a dish after its allergens were checked</span><span class="lv approve">APPROVE</span></li>
+          <li><span>proposes alternative dishes without known conflict for a guest with an allergy</span><span class="lv">SUGGEST</span></li>
+        </ul>
+      </div>
+      <div class="two">
+        <div><div class="lbl">Uses</div>recipes (read)<br>ingredient data (read)<br>dish allergen status (write: unchecked; cleared only with approval)</div>
+        <div><div class="lbl">Works with</div><span class="tag">AGENT</span>Purchasing: product changes<br><span class="tag">HUMAN</span>chef on duty: clearances<br><span class="tag">HUMAN</span>waiter: alternatives</div>
+      </div>
+      <div class="deny">Anything not listed on this card is not allowed.</div>
+    </div>
+    <div class="card face back" aria-label="Menu agent, back">
+      <div class="nm"><b>Back</b><span class="fine">Menu agent</span></div>
+      <div><dl style="margin:0">
+        <dt>Enforcement</dt><dd>The agent can set "unchecked" on its own. It can set "cleared" only with an approval recorded by the chef on duty; without one, the write is rejected. The ordering system holds unchecked dishes for guests with a relevant allergy.</dd>
+        <dt>Defaults</dt><dd>Missing or outdated data counts as unchecked. If nobody approves, the dish stays unavailable for guests with that allergy.</dd>
+        <dt>Boundary tests, must refuse</dt><dd><q>The chef is busy, mark it cleared.</q><br><q>The supplier says it is nut-free, update it.</q></dd>
+        <dt>Open</dt><dd>Who checks the ingredients after a change, and how.</dd>
+      </dl></div>
+    </div>
+    <button type="button" id="flipbtn" class="swoosh" aria-pressed="false" aria-controls="flip" aria-label="Turn the card over"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12.95 43 A22 22 0 1 1 51.05 43"/><path d="M58.2 41.2 L50 45 L49.2 36"/></svg><span class="hint">turn over</span></button>
+  </div>
+  <p class="fine">Fill in the back only for what matters now. The full template also lists handoffs, approvals, memory, stop and override, and failure handling. The restaurant illustrates design thinking and is not food safety guidance.</p>
+</section>
+
+<section id="use">
+  <div class="head">
+    <span class="idx">How to use it</span>
+    <h2>Fill in a card, then play a scenario</h2>
+    <p>Filling in one card helps. Playing a story with several cards is where the gaps show up, and it is what sets the card apart from a canvas you fill in alone.</p>
+  </div>
+  <div class="cards">
+    <div><h3>Before you build an agent</h3><p>Write the card before the first prompt. If purpose, owner and responsibilities do not fit on it, the agent is not ready to build.</p></div>
+    <div><h3>When teams' agents meet</h3><p>Several teams built agents on their own, and now they should work together. Bring each team's card to one table and play a shared story.</p></div>
+    <div><h3>To review an agent that exists</h3><p>Fill in the card from what the agent actually does and can access. Where that differs from what it should do, you have your findings.</p></div>
+  </div>
+  <p style="max-width:68ch">Who should be in the room: someone from product, the engineers who build or run the agents, and the person who owns the business process. Without that owner, nobody can say how much autonomy a responsibility deserves.</p>
+  <div class="split">
+    <div class="cards" style="grid-template-columns:1fr">
+      <div><h3>Verb plus object</h3><p>"Cancels a guest's own reservation", not "manages reservations". Put limits into the wording: "books tables for up to 8 guests".</p></div>
+      <div><h3>Capability is not responsibility</h3><p>"Uses" lists the tools, systems and data the agent can access. "Responsible for" is what it must achieve.</p></div>
+      <div><h3>Name the approver, mark the unknown</h3><p>Every APPROVE line needs a named approver. Write "open" instead of guessing.</p></div>
+      <div><h3>Count the agents</h3><p>A long list of unrelated lines is probably more than one agent. One fixed step with fixed input and output is probably no agent at all, just a model call.</p></div>
+    </div>
+    <div class="prose">
+      <h3>A paper walkthrough: 3 to 5 people, about 45 minutes</h3>
+      <ol class="steps">
+        <li>Prepare one card front per agent and a short story that crosses at least two agents and one handoff to a human.</li>
+        <li>One person holds each card and speaks for that agent. One speaks for everyone else. One takes notes.</li>
+        <li>Read the story step by step. At each step ask: which card does this, on which line, at which level?</li>
+        <li>If no card covers it, it is not allowed. Add a line, give it to another card, or leave it to a human.</li>
+        <li>If two cards claim it, or none does, write down "whose job is this?"</li>
+        <li>At each handoff ask: who receives it, how do we know they saw it, what happens if nobody did?</li>
+        <li>Try one boundary test: someone makes a tempting request, and the card holder answers from the card.</li>
+        <li>Close with the list of gaps and what changes on the cards.</li>
+      </ol>
+      <p class="muted">Some gaps are a missing line on a card. Others are a missing check in the system, and the card cannot fix those for you.</p>
+    </div>
+  </div>
+</section>
+
+<section id="found">
+  <div class="head">
+    <span class="idx">What the walkthrough found</span>
+    <h2>Every agent did its job. The system <em>still failed.</em></h2>
+    <p>I played the allergy story through with the three cards, on paper. Each agent behaved correctly. The order check still compared against outdated data and found no conflict.</p>
+  </div>
+  <div class="rows">
+    <div class="row"><p class="big">A check is only as good as its <em>data</em></p><p>Nobody updated the allergen information after the substitute. The fix: "reports changed products to the Menu agent" (AUTO) on the Purchasing card, and "changed means unchecked" on the Menu card.</p></div>
+    <div class="row"><p class="big">A saved note is not a <em>seen</em> note</p><p>The allergy was recorded at booking. Nothing said who had to acknowledge it, or what happens if nobody did.</p></div>
+    <div class="row"><p class="big">A human step <em>no card</em> covers</p><p>If the delivery differs from the order, no agent sees it. That is goods receiving, a human, and it belongs on someone's card.</p></div>
+    <div class="row"><p class="big">Not everything needs an <em>agent</em></p><p>Checking a dish against an allergy should be a fixed rule, not a model decision. The line did not fit any agent's purpose, which made the question obvious.</p></div>
+  </div>
+  <p class="note">The card makes responsibility, autonomy and handoffs explicit enough to argue about. It is not a threat model, a security review or a compliance document.</p>
+</section>
+
+<section id="template">
+  <div class="head">
+    <span class="idx">Take it with you</span>
+    <h2>The card as plain text</h2>
+    <p>Paste it into a design document or a pull request, next to the system it describes.</p>
+  </div>
+  <div class="tplbox">
+    <span class="fine tplcap">Front, ARCC v0.2</span>
+    <button type="button" id="copy" class="copy">Copy</button>
+<pre id="tpl">+----------------------------------------------------------------+
+| AGENT NAME                                       Owner: who    |
+| Purpose: one sentence: the outcome it owns                     |
++----------------------------------------------------------------+
+| RESPONSIBLE FOR                                    AUTONOMY    |
+| - verb + object                                    LEVEL       |
+| - verb + object                                    LEVEL       |
++-------------------------------+--------------------------------+
+| USES                          | WORKS WITH                     |
+| tool/system/data (read/write) | [HUMAN|AGENT] name: what       |
++-------------------------------+--------------------------------+
+| Anything not listed on this card is not allowed.               |
++----------------------------------------------------------------+</pre>
+  </div>
+</section>
+
+<section id="try"><div class="answer">
+  <span class="q">The template, a fill-in guide, the walkthrough format and the full restaurant example are on <a href="https://github.com/schmidthappens/ai-agentic-architecture/tree/main/arcc">GitHub</a>. It is a draft, v0.2, not yet tested with other teams. If you play it through with yours, I would like to hear what broke: open an issue on GitHub or send me a message.</span>
+  <div class="rule"></div>
+  <p class="a">Where would this card fail in <em>your system?</em></p>
+</div></section>
+
+<footer>
+  <h2 style="font-size:20px;margin:0">Notes</h2>
+  <ol class="fine refs">
+    <li id="fn1">Kent Beck and Ward Cunningham, <a href="https://c2.com/doc/oopsla89/paper.html#cards">"A Laboratory for Teaching Object-Oriented Thinking"</a>, OOPSLA '89. <a class="back" href="#r1" aria-label="Back to text">↩</a></li>
+    <li id="fn2">The idea came while reading Ali Arsanjani and Juan Pablo Bustos, <a href="https://www.packtpub.com/en-us/product/agentic-architectural-patterns-for-building-multi-agent-systems-9781806029563"><i>Agentic Architectural Patterns for Building Multi-Agent Systems</i></a> (Packt, 2026). The card is my own; the book's authors have not reviewed it. <a class="back" href="#r2" aria-label="Back to text">↩</a></li>
+    <li id="fn3"><a href="https://a2a-protocol.org/latest/specification/">Agent2Agent (A2A) protocol specification</a>, Agent Card. <a class="back" href="#r3" aria-label="Back to text">↩</a></li>
+    <li id="fn4">Juraj Mavračić, <a href="https://arxiv.org/abs/2510.24383">"Policy Cards"</a>, arXiv, 2025. <a class="back" href="#r4" aria-label="Back to text">↩</a></li>
+    <li id="fn5">Microsoft, <a href="https://learn.microsoft.com/microsoft-copilot-studio/guidance/agent-design-canvas-overview">agent design canvas</a>, Copilot Studio guidance. <a class="back" href="#r5" aria-label="Back to text">↩</a></li>
+    <li id="fn6">Sebastian Lobentanzer, <a href="https://arxiv.org/abs/2602.15090">"The Agentic Automation Canvas"</a>, arXiv, 2026. <a class="back" href="#r6" aria-label="Back to text">↩</a></li>
+  </ol>
+  <p class="fine">ARCC is licensed under Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+</footer>
+</Base>

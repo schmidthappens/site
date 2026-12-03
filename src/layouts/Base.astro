@@ -1,0 +1,70 @@
+---
+import '@fontsource-variable/inter/opsz.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  nav?: [string, string][];
+}
+const { title, description, nav = [] } = Astro.props;
+const pageTitle = title === site.name ? site.name : `${title} · ${site.name}`;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{pageTitle}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={new URL(Astro.url.pathname, site.url)}>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="rough" filterUnits="userSpaceOnUse" x="-50" y="-50" width="1600" height="1000"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="rough2" filterUnits="userSpaceOnUse" x="-50" y="-50" width="1600" height="1000"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="G" yChannelSelector="R"/></filter>
+  <marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1.5L10.5 6L1 10.5" fill="none" style="stroke:var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs></svg>
+
+<nav class="toc" aria-label="Sections"><a class="mark" href="/">{site.brand}<i>.</i></a>{nav.map(([href, label]) => <a href={href}>{label}</a>)}</nav>
+
+<main id="content">
+<slot />
+</main>
+
+<footer class="site-foot">
+  <span>© 2026 {site.name}, Berlin</span>
+  <nav aria-label="Footer">
+    <a href="/#writing">Writing</a>
+    <a href={site.github}>GitHub</a>
+    <a href="/imprint/">Imprint</a>
+    <a href="/privacy/">Privacy</a>
+  </nav>
+</footer>
+
+<script is:inline>
+{
+  const flip=document.getElementById('flip'),fb=document.getElementById('flipbtn');
+  if(flip&&fb)fb.addEventListener('click',()=>{const on=flip.classList.toggle('is-flipped');fb.setAttribute('aria-pressed',String(on));fb.setAttribute('aria-label',on?'Turn the card back':'Turn the card over');fb.querySelector('.hint').textContent=on?'turn back':'turn over'});
+  const btn=document.getElementById('copy'),tpl=document.getElementById('tpl');
+  if(btn&&tpl)btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(tpl.textContent);btn.textContent='Copied'}catch(e){btn.textContent='Select and copy'}setTimeout(()=>{btn.textContent='Copy'},2000)});
+  const NS='http://www.w3.org/2000/svg';
+  const figs=[...document.querySelectorAll('svg.fig')];
+  figs.forEach(svg=>svg.querySelectorAll('path[marker-end]').forEach(p=>{
+    let len=0;try{len=p.getTotalLength()}catch(e){}
+    if(len<40)return;
+    const c=document.createElementNS(NS,'circle');c.setAttribute('r','4');c.setAttribute('class','mover');
+    const m=document.createElementNS(NS,'animateMotion');
+    m.setAttribute('path',p.getAttribute('d'));m.setAttribute('dur',Math.max(1.6,len/70).toFixed(2)+'s');
+    m.setAttribute('repeatCount','indefinite');
+    c.appendChild(m);(p.closest('g.sk')||p).parentNode.appendChild(c);
+  }));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('still');figs.forEach(s=>{try{s.pauseAnimations()}catch(e){}})}
+}
+</script>
+</body>
+</html>

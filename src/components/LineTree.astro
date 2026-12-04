@@ -88,6 +88,12 @@ const washes: [string, string, string, number][] = [
   ['hill', hill, '#BFCB9F', 0.55],
   ['meadow', meadow, '#8FAE78', 0.7],
 ];
+// paint order: back to front, then the trees one by one, like separate brush strokes
+const strokes = [
+  ...washes.map(([id, path]) => ({ d: path, fill: `url(#w-${id})`, cls: '' })),
+  ...treeFills.map((t) => ({ d: t, fill: undefined, cls: 'w-tree' })),
+];
+const delay = (i: number) => (i < 3 ? 1.1 + i * 0.55 : 2.6 + (i - 3) * 0.16).toFixed(2);
 ---
 <svg class="linetree" viewBox="0 0 800 700" role="img" aria-label="A mountain, a hill and a forest drawn in one continuous line; below the trees the line becomes a routed trace with connection nodes, joining the trees like services on a shared platform" focusable="false">
   <defs>
@@ -108,11 +114,21 @@ const washes: [string, string, string, number][] = [
         <stop offset="1" stop-color={color} stop-opacity="0" />
       </linearGradient>
     ))}
+    <linearGradient id="flow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.44" stop-color="#fff" />
+      <stop offset="0.55" stop-color="#000" />
+    </linearGradient>
+    {strokes.map((_, i) => (
+      <mask id={`m-${i}`} maskContentUnits="objectBoundingBox" x="-0.2" y="-0.2" width="1.4" height="1.5">
+        <rect class="flow" x="-0.2" y="-0.3" width="1.4" height="3" fill="url(#flow)" style={`animation-delay:${delay(i)}s`} />
+      </mask>
+    ))}
   </defs>
   <circle class="amber" cx="548" cy="150" r="90" />
-  <g class="wash" filter="url(#wash)">
-    {washes.map(([id, path]) => <path d={path} fill={`url(#w-${id})`} />)}
-    {treeFills.map((t) => <path class="w-tree" d={t} />)}
+  <g class="wash">
+    {strokes.map((s, i) => (
+      <g mask={`url(#m-${i})`}><path class={s.cls || undefined} d={s.d} fill={s.fill} filter="url(#wash)" /></g>
+    ))}
   </g>
   <path class="line" d={d} pathLength="1" />
 </svg>

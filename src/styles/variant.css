@@ -83,11 +83,12 @@ a:hover>.ic{transform:rotate(45deg)}
   .lx-hero-txt>*{animation:rise .9s cubic-bezier(.2,.7,.1,1) both}
   .lx-hero h1{animation-delay:.06s}.lx-hero .lx-sub{animation-delay:.12s}.lx-hero .lx-cta{animation-delay:.18s}.lx-new{animation-delay:.24s}
   .linetree .line{stroke-dasharray:1;stroke-dashoffset:1;animation:lx-draw 2.6s cubic-bezier(.45,.05,.25,1) .2s forwards}
-  .linetree .wash{opacity:0;animation:lx-fade 1.6s ease 1.4s forwards}
+  .linetree .flow{animation:lx-flow 1.5s cubic-bezier(.3,.6,.25,1) both}
   .linetree .amber{transform-origin:548px 150px;animation:lx-sun 1.2s cubic-bezier(.2,.7,.1,1) both}
 }
 @keyframes lx-draw{to{stroke-dashoffset:0}}
-@keyframes lx-fade{to{opacity:1}}
+@keyframes lx-flow{from{transform:translateY(-1.5px)}}
+.linetree .flow{transform:translateY(.08px)}
 @keyframes lx-sun{from{opacity:0;transform:scale(.85)}}
 
 /* sections */

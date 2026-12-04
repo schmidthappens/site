@@ -1,0 +1,45 @@
+/* Tailwind for the shadcn/ui islands only. Imported by the island components, so it ships only on pages
+   that use them. No preflight: the site's own reset and type stay in charge. Utilities are unlayered on
+   purpose, so they beat the site's element rules (button, input) by specificity. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tw-animate-css";
+@source "../components/ui";
+@source "../components/arcc";
+@tailwind utilities source(none);
+
+@custom-variant dark (&:is([data-theme=dark] *));
+
+/* shadcn tokens mapped onto the site tokens, so light and dark follow the site theme. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--paper);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--paper);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--bg);
+  --color-secondary: var(--sheet);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--sheet);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--mist);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--hi);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--hi);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: var(--r-md, 14px);
+  --radius-xl: var(--r-lg, 22px);
+  --font-sans: var(--sans);
+}
+
+/* Minimal preflight, only for shadcn parts (they carry data-slot). Layered, so utilities still win. */
+@layer base {
+  [data-slot], [data-slot] *, [data-slot]::before, [data-slot]::after { box-sizing: border-box; border: 0 solid var(--color-border); }
+  button[data-slot], input[data-slot], textarea[data-slot] { font: inherit; color: inherit; background-color: transparent; margin: 0; letter-spacing: inherit; }
+  button[data-slot] { cursor: pointer; }
+  button[data-slot]:disabled { cursor: default; }
+}

@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
+import ArccBuilder from '../../../components/arcc/ArccBuilder';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -23,39 +24,7 @@ const jsonLd = {
   <a class="btn secondary jump no-print" href="#card-preview">Jump to the card and checks <span class="arrow" aria-hidden="true"></span></a>
 </header>
 
-<div class="builder">
-  <form id="arcc-editor" class="editor no-print" aria-label="Card editor" onsubmit="return false">
-    <p class="fine">Loading the editor…</p>
-  </form>
-
-  <div class="preview" id="card-preview">
-    <div class="preview-sticky">
-      <div class="pair flip" id="flip" aria-live="off">
-        <button type="button" id="flipbtn" class="swoosh no-print" aria-pressed="false" aria-controls="flip"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12.95 43 A22 22 0 1 1 51.05 43"/><path d="M58.2 41.2 L50 45 L49.2 36"/></svg><span class="hint">turn over</span></button>
-      </div>
-
-      <div class="actions-row no-print" role="group" aria-label="Export">
-        <button type="button" class="btn primary" id="act-print"><Icon name="check-square" size={18} />Print</button>
-        <button type="button" class="btn ghost" id="act-text">Copy as text card</button>
-        <button type="button" class="btn ghost" id="act-md">Copy Markdown</button>
-        <button type="button" class="btn ghost" id="act-dl">Download .md</button>
-        <button type="button" class="btn ghost" id="act-link">Copy share link</button>
-      </div>
-      <p class="status no-print" id="arcc-status" role="status" aria-live="polite"></p>
-
-      <section class="checks panel no-print" aria-labelledby="checks-h">
-        <div class="checks-top"><h2 id="checks-h">Checks</h2><span class="badge" id="arcc-score"></span></div>
-        <ul id="arcc-checks"></ul>
-        <p class="fine">The checks find gaps in form, not flaws in design. Those show up when you play a story through with the cards of everyone involved.</p>
-      </section>
-
-      <div class="start-over no-print">
-        <button type="button" class="btn ghost" id="act-example">Load the example</button>
-        <button type="button" class="btn ghost" id="act-clear">Start a new card</button>
-      </div>
-    </div>
-  </div>
-</div>
+<ArccBuilder client:load />
 
 <section class="levels no-print" aria-labelledby="levels-h">
   <div class="sec-title"><h2 id="levels-h">The four autonomy levels</h2></div>
@@ -68,7 +37,4 @@ const jsonLd = {
   <p class="fine">ARCC v0.2, a draft. Card format licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 </section>
 
-<script>
-  import '../../../scripts/arcc-ui';
-</script>
 </Base>

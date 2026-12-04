@@ -2,6 +2,8 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
+import tailwindcss from '@tailwindcss/vite';
 
 // dev-only pages (colophon, imprint, privacy): served by `astro dev`, not built for publishing
 const devPages = {
@@ -17,5 +19,7 @@ const devPages = {
 export default defineConfig({
   site: 'https://schmidthappens.de',
   trailingSlash: 'always',
-  integrations: [devPages, mdx(), sitemap({ filter: (page) => !page.includes('/404') })],
+  // Tailwind only feeds the shadcn/ui islands (see src/styles/ui.css); the site's own CSS stays as it is.
+  vite: { plugins: [tailwindcss()] },
+  integrations: [devPages, react(), mdx(), sitemap({ filter: (page) => !page.includes('/404') })],
 });

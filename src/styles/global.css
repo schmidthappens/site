@@ -540,8 +540,8 @@ a.panel:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
 .cv-side{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
-.cv-photo{display:block;width:clamp(180px,22vw,320px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:var(--sh-soft,0 10px 30px rgba(24,61,43,.12))}
-@media(max-width:640px){.cv-head{grid-template-columns:1fr}.cv-side{flex-direction:row;align-items:center;justify-content:flex-start}.cv-photo{width:140px}}
+.cv-photo{display:block;transform:scaleX(-1);width:clamp(150px,16vw,240px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:var(--sh-soft,0 10px 30px rgba(24,61,43,.12))}
+@media(max-width:640px){.cv-head{grid-template-columns:1fr}.cv-side{flex-direction:row;align-items:center;justify-content:flex-start}.cv-photo{width:120px}}
 @media print{.cv-head{grid-template-columns:1fr auto}.cv-photo{width:30mm;height:30mm;border-radius:50%;box-shadow:none}}
 
 /* ---------- home: tech grows into forest ---------- */

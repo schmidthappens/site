@@ -13,7 +13,7 @@ import portrait from '../../assets/portrait-head.jpg';
 <header class="page-head cv-head" style="max-width:none">
   <div style="display:flex;flex-direction:column;gap:14px">
     <p class="kicker">Curriculum vitae</p>
-    <h1>{site.name}</h1>
+    <h1>{site.name.split(' ')[0]} <em>{site.name.split(' ').slice(1).join(' ')}</em></h1>
     <p class="lede">{site.role} at {site.employer}, {site.city}</p>
     <p class="cv-contact print-only">
       <span>{site.url.replace('https://', '')}</span>

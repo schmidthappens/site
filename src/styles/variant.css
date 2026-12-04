@@ -78,8 +78,8 @@ a:hover>.ic{transform:rotate(45deg)}
 .linetree{overflow:visible}
 .linetree .wash{mix-blend-mode:multiply;transform:translate(-5px,6px)}
 .linetree .wash path{opacity:.85}
-.linetree .w-tree{fill:#2E5D45}.linetree .w-tree.far{fill:#647D63}
-.linetree .line.fl{stroke-width:2.2}.linetree .line.fd{stroke-width:1.6}.linetree .line.rope{stroke-width:1.4;stroke:#A65A2A}
+.linetree .w-tree{fill:#2E5D45;opacity:.7}.linetree .w-tree.far{fill:#647D63}
+.linetree .line.fl{stroke-width:2.2}.linetree .linetree .line.rope{stroke-width:1.4;stroke:#A65A2A}
 .linetree .who circle,.linetree .who .jk{fill:var(--pink)}.linetree .who .pk{fill:#647D63}.linetree .who.guide .jk{fill:#A65A2A}
 .linetree .who .limb{fill:none;stroke:var(--pink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.linetree .who .arm{stroke-width:1.7}.linetree .who .thin{stroke-width:.9}
 .linetree .line{fill:none;stroke:var(--pink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
@@ -92,14 +92,12 @@ a:hover>.ic{transform:rotate(45deg)}
   .linetree .who{opacity:0;animation:lx-fade .5s ease forwards}
   .linetree .flow{animation:lx-flow 1s cubic-bezier(.3,.6,.25,1) both}
   .linetree .sun{animation:lx-sun 1.2s cubic-bezier(.2,.7,.1,1) both}
-  .linetree .face{animation:lx-sun 1s cubic-bezier(.2,.7,.1,1) .35s both}
-  .linetree .bob{animation:lx-bob 6s ease-in-out 1.4s infinite}
+  .linetree .face{animation:lx-sun 1s cubic-bezier(.2,.7,.1,1) 2.6s both}
 }
 @keyframes lx-draw{to{stroke-dashoffset:0}}
 @keyframes lx-fade{to{opacity:1}}
 @keyframes lx-flow{from{transform:translateY(-1.5px)}}
 .linetree .flow{transform:translateY(.08px)}
-@keyframes lx-bob{50%{transform:translateY(-6px)}}
 @keyframes lx-sun{from{opacity:0;transform:scale(.85)}}
 
 /* sections */
@@ -227,11 +225,7 @@ body .site-foot{width:auto;max-width:calc(var(--wide) - 2*(var(--gut) + var(--pa
 .lx-portrait img{width:auto;height:112%}
 @media(max-width:860px){.lx-portrait img{width:120%;height:auto}}
 
-/* hero and about read as one card: no gap, shared ground, joined by a routed trace with nodes */
+/* hero and about read as one card: no gap, shared ground */
 .lx-hero{border-end-start-radius:0;border-end-end-radius:0;min-height:min(74vh,720px)}
 .lx-hero + .lx-sec{margin-top:calc(-1 * var(--gap))}
 .lx-hero + .lx-sec .lx-panel.about{position:relative;background:#F4F1E7;border-start-start-radius:0;border-start-end-radius:0}
-.lx-hero + .lx-sec .lx-panel.about::before{content:'';position:absolute;top:0;left:var(--pad);right:var(--pad);height:2px;background:#183D2B;opacity:.85}
-.lx-hero + .lx-sec .lx-panel.about::after{content:'';position:absolute;top:-5px;left:calc(var(--pad) - 6px);right:calc(var(--pad) - 6px);height:12px;
-  background:radial-gradient(circle at 6px 6px,#F4F1E7 3.2px,#183D2B 3.4px 5.6px,transparent 5.8px) left/12px 12px no-repeat,
-             radial-gradient(circle at 6px 6px,#F4F1E7 3.2px,#183D2B 3.4px 5.6px,transparent 5.8px) right/12px 12px no-repeat}

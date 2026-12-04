@@ -50,21 +50,6 @@ function conifer(c: number, base: number, w: number, h: number, tiers: number, l
 }
 
 // inner strokes for a conifer, like the flank lines on the mountain: a trunk hint
-// rising from the foot, and one drooping branch stroke per tier on alternating sides
-function coniferDetail(c: number, base: number, w: number, h: number, tiers: number, lean = 0) {
-  const step = 0.82 / tiers;
-  const at = (k: number) => c + lean * k * (w / 10);
-  let d = `M ${n(c)} ${n(base)}` + soft([c, base], [at(1.2), base - h * 0.34], w * 0.05);
-  for (let k = 0; k < tiers - 1; k++) {
-    const side = k % 2 ? 1 : -1;
-    const shrink = 1 - k / (tiers + 0.6);
-    const y0 = base - h * (0.1 + (k + 0.55) * step);
-    const from: P = [at(k + 0.5), y0];
-    const to: P = [at(k) + side * w * shrink * 0.62, base - h * (0.1 + k * step) - h * step * 0.12];
-    d += ` M ${n(from[0])} ${n(from[1])}` + soft(from, to, side * w * 0.1);
-  }
-  return d;
-}
 
 // the hill line as cubic segments (right to left), sampled so trees can stand on it
 const hillSegs: [P, P, P, P][] = [
@@ -99,15 +84,13 @@ function ground(x0: number, x1: number) {
 type Tree = [number, number, number, number, number?, number?];
 // front: single trees spread along the ground line, between the nodes
 const front: Tree[] = [
-  [124, 26, 132, 3, -0.4, 0.1], [180, 36, 186, 4, 0.3], [236, 24, 112, 3, 0.2],
-  [338, 34, 172, 4, -0.3, 0.08], [400, 26, 126, 3, 0.3, -0.1], [458, 30, 150, 3, -0.2],
-  [598, 28, 138, 3, 0.3], [654, 36, 182, 4, -0.2, 0.12], [712, 22, 104, 3, 0.2],
+  [180, 36, 186, 4, 0.3], [236, 24, 112, 3, 0.2],
+  [400, 26, 126, 3, 0.3, -0.1],
+  [598, 28, 138, 3, 0.3], [654, 36, 182, 4, -0.2, 0.12],
 ];
 // back: smaller, thinner trees scattered on the hill, the tree line thinning out
 const back: Tree[] = [
-  [300, 11, 50, 3, 0.2], [324, 14, 66, 3, -0.2, 0.1], [348, 9, 40, 2, 0.1],
-  [432, 12, 54, 3, -0.1], [582, 14, 64, 3, -0.2, 0.1], [606, 9, 38, 2],
-  [664, 8, 32, 2, 0.1],
+  [324, 14, 66, 3, -0.2, 0.1], [348, 9, 40, 2, 0.1], [606, 9, 38, 2],
 ];
 // a rope team on the hill, walking uphill to the left: a guide out front pointing
 // the way up, three climbers behind with poles, joined by one rope.
@@ -131,7 +114,6 @@ const fig = {
   back: 'M 0.8 -17.6 L 1.6 -13.8 L 0.6 -11.6',
 };
 
-const frontDetails = front.map(([c, ...r]) => coniferDetail(c, gy(c) + 1, r[0], r[1], r[2], r[3]));
 const frontLines = front.map(([c, ...r]) => conifer(c, gy(c) + 1, ...(r as [number, number, number])));
 const backLines = back.map(([c, ...r]) => conifer(c, hillY(c), ...(r as [number, number, number])));
 
@@ -181,7 +163,7 @@ const strokes = [
 const delay = (i: number) => (i < 3 ? 2.5 + i * 0.3 : 3.25 + (i - 3) * 0.035).toFixed(2);
 // inked after the line: front trees, then the hill trees and the flanks
 const inked = [
-  ...frontLines.flatMap((d, i) => [{ d, cls: 'tl' }, { d: frontDetails[i], cls: 'tl fd' }]),
+  ...frontLines.map((d) => ({ d, cls: 'tl' })),
   ...backLines.map((d) => ({ d, cls: 'tl fl' })),
   ...flanks.map((d) => ({ d, cls: 'tl fl' })),
   { d: rope, cls: 'tl rope' },
@@ -192,17 +174,11 @@ const inked = [
     <filter id={`${idp}-wash`} x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="4" result="warp" />
       <feDisplacementMap in="SourceGraphic" in2="warp" scale="16" xChannelSelector="R" yChannelSelector="G" result="shape" />
-      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="11" result="bloom" />
-      <feColorMatrix in="bloom" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.35" result="mottle" />
-      <feComposite in="shape" in2="mottle" operator="in" result="body" />
-      <feMorphology in="shape" operator="erode" radius="2" result="inner" />
-      <feComposite in="shape" in2="inner" operator="out" result="rim" />
-      <feMerge><feMergeNode in="body" /><feMergeNode in="rim" /></feMerge>
     </filter>
     {washes.map(([id, , color, fade]) => (
       <linearGradient id={`${idp}-w-${id}`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color={color} />
-        <stop offset={fade} stop-color={color} stop-opacity="0.75" />
+        <stop offset="0" stop-color={color} stop-opacity="0.55" />
+        <stop offset={fade} stop-color={color} stop-opacity="0.35" />
         <stop offset="1" stop-color={color} stop-opacity="0" />
       </linearGradient>
     ))}
@@ -243,16 +219,15 @@ const inked = [
       <defs>
         <clipPath id={`${idp}-face`}><circle cx={pc.cx} cy={pc.cy} r={pc.r} /></clipPath>
         <filter id={`${idp}-lift`} x="-40%" y="-40%" width="180%" height="190%">
-          <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0D2418" flood-opacity=".18" />
-          <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#0D2418" flood-opacity=".22" />
+          <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0D2418" flood-opacity=".14" />
         </filter>
         <radialGradient id={`${idp}-shade`} cx="35%" cy="28%" r="80%">
-          <stop offset="0" stop-color="#fff" stop-opacity=".22" />
+          <stop offset="0" stop-color="#fff" stop-opacity=".12" />
           <stop offset=".55" stop-color="#fff" stop-opacity="0" />
-          <stop offset="1" stop-color="#0D2418" stop-opacity=".28" />
+          <stop offset="1" stop-color="#0D2418" stop-opacity=".14" />
         </radialGradient>
       </defs>
-      <g class="bob">
+      <g>
         <circle class="disc" cx={pc.cx} cy={pc.cy} r={pc.r} filter={`url(#${idp}-lift)`} />
         <g clip-path={`url(#${idp}-face)`}>
           {/* unmirrored: on the left the face already turns towards the mountain */}

@@ -93,7 +93,7 @@ const strokes = [
   ...washes.map(([id, path]) => ({ d: path, fill: `url(#w-${id})`, cls: '' })),
   ...treeFills.map((t) => ({ d: t, fill: undefined, cls: 'w-tree' })),
 ];
-const delay = (i: number) => (i < 3 ? 1.1 + i * 0.55 : 2.6 + (i - 3) * 0.16).toFixed(2);
+const delay = (i: number) => (i < 3 ? 2.9 + i * 0.5 : 4.3 + (i - 3) * 0.16).toFixed(2);
 ---
 <svg class="linetree" viewBox="0 0 800 700" role="img" aria-label="A mountain, a hill and a forest drawn in one continuous line; below the trees the line becomes a routed trace with connection nodes, joining the trees like services on a shared platform" focusable="false">
   <defs>

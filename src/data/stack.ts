@@ -9,4 +9,6 @@ export const stack: StackGroup[] = [
   { title: 'Delivery', tone: 'cloud', items: ['GitHub Actions', 'TeamCity', 'Git'] },
   { title: 'Identity and observability', tone: 'trust', items: ['Keycloak', 'OAuth 2.0', 'OpenID Connect', 'OpenTelemetry'] },
   { title: 'AI and agents', tone: 'ai', items: ['Claude Code', 'Model Context Protocol', 'Agent skills', 'Amazon Bedrock'] },
+  // industries worked in: Europace (fintech), itemis clients (automotive, insurance), Qyotta (telecommunications)
+  { title: 'Industries', tone: 'trust', items: ['Fintech and mortgage lending', 'Automotive', 'Insurance', 'Telecommunications'] },
 ];

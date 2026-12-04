@@ -1,0 +1,25 @@
+---
+// One continuous line: ground, trunk, a canopy outline with circuit traces and
+// node loops inside, roots that turn into a circuit trace. Amber disc behind.
+const d = [
+  'M 30 620 C 140 612, 260 628, 340 618',
+  'C 368 614, 378 590, 378 556 C 378 520, 374 492, 372 470',
+  'C 360 440, 330 420, 300 410 L 250 410 L 222 382',
+  'a 8 8 0 1 1 -11 -11 a 8 8 0 1 1 11 11',
+  'C 196 380, 170 408, 148 390',
+  'C 98 380, 88 310, 138 290 C 108 230, 160 178, 215 195',
+  'C 220 128, 300 98, 345 140 C 380 78, 482 80, 505 140',
+  'C 562 110, 642 160, 620 225 C 692 250, 690 342, 630 360',
+  'C 640 420, 570 452, 530 425 C 510 420, 490 410, 482 395 L 482 300',
+  'a 8 8 0 1 1 0 -16 a 8 8 0 1 1 0 16',
+  'L 482 350 L 418 414 L 416 470',
+  'C 414 500, 412 525, 414 556 C 416 592, 428 614, 452 618',
+  'L 520 618 L 552 586 L 616 586',
+  'a 8 8 0 1 1 16 0 a 8 8 0 1 1 -16 0',
+  'C 650 600, 690 622, 770 614',
+].join(' ');
+---
+<svg class="linetree" viewBox="0 0 800 700" role="img" aria-label="A tree drawn in one continuous line; its branches and roots end in circuit traces" focusable="false">
+  <circle class="amber" cx="500" cy="215" r="150" />
+  <path class="line" d={d} pathLength="1" />
+</svg>

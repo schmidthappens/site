@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ProjectArt from '../components/ProjectArt.astro';
-import Scene from '../components/Scene.astro';
+import LineTree from '../components/LineTree.astro';
 import { site, articles, fmtDate } from '../data/site';
 import { experience } from '../data/experience';
 import { projects } from '../data/projects';
@@ -41,22 +41,17 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
 ---
 <Base title={site.name} description={site.description} type="profile" jsonLd={jsonLd}>
 <header class="lx-hero">
-  <Scene />
   <div class="lx-hero-txt">
-    <p class="lx-chip glass"><span class="dot" aria-hidden="true"></span>{site.name} · engineering leader and architect</p>
+    <p class="lx-hi">Hi, I am Martin.</p>
     <h1>I build platforms, and the <em>teams</em> behind them.</h1>
-    <p class="lx-sub">Identity and access, platform architecture, and lately: how agents get responsibilities, limits and owners.</p>
+    <p class="lx-sub">Identity and access, platform architecture, and growing the people who build and run them.</p>
     <div class="lx-cta">
       <a class="lx-btn lime" href={`/articles/${featured.slug}/`}>Read the latest article<span class="ic" set:html={arrow} /></a>
-      <a class="lx-btn glass" href="/cv/">CV</a>
+      <a class="lx-btn line" href="/cv/">CV</a>
     </div>
+    <a class="lx-new" href="/tools/arcc/">New: the ARCC card builder<span aria-hidden="true">→</span></a>
   </div>
-  <aside class="lx-now glass" aria-label="Currently">
-    <div class="top"><span class="lx-tag"><span class="dot" aria-hidden="true"></span>Now</span><span class="where">{site.city}</span></div>
-    <p class="role">{site.role}</p>
-    <p class="org">at {site.employer}</p>
-    <a class="row" href="/tools/arcc/">Try the ARCC card builder<span class="ic light" set:html={arrow} /></a>
-  </aside>
+  <figure class="lx-art"><LineTree /></figure>
 </header>
 
 <section class="lx-sec" aria-labelledby="about-h">

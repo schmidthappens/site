@@ -7,8 +7,8 @@ Martin Schmidt's personal website: home, writing, projects, CV. Astro (static) w
 - Language on the site: English. Short, plain sentences; no superlatives.
 - Nothing work-internal: no internal projects, meetings, roles or strategy details from the employer. Public LinkedIn facts are fine.
 - Do not invent personal facts (address, contact, CV entries). Mark gaps as TODO.
-- Imprint and privacy are dev-only drafts with TODOs; complete them before they are published.
-- The repo is public: no personal contact data, no employer-internal details, no secrets in code, docs or commit messages.
+- Imprint (`/imprint/`, German, `src/pages/imprint.astro`) is published; its email `me@schmidthappens.de` is the one allowed contact address on the site. Privacy is still a dev-only draft with TODOs; complete it before publishing.
+- The repo is public: no personal contact data beyond the imprint, no employer-internal details, no secrets in code, docs or commit messages.
 - Commits: conventional commits (`feat:`, `fix:`, `docs:`, `content:`, `style:`), no ticket id.
 
 ## Structure
@@ -18,7 +18,7 @@ Martin Schmidt's personal website: home, writing, projects, CV. Astro (static) w
 - `src/layouts/Base.astro`: page frame (top bar, optional in-page nav, footer), SEO/Open Graph/JSON-LD head, inline script (theme, card flip, copy button, sketch animation).
 - Components: `Mark.astro` (B3-02), `Factory.astro` (SF-B3-02), `Icon.astro` (icons from `design/system/icons`), `ProjectArt.astro`.
 - Data: `src/data/site.ts` (site info, positioning, main nav, articles), `experience.ts`, `skills.ts` (draft), `projects.ts`, `focus.ts`.
-- Pages: `/` home, `/writing/`, `/articles/<slug>/`, `/projects/`, `/cv/` (prints to PDF), `/tools/arcc/` (ARCC card builder), `/404`, `/rss.xml`. Dev-only (injected in `astro.config.mjs` from `src/dev/`, not published): `/colophon/`, `/imprint/`, `/privacy/`.
+- Pages: `/` home, `/writing/`, `/articles/<slug>/`, `/projects/`, `/cv/` (prints to PDF), `/tools/arcc/` (ARCC card builder), `/imprint/`, `/404`, `/rss.xml`. Dev-only (injected in `astro.config.mjs` from `src/dev/`, not published): `/colophon/`, `/privacy/`.
 - New article: add a page under `src/pages/articles/`, an entry in `articles`, and an Open Graph card in `design/tools/og.mjs` (`node design/tools/og.mjs` writes `public/og/*.png`).
 - ARCC card builder: pure logic in `src/scripts/arcc.ts` (checks, text/Markdown export, share-link encoding), UI is the React island `src/components/arcc/ArccBuilder.tsx` (`client:load`). Everything renders as React text, never `dangerouslySetInnerHTML`; the card lives in `localStorage` (`arcc-card-v1`) or the URL fragment `#c=`. Checks follow the fill-in guide in `schmidthappens/ai-agentic-architecture`; change both together.
 - UI components: interactive tools are React islands built on shadcn/ui base components in `src/components/ui/` (Radix via `radix-ui`, icons `lucide-react`, `cn()` in `src/lib/utils.ts`). Standing permission: add or regenerate shadcn components (`npx shadcn@latest add <name>`) whenever a tool needs one; fix the generated `cn` import to `@/lib/utils`. Tailwind v4 is scoped through `src/styles/ui.css`, imported only by islands: no global preflight (a minimal reset applies to `[data-slot]` only), utilities limited by `@source` to `src/components/ui` and `src/components/arcc`, shadcn tokens mapped onto the site tokens in `@theme inline`, dark variant on `[data-theme=dark]`. The site's own `button` base rule skips `[data-slot]` elements. Static pages stay plain Astro without React.

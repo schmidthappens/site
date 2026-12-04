@@ -1,6 +1,6 @@
 # schmidthappens.de
 
-Martin Schmidt's personal website: home, writing, projects, CV. Astro (static) with MDX, deployed to GitHub Pages under the custom domain schmidthappens.de.
+Martin Schmidt's personal website: home, writing, projects, CV. Astro (static) with MDX, deployed to GitHub Pages under the custom domain schmidthappens.de: every push to `main` runs tests and build in `.github/workflows/deploy.yml` and publishes `dist/` to the `gh-pages` branch, which Pages serves.
 
 ## Rules
 

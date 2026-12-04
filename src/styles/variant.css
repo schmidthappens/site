@@ -63,14 +63,16 @@ a:hover>.ic{transform:rotate(45deg)}
 /* poster hero: warm off-white in both themes, one black line, one amber disc */
 .lx-hero{--poster:#F4F1E7;--pink:#183D2B;position:relative;overflow:hidden;border-radius:var(--r-xl);min-height:min(86vh,820px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);padding-block:clamp(40px,6vw,88px);background:var(--poster);color:var(--pink)}
 .lx-hi{font-size:clamp(18px,1.6vw,22px);font-weight:500;letter-spacing:-.02em;color:#56695C}
-.lx-hero h1{color:var(--pink);font-size:clamp(42px,5.4vw,84px);line-height:.98;letter-spacing:-.045em;margin:14px 0 24px;max-width:13ch}
+.lx-hero h1{color:var(--pink);font-size:clamp(42px,5.4vw,84px);line-height:.93;letter-spacing:-.045em;margin:12px 0 20px;max-width:13ch}
 .lx-hero .lx-sub{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#3E5446;max-width:40ch}
 .lx-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .lx-btn.line{color:var(--pink);background:transparent;border-color:rgb(24 61 43 / 28%)}
 .lx-btn.line:hover{border-color:var(--pink)}
 .lx-art{margin:0;align-self:stretch;display:grid;place-items:center}
 .linetree{width:100%;max-width:720px;height:auto}
-.linetree .amber{fill:#E0A84A}
+.linetree .amber{fill:#E0A84A;fill-opacity:.78}
+/* the drawing steps back so the portrait stays the anchor */
+.lx-hero .linetree{--pink:#4A6152}
 .linetree .disc{fill:#A8B59A}
 .linetree{overflow:visible}
 .linetree .wash{mix-blend-mode:multiply;transform:translate(-5px,6px)}
@@ -108,7 +110,7 @@ a:hover>.ic{transform:rotate(45deg)}
 .lx-statement.big{font-size:clamp(28px,3.4vw,48px);line-height:1.12;max-width:26ch}
 
 .lx-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.lx-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:22px 0 0;font-size:14px;color:#56695C}
+.lx-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:36px 0 0;font-size:14px;color:#56695C}
 .lx-meta .dot{width:7px;height:7px;border-radius:50%;background:#E0A84A}
 .lx-panel{background:var(--paper);border-radius:var(--r-xl);padding:clamp(26px,4vw,52px);display:flex;flex-direction:column}
 .lx-panel h2{margin-bottom:28px}
@@ -224,6 +226,7 @@ body .site-foot{width:auto;max-width:calc(var(--wide) - 2*(var(--gut) + var(--pa
 /* dark theme: the hero turns night green, the line and figures cream */
 @media(prefers-color-scheme:dark){
 :root:not([data-theme=light]) .lx-hero{--poster:#123222;--pink:#F4F1E7}
+:root:not([data-theme=light]) .lx-hero .linetree{--pink:#C9D2C0}
 :root:not([data-theme=light]) .lx-hi,:root:not([data-theme=light]) .lx-hero .lx-sub{color:#C9D2C0}
 :root:not([data-theme=light]) .lx-meta{color:#A9B699}
 :root:not([data-theme=light]) .lx-btn.line{border-color:rgb(244 241 231 / 30%)}
@@ -232,6 +235,7 @@ body .site-foot{width:auto;max-width:calc(var(--wide) - 2*(var(--gut) + var(--pa
 :root:not([data-theme=light]) .linetree .w-tree{fill:#647D63;opacity:.55}:root:not([data-theme=light]) .linetree .w-tree.far{fill:#A8B59A;opacity:.45}
 }
 :root[data-theme=dark] .lx-hero{--poster:#123222;--pink:#F4F1E7}
+:root[data-theme=dark] .lx-hero .linetree{--pink:#C9D2C0}
 :root[data-theme=dark] .lx-hi,:root[data-theme=dark] .lx-hero .lx-sub{color:#C9D2C0}
 :root[data-theme=dark] .lx-meta{color:#A9B699}
 :root[data-theme=dark] .lx-btn.line{border-color:rgb(244 241 231 / 30%)}

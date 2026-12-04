@@ -32,11 +32,15 @@ h1 em,h2 em{font-size:1.06em;line-height:0}
 .bar{position:sticky;top:10px;z-index:40;max-width:1240px;margin:10px auto 0;width:calc(100% - 2*max(4vw,16px));
   border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 18px;
   background:color-mix(in srgb,var(--sheet) 94%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
-.main-nav{margin:0 auto}
+.main-nav{margin:0 0 0 auto}
 .bar .mark{margin-right:0}
 .main-nav a{border-radius:999px;padding:8px 14px}
 .main-nav a[aria-current=page]{box-shadow:none;background:var(--paper)}
-.theme{border-radius:999px!important}
+/* quiet theme switch: icon only, no outline, sits after the menu */
+.theme{border:0;border-radius:999px!important;width:40px;min-height:40px;padding:0;justify-content:center;margin-left:4px;color:var(--soft);background:transparent}
+.theme:hover{color:var(--ink);background:var(--paper)}
+.theme .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.theme .sun{width:13px;height:13px;border-width:1.6px}
 @media(max-width:560px){.bar{top:6px;width:calc(100% - 16px);padding:5px 5px 5px 12px}.main-nav{margin:0}}
 main{padding-top:14px}
 

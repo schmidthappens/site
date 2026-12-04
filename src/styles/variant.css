@@ -226,3 +226,12 @@ body .site-foot{width:auto;max-width:calc(var(--wide) - 2*(var(--gut) + var(--pa
 .lx-close .txt{padding-inline:var(--pad)}
 .lx-portrait img{width:auto;height:112%}
 @media(max-width:860px){.lx-portrait img{width:120%;height:auto}}
+
+/* hero and about read as one card: no gap, shared ground, joined by a routed trace with nodes */
+.lx-hero{border-end-start-radius:0;border-end-end-radius:0;min-height:min(74vh,720px)}
+.lx-hero + .lx-sec{margin-top:calc(-1 * var(--gap))}
+.lx-hero + .lx-sec .lx-panel.about{position:relative;background:#F4F1E7;border-start-start-radius:0;border-start-end-radius:0}
+.lx-hero + .lx-sec .lx-panel.about::before{content:'';position:absolute;top:0;left:var(--pad);right:var(--pad);height:2px;background:#183D2B;opacity:.85}
+.lx-hero + .lx-sec .lx-panel.about::after{content:'';position:absolute;top:-5px;left:calc(var(--pad) - 6px);right:calc(var(--pad) - 6px);height:12px;
+  background:radial-gradient(circle at 6px 6px,#F4F1E7 3.2px,#183D2B 3.4px 5.6px,transparent 5.8px) left/12px 12px no-repeat,
+             radial-gradient(circle at 6px 6px,#F4F1E7 3.2px,#183D2B 3.4px 5.6px,transparent 5.8px) right/12px 12px no-repeat}

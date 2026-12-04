@@ -26,6 +26,7 @@ export const publications: { title: string; venue?: string; year?: number; href?
     title: 'Towards the assessment of software product line tests: a mutation system for variable systems',
     venue: '18th International Software Product Line Conference (SPLC), Companion Volume',
     year: 2014,
+    href: 'https://www.researchgate.net/publication/263751203_Towards_the_Assessment_of_Software_Product_Line_Tests_A_Mutation_System_for_Variable_Systems',
   },
   { title: 'Refactorings in Language Development with Asymmetric Bidirectional Model Transformations' },
   { title: 'A Model-Driven Workbench for Simulation-Based Development of Optical Nanostructures', year: 2011 },

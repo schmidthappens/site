@@ -4,6 +4,7 @@ export const site = {
   url: 'https://schmidthappens.de',
   github: 'https://github.com/schmidthappens',
   linkedin: 'https://www.linkedin.com/in/martin-schmidt-8560b354/',
+  researchgate: 'https://www.researchgate.net/profile/Martin-Schmidt-47',
   role: 'Engineering Manager, IAM & Platform Architecture',
   employer: 'Europace',
   city: 'Berlin',

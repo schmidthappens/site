@@ -196,3 +196,14 @@ nav.toc a{border-radius:999px}
 nav.toc a:first-child{margin-left:-10px}
 .lx-portrait img{inset:auto auto 0 50%;width:128%;height:auto;max-width:none;transform:translateX(-50%)}
 @media(max-width:860px){.lx-portrait img{width:120%}}
+
+/* home: wide layout as in the reference. Panels run to a 12px gutter, text sits on an inner column. */
+body:has(.lx-hero){--gut:12px;--pad:clamp(16px,4vw,56px);--wide:1680px}
+body:has(.lx-hero) main{max-width:var(--wide);padding:12px var(--gut) 120px}
+body:has(.lx-hero) .bar{width:calc(100% - 2*var(--gut));max-width:calc(var(--wide) - 2*var(--gut));top:var(--gut);margin-top:var(--gut)}
+body:has(.lx-hero) .site-foot{width:auto;max-width:calc(var(--wide) - 2*(var(--gut) + var(--pad)));margin-inline:max(calc(var(--gut) + var(--pad)),calc((100% - var(--wide)) / 2 + var(--gut) + var(--pad)))}
+.lx-head,.lx-tiles,.lx-projects,.lx-rows,.lx-exp,.lx-story{margin-inline:var(--pad)}
+.lx-hero,.lx-dark,.lx-panel{padding-inline:var(--pad)}
+.lx-close .txt{padding-inline:var(--pad)}
+.lx-portrait img{width:auto;height:112%}
+@media(max-width:860px){.lx-portrait img{width:120%;height:auto}}

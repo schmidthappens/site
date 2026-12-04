@@ -119,7 +119,8 @@ a:hover>.ic{transform:rotate(45deg)}
   .linetree .tl{animation-duration:.6s;animation-timing-function:ease-out}
   .linetree .who{opacity:0;animation:lx-fade .5s ease forwards}
   .linetree .flow{animation:lx-flow 1s cubic-bezier(.3,.6,.25,1) both}
-  .linetree .sun,.linetree .moon{animation:lx-sun 1.6s cubic-bezier(.2,.7,.15,1) both}
+  /* sun or moon come down once the line is drawn (it ends at about 1.8s) */
+  .linetree .sun,.linetree .moon{animation:lx-sun 1.6s cubic-bezier(.2,.7,.15,1) 1.8s both}
   :root[data-theme=light] .linetree .moon,:root[data-theme=dark] .linetree .sun{animation:none}
 }
 @keyframes lx-draw{to{stroke-dashoffset:0}}

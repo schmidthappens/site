@@ -77,7 +77,7 @@ a:hover>.ic{transform:rotate(45deg)}
 .linetree .wash{mix-blend-mode:multiply;transform:translate(-5px,6px)}
 .linetree .wash path{opacity:.85}
 .linetree .w-tree{fill:#2E5D45}.linetree .w-tree.far{fill:#647D63}
-.linetree .line.fl{stroke-width:2.2}
+.linetree .line.fl{stroke-width:2.2}.linetree .line.rope{stroke-width:1.4;stroke:#A65A2A}
 .linetree .line{fill:none;stroke:var(--pink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:860px){.lx-hero{grid-template-columns:1fr;min-height:0}.lx-art{order:-1}.linetree{max-width:420px}}
 @media(prefers-reduced-motion:no-preference){

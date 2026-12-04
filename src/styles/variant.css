@@ -194,3 +194,5 @@ a:hover>.ic{transform:rotate(45deg)}
 nav.toc{width:calc(100% - 2*max(4vw,16px));max-width:calc(1240px - 2*max(4vw,16px));margin:8px auto 0;padding:4px 0;border-bottom:0;background:none}
 nav.toc a{border-radius:999px}
 nav.toc a:first-child{margin-left:-10px}
+.lx-portrait img{inset:auto auto 0 50%;width:128%;height:auto;max-width:none;transform:translateX(-50%)}
+@media(max-width:860px){.lx-portrait img{width:120%}}

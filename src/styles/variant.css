@@ -80,7 +80,7 @@ a:hover>.ic{transform:rotate(45deg)}
   .lx-hero-txt>*{animation:rise .9s cubic-bezier(.2,.7,.1,1) both}
   .lx-hero h1{animation-delay:.06s}.lx-hero .lx-sub{animation-delay:.12s}.lx-hero .lx-cta{animation-delay:.18s}.lx-new{animation-delay:.24s}
   .linetree .line{stroke-dasharray:1;stroke-dashoffset:1;animation:lx-draw 2.6s cubic-bezier(.45,.05,.25,1) .2s forwards}
-  .linetree .amber{transform-origin:500px 215px;animation:lx-sun 1.2s cubic-bezier(.2,.7,.1,1) both}
+  .linetree .amber{transform-origin:548px 178px;animation:lx-sun 1.2s cubic-bezier(.2,.7,.1,1) both}
 }
 @keyframes lx-draw{to{stroke-dashoffset:0}}
 @keyframes lx-sun{from{opacity:0;transform:scale(.85)}}

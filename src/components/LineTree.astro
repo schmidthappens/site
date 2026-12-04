@@ -1,9 +1,9 @@
 ---
 // idp keeps ids unique when the drawing is used twice on a page; fit sets preserveAspectRatio
 const { idp = 'lt', fit = 'xMidYMid meet', decorative = false, face } = Astro.props as { idp?: string; fit?: string; decorative?: boolean; face?: string };
-// the round portrait sits in its own circle in the sky, overlapping the sun's right edge
+// the round portrait floats in the open sky left of the mountain, towards the hero text
 const sun = { cx: 548, cy: 150, r: 90 };
-const pc = { cx: 680, cy: 116, r: 112 };
+const pc = { cx: 96, cy: 176, r: 112 };
 const fw = pc.r * 2 * 1.32;
 // One continuous line in three bands, like the three strokes of the logo:
 // a flat trace with open nodes, the hill, and a detailed ridge. The trees are
@@ -255,8 +255,8 @@ const inked = [
       <g class="bob">
         <circle class="disc" cx={pc.cx} cy={pc.cy} r={pc.r} filter={`url(#${idp}-lift)`} />
         <g clip-path={`url(#${idp}-face)`}>
-          {/* mirrored so the face turns towards the mountain */}
-          <image href={face} x={pc.cx - fw / 2} y={pc.cy - pc.r - 0.19 * fw} width={fw} height={fw} transform={`translate(${2 * pc.cx} 0) scale(-1 1)`} preserveAspectRatio="xMidYMid meet" />
+          {/* unmirrored: on the left the face already turns towards the mountain */}
+          <image href={face} x={pc.cx - fw / 2} y={pc.cy - pc.r - 0.19 * fw} width={fw} height={fw} preserveAspectRatio="xMidYMid meet" />
           <circle cx={pc.cx} cy={pc.cy} r={pc.r} fill={`url(#${idp}-shade)`} />
         </g>
       </g>

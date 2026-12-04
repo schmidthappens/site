@@ -40,7 +40,32 @@ h1 em,h2 em{font-size:1.06em;line-height:0}
 .theme{border:0;border-radius:999px!important;width:40px;min-height:40px;padding:0;justify-content:center;margin-left:4px;color:var(--soft);background:transparent}
 .theme:hover{color:var(--ink);background:var(--paper)}
 .theme .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.theme .sun{width:13px;height:13px;border-width:1.6px}
+/* sun and moon icon: the rays draw in and the core turns into a crescent */
+.theme .ti{width:20px;height:20px;overflow:visible}
+.theme .ti .core{transform-origin:12px 12px;transform:scale(.62);transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.theme .ti .bite{transform:translate(9px,-9px);transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.theme .ti .rays{transform-origin:12px 12px;transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .4s}
+:root[data-theme=dark] .theme .ti .core{transform:none}
+:root[data-theme=dark] .theme .ti .bite{transform:none}
+:root[data-theme=dark] .theme .ti .rays{transform:rotate(90deg) scale(.4);opacity:0}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme=light]) .theme .ti .core{transform:none}
+:root:not([data-theme=light]) .theme .ti .bite{transform:none}
+:root:not([data-theme=light]) .theme .ti .rays{transform:rotate(90deg) scale(.4);opacity:0}}
+/* sunset and moonrise in the hero, and a soft colour change for the whole page */
+.linetree .moon{fill:#F1EAD6}
+.linetree .sky{transition:transform 1.4s cubic-bezier(.45,.05,.3,1)}
+.linetree .sky-moon{transform:translateY(300px)}
+:root[data-theme=dark] .linetree .sky-sun{transform:translateY(340px)}
+:root[data-theme=dark] .linetree .sky-moon{transform:none;transition-delay:.35s}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme=light]) .linetree .sun{animation:none}
+
+:root:not([data-theme=light]) .linetree .sky-sun{transform:translateY(340px)}
+:root:not([data-theme=light]) .linetree .sky-moon{transform:none;transition-delay:.35s}}
+:root:not([data-theme=dark]) .linetree .sky-sun{transition-delay:.35s}
+html.theme-anim body,html.theme-anim body *{transition:background-color .9s ease,color .9s ease,border-color .9s ease,fill .9s ease,stroke .9s ease}
+@media(prefers-reduced-motion:reduce){.linetree .sky,.theme .ti *,html.theme-anim body,html.theme-anim body *{transition:none!important}}
 @media(max-width:560px){.bar{top:6px;width:calc(100% - 16px);padding:5px 5px 5px 12px}.main-nav{margin:0}}
 main{padding-top:14px}
 
@@ -94,13 +119,15 @@ a:hover>.ic{transform:rotate(45deg)}
   .linetree .tl{animation-duration:.6s;animation-timing-function:ease-out}
   .linetree .who{opacity:0;animation:lx-fade .5s ease forwards}
   .linetree .flow{animation:lx-flow 1s cubic-bezier(.3,.6,.25,1) both}
-  .linetree .sun{animation:lx-sun 1.2s cubic-bezier(.2,.7,.1,1) both}
+  .linetree .sun,.linetree .moon{animation:lx-sun 1.6s cubic-bezier(.2,.7,.15,1) both}
+  :root[data-theme=light] .linetree .moon,:root[data-theme=dark] .linetree .sun{animation:none}
 }
 @keyframes lx-draw{to{stroke-dashoffset:0}}
 @keyframes lx-fade{to{opacity:1}}
 @keyframes lx-flow{from{transform:translateY(-1.5px)}}
 .linetree .flow{transform:translateY(.08px)}
-@keyframes lx-sun{from{opacity:0;transform:scale(.85)}}
+/* on load the sun (or the moon) comes down from the top of the sky */
+@keyframes lx-sun{from{opacity:0;transform:translateY(-260px)}40%{opacity:1}}
 
 /* sections */
 .lx-sec{gap:36px}
@@ -247,3 +274,6 @@ body .site-foot{width:auto;max-width:calc(var(--wide) - 2*(var(--gut) + var(--pa
 :root[data-theme=dark] .linetree .wash{mix-blend-mode:normal}
 :root[data-theme=dark] .linetree .wash path{opacity:.35}
 :root[data-theme=dark] .linetree .w-tree{fill:#647D63;opacity:.55}:root[data-theme=dark] .linetree .w-tree.far{fill:#A8B59A;opacity:.45}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .linetree .moon{animation:none}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .linetree .sun{animation:none}}
+@media(prefers-reduced-motion:reduce){.linetree .sun,.linetree .moon{animation:none!important}}

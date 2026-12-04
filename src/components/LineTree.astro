@@ -4,6 +4,8 @@ const { idp = 'lt', fit = 'xMidYMid meet', decorative = false, face } = Astro.pr
 // the round portrait sits in front, left of the mountain and reaching towards the page centre;
 // it shows from the start while the drawing appears around it
 const sun = { cx: 548, cy: 150, r: 90 };
+// in the dark theme the sun sets behind the ridge and a crescent moon rises in its place
+const moon = { cx: sun.cx + 6, cy: sun.cy - 14, r: 64 };
 const pc = { cx: 40, cy: 196, r: 224 };
 const fw = pc.r * 2 * 1.32;
 // One continuous line in three bands, like the three strokes of the logo:
@@ -192,9 +194,20 @@ const inked = [
         <rect class="flow" x="-0.2" y="-0.3" width="1.4" height="3" fill={`url(#${idp}-flow)`} style={`animation-delay:${delay(i)}s`} />
       </mask>
     ))}
+    {/* the sky: everything above the ridge, so sun and moon can go down behind it */}
+    <clipPath id={`${idp}-sky`}><path d={`M 100 298 ${ridgeTop} L 800 280 L 800 -300 L 0 -300 L 0 298 Z`} /></clipPath>
+    <mask id={`${idp}-crescent`} maskUnits="userSpaceOnUse" x="0" y="-300" width="800" height="700">
+      <rect x="0" y="-300" width="800" height="700" fill="#fff" />
+      <circle cx={moon.cx + 30} cy={moon.cy - 18} r={moon.r * 0.84} fill="#000" />
+    </mask>
   </defs>
-  <g class="sun" style={`transform-origin:${sun.cx}px ${sun.cy}px`}>
-    <circle class="amber" cx={sun.cx} cy={sun.cy} r={sun.r} />
+  <g clip-path={`url(#${idp}-sky)`}>
+    <g class="sky sky-sun">
+      <g class="sun" style={`transform-origin:${sun.cx}px ${sun.cy}px`}>
+        <circle class="amber" cx={sun.cx} cy={sun.cy} r={sun.r} />
+      </g>
+    </g>
+    <g class="sky sky-moon"><circle class="moon" style={`transform-origin:${moon.cx}px ${moon.cy}px`} cx={moon.cx} cy={moon.cy} r={moon.r} mask={`url(#${idp}-crescent)`} /></g>
   </g>
   <g class="wash">
     {strokes.map((s, i) => (

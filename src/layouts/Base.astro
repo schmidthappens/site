@@ -68,7 +68,7 @@ const current = (href: string) => path === href || path.startsWith(href) || (hre
 <header class="bar">
   <a class="mark" href="/" aria-label={`${site.brand}, home`}><Mark size={30} /><span>{site.brand}<i>.</i></span></a>
   <nav class="main-nav" aria-label="Main">{mainNav.map(([href, label]) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}</nav>
-  <button type="button" class="theme" id="theme" aria-label="Switch colour theme"><span class="sun" aria-hidden="true"></span><span class="lbl">Theme</span></button>
+  <button type="button" class="theme" id="theme" aria-label="Switch colour theme"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><mask id="ti-bite"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="21" cy="7" r="6.5" fill="#000"/></mask><circle class="core" cx="12" cy="12" r="7.5" fill="currentColor" mask="url(#ti-bite)"/><g class="rays" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(0 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(45 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(90 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(135 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(180 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(225 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(270 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(315 12 12)"/></g></svg><span class="lbl">Theme</span></button>
 </header>
 {nav.length > 0 && <nav class="toc" aria-label="On this page">{nav.map(([href, label]) => <a href={href}>{label}</a>)}</nav>}
 
@@ -105,7 +105,7 @@ const current = (href: string) => path === href || path.startsWith(href) || (hre
   const dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
   const label=()=>{if(!tb)return;const d=dark();tb.querySelector('.lbl').textContent=d?'Light':'Dark';tb.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme')};
   label();
-  if(tb)tb.addEventListener('click',()=>{const next=dark()?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}label()});
+  if(tb)tb.addEventListener('click',()=>{const next=dark()?'light':'dark';root.classList.add('theme-anim');clearTimeout(window.__ta);window.__ta=setTimeout(()=>root.classList.remove('theme-anim'),1600);root.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}label()});
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',label);
   const flip=document.getElementById('flip'),fb=document.getElementById('flipbtn');
   if(flip&&fb)fb.addEventListener('click',()=>{const on=flip.classList.toggle('is-flipped');fb.setAttribute('aria-pressed',String(on));fb.querySelector('.hint').textContent=on?'turn back':'turn over'});

@@ -195,6 +195,12 @@ const inked = [
       </mask>
     ))}
     {/* the sky: everything above the ridge, so sun and moon can go down behind it */}
+    {/* the guide's headlamp: bright at the lamp, fading out ahead */}
+    <linearGradient id={`${idp}-beam`} x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFE7A8" stop-opacity=".85" />
+      <stop offset=".55" stop-color="#FFE7A8" stop-opacity=".28" />
+      <stop offset="1" stop-color="#FFE7A8" stop-opacity="0" />
+    </linearGradient>
     <clipPath id={`${idp}-sky`}><path d={`M 100 298 ${ridgeTop} L 800 280 L 800 -300 L 0 -300 L 0 298 Z`} /></clipPath>
     <mask id={`${idp}-crescent`} maskUnits="userSpaceOnUse" x="0" y="-300" width="800" height="700">
       <rect x="0" y="-300" width="800" height="700" fill="#fff" />
@@ -217,6 +223,8 @@ const inked = [
   <path class="line" d={d} pathLength="1" />
   {team.map((c, i) => (
     <g class={`who${c.guide ? ' guide' : ''}`} transform={`translate(${c.x} ${c.y}) scale(${c.s})`} style={`animation-delay:${(2.7 + i * 0.12).toFixed(2)}s`}>
+      {c.guide && <path class="beam" d="M -3.4 -22.4 L -74 -40 C -78 -30, -78 -20, -74 -10 Z" fill={`url(#${idp}-beam)`} />}
+      {c.guide && <circle class="lamp" cx="-3.6" cy="-22.2" r="1.1" />}
       <path class="limb" d={fig.legs} />
       <path class="limb arm" d={c.guide ? fig.back : fig.arm} />
       <path class="pk" d={fig.pack} />

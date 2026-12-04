@@ -5,7 +5,7 @@ import { site, articles, fmtDate } from '../../data/site';
 import { experience } from '../../data/experience';
 import { skills } from '../../data/skills';
 import { stack } from '../../data/stack';
-import { education, certifications, languages, outside } from '../../data/background';
+import { education, certifications, languages, outside, publications } from '../../data/background';
 import { Picture } from 'astro:assets';
 import portrait from '../../assets/portrait-head.jpg';
 ---
@@ -80,6 +80,15 @@ import portrait from '../../assets/portrait-head.jpg';
   <div class="body">
     <ul class="refs" style="list-style:none;padding:0">
       {articles.map((a) => <li><a href={`/articles/${a.slug}/`}>{a.title}</a> <span class="muted">· {fmtDate(a.date)}</span></li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="cv" aria-labelledby="papers-h">
+  <header><h2 id="papers-h">Publications</h2></header>
+  <div class="body">
+    <ul class="refs" style="list-style:none;padding:0">
+      {publications.map((p) => <li>{p.href ? <a href={p.href}>{p.title}</a> : p.title}{(p.venue || p.year) && <span class="muted"> · {[p.venue, p.year].filter(Boolean).join(', ')}</span>}</li>)}
     </ul>
   </div>
 </section>

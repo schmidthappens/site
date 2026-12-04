@@ -1,8 +1,8 @@
 ---
-// One continuous line in three bands, like the three strokes of the logo.
-// Above: ridge, hill and tree crowns flow. Below: the ground becomes a routed
-// trace with 90/45 degree bends and open nodes; tree groups stand on it like
-// services on a shared platform. Bands join with chamfered connectors.
+// One continuous line in three bands, like the three strokes of the logo:
+// a routed trace with open nodes and flat platform pads, the hill, and a
+// detailed ridge. The trees are drawn afterwards, one by one, standing on the
+// pads like services deployed onto a shared platform.
 const G = 604; // ground under the trees
 const T = 652; // the trace
 const R = 6; // node radius
@@ -47,40 +47,54 @@ function conifer(c: number, w: number, h: number, tiers: number, lean = 0, asym 
 
 // [centre, half-width, height, tiers, lean, asym]
 type Tree = [number, number, number, number, number?, number?];
+const treeLines: string[] = [];
 const treeFills: string[] = [];
-function group(trees: Tree[]) {
-  let d = '';
-  let prev: P | null = null;
+// plant the trees on a pad and return the pad itself, running on to padEnd
+function group(trees: Tree[], padEnd: number) {
   for (const t of trees) {
     const tr = conifer(...t);
-    d += prev ? soft(prev, tr.start, 3) : ` L ${n(tr.start[0])} ${n(tr.start[1])}`;
-    d += tr.d;
-    treeFills.push(`M ${n(tr.start[0])} ${n(tr.start[1])}${tr.d} Z`);
-    prev = tr.end;
+    const m = `M ${n(tr.start[0])} ${n(tr.start[1])}${tr.d}`;
+    treeLines.push(m);
+    treeFills.push(`${m} Z`);
   }
-  return d;
+  return `L ${padEnd} ${G}`;
 }
+
+// ridge, left to right: foothills, a shoulder, rocky steps to the summit,
+// crags, a saddle and a smaller second summit
+const ridgeTop = [
+  'C 140 296, 176 290, 204 280 C 222 274, 232 262, 248 262 C 262 262, 270 270, 284 266',
+  'C 304 260, 318 238, 336 232 L 350 222 L 362 226',
+  'C 378 206, 392 184, 408 172 L 420 160 L 428 164 L 440 146',
+  'C 448 136, 456 128, 462 126 C 470 128, 476 136, 484 142 L 494 152 L 502 150 L 514 166',
+  'C 528 186, 546 202, 562 206 C 576 210, 584 198, 596 196',
+  'C 610 194, 620 212, 636 228 C 656 250, 680 266, 706 276 L 728 280',
+].join(' ');
+// a few flank strokes, added with the trees
+const flanks = [
+  'M 462 126 C 458 150, 468 170, 456 196 C 448 214, 452 230, 444 248',
+  'M 440 146 C 428 176, 420 196, 404 214',
+  'M 596 196 C 594 212, 602 226, 594 244',
+];
 
 const d = [
   `M 40 ${T}`, node, `L 86 ${T} L 118 ${G + 20}`, `C 122 ${G + 12}, 128 ${G}, 140 ${G}`,
-  group([[160, 30, 150, 3, -0.4, 0.1], [228, 40, 196, 4, 0.3]]),
+  group([[160, 30, 150, 3, -0.4, 0.1], [228, 40, 196, 4, 0.3]], 250),
   `C 262 ${G}, 268 ${G + 6}, 268 ${G + 18} L 268 ${T}`, `L 284 ${T}`, node, `L 322 ${T} L 352 ${G + 22}`, `C 356 ${G + 12}, 362 ${G}, 374 ${G}`,
-  group([[394, 28, 136, 3, 0.2, -0.1], [462, 38, 188, 4, -0.3, 0.08]]),
+  group([[394, 28, 136, 3, 0.2, -0.1], [462, 38, 188, 4, -0.3, 0.08]], 488),
   `C 500 ${G}, 508 ${G + 6}, 508 ${G + 18} L 508 ${T}`, `L 524 ${T}`, node, `L 562 ${T} L 592 ${G + 22}`, `C 596 ${G + 12}, 602 ${G}, 612 ${G}`,
-  group([[630, 26, 128, 3, 0.3], [692, 32, 170, 4, -0.2, 0.12]]),
+  group([[630, 26, 128, 3, 0.3], [692, 32, 170, 4, -0.2, 0.12]], 714),
   `C 728 ${G}, 734 ${G + 6}, 734 ${G + 18} L 734 ${T} L 744 ${T}`, node,
   // chamfered connector up into the hill band
   `L 762 ${T} L 778 ${T - 16} L 778 560`,
   'C 778 470, 742 418, 668 404 C 560 384, 400 382, 268 362 C 196 352, 140 340, 108 330',
   // chamfered connector up into the ridge
   'L 76 330 L 60 314 L 76 298 L 100 298',
-  'C 150 296, 198 286, 240 268 C 270 254, 294 240, 318 242 C 344 244, 362 228, 386 198',
-  'C 410 168, 438 138, 462 136 C 486 134, 502 160, 522 184 C 562 228, 622 266, 696 280',
-  `L 728 280`, end,
+  ridgeTop, end,
 ].join(' ');
 // washes, back to front: paler and cooler behind, denser and greener in front.
 // Each follows its band's top contour and fades out downwards, like a wash running dry.
-const ridge = 'M 100 298 C 150 296, 198 286, 240 268 C 270 254, 294 240, 318 242 C 344 244, 362 228, 386 198 C 410 168, 438 138, 462 136 C 486 134, 502 160, 522 184 C 562 228, 622 266, 696 280 C 730 288, 752 306, 748 330 C 700 400, 560 392, 400 386 C 280 380, 160 360, 100 336 C 84 326, 84 304, 100 298 Z';
+const ridge = `M 100 298 ${ridgeTop} C 740 290, 752 306, 748 330 C 700 400, 560 392, 400 386 C 280 380, 160 360, 100 336 C 84 326, 84 304, 100 298 Z`;
 const hill = 'M 108 330 C 140 340, 196 352, 268 362 C 400 382, 560 384, 668 404 C 742 418, 778 470, 778 540 C 770 590, 600 586, 420 580 C 260 576, 130 560, 96 520 C 82 470, 88 360, 108 330 Z';
 const meadow = `M 96 ${G - 28} C 220 ${G - 52}, 420 ${G - 18}, 560 ${G - 34} C 660 ${G - 46}, 740 ${G - 34}, 770 ${G - 30} C 790 ${G - 10}, 786 ${T}, 760 ${T + 10} C 560 ${T + 20}, 260 ${T + 18}, 100 ${T + 8} C 74 ${T}, 74 ${G - 20}, 96 ${G - 28} Z`;
 const washes: [string, string, string, number][] = [
@@ -93,9 +107,10 @@ const strokes = [
   ...washes.map(([id, path]) => ({ d: path, fill: `url(#w-${id})`, cls: '' })),
   ...treeFills.map((t) => ({ d: t, fill: undefined, cls: 'w-tree' })),
 ];
-const delay = (i: number) => (i < 3 ? 2.15 + i * 0.35 : 3.15 + (i - 3) * 0.12).toFixed(2);
+const delay = (i: number) => (i < 3 ? 2.6 + i * 0.3 : 3.45 + (i - 3) * 0.08).toFixed(2);
+const inked = [...treeLines.map((d) => ({ d, cls: 'tl' })), ...flanks.map((d) => ({ d, cls: 'tl fl' }))];
 ---
-<svg class="linetree" viewBox="0 0 800 700" role="img" aria-label="A mountain, a hill and a forest drawn in one continuous line; below the trees the line becomes a routed trace with connection nodes, joining the trees like services on a shared platform" focusable="false">
+<svg class="linetree" viewBox="0 0 800 700" role="img" aria-label="A mountain ridge and a hill drawn in one continuous line that becomes a routed trace with connection nodes below; trees stand on its platforms like services deployed onto a shared platform, washed in watercolour layers" focusable="false">
   <defs>
     <filter id="wash" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="4" result="warp" />
@@ -131,4 +146,5 @@ const delay = (i: number) => (i < 3 ? 2.15 + i * 0.35 : 3.15 + (i - 3) * 0.12).t
     ))}
   </g>
   <path class="line" d={d} pathLength="1" />
+  {inked.map((t, i) => <path class={`line ${t.cls}`} d={t.d} pathLength="1" style={`animation-delay:${(1.6 + i * 0.11).toFixed(2)}s`} />)}
 </svg>

@@ -1,0 +1,42 @@
+---
+// Hero landscape for the light variant: misty hills, field furrows, a road that is a circuit trace,
+// and one broadleaf tree whose branches are traces. Generated at build time, no image request.
+import { hill, furrows, smooth, circuitTree } from '../lib/scene';
+const W = 1600, H = 1000;
+const far: [number, number][] = [[0, 520], [260, 472], [520, 500], [800, 452], [1100, 482], [1350, 440], [1600, 470]];
+const mid: [number, number][] = [[0, 650], [300, 606], [620, 584], [1000, 566], [1300, 590], [1600, 612]];
+const near: [number, number][] = [[0, 770], [380, 716], [800, 704], [1180, 748], [1600, 706]];
+const tree = circuitTree(23, 1000, 578, 450, 270);
+const tones = ['#1F4129', '#2C5737', '#3B6E45', '#578C54', '#8DB574'];
+const road: [number, number][] = [[612, 1000], [612, 936], [700, 848], [820, 848], [902, 766], [902, 704], [962, 644], [998, 592]];
+const roadD = 'M' + road.map(([x, y]) => `${x} ${y}`).join('L');
+---
+<svg class="scene" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9B5B2" /><stop offset=".45" stop-color="#CDD5CF" /><stop offset=".7" stop-color="#E1E5DC" /></linearGradient>
+    <linearGradient id="sc-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A3B3AA" /><stop offset=".5" stop-color="#BAC7BD" /></linearGradient>
+    <linearGradient id="sc-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7F9C86" /><stop offset=".5" stop-color="#577A61" /></linearGradient>
+    <linearGradient id="sc-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E7759" /><stop offset=".55" stop-color="#2A4F37" /><stop offset="1" stop-color="#17321F" /></linearGradient>
+    <filter id="sc-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="34" /></filter>
+    <clipPath id="sc-clip-near"><path d={hill(near, W, H)} /></clipPath>
+    <clipPath id="sc-clip-mid"><path d={hill(mid, W, H)} /></clipPath>
+  </defs>
+  <rect width={W} height={H} fill="url(#sc-sky)" />
+  <path d={hill(far, W, H)} fill="url(#sc-far)" />
+  <ellipse cx="520" cy="560" rx="620" ry="70" fill="#EEF0EA" opacity=".7" filter="url(#sc-blur)" />
+  <path d={hill(mid, W, H)} fill="url(#sc-mid)" />
+  <path d={furrows(mid, 10)} clip-path="url(#sc-clip-mid)" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.2" />
+  <g class="tree">
+    <path d={tree.trunk} fill="#1E3424" />
+    {tree.body.map((b) => <ellipse cx={b.x} cy={b.y} rx={b.rx} ry={b.ry} fill="#24492F" />)}
+    {tree.back.map((l) => <circle cx={l.x} cy={l.y} r={l.r} fill={tones[l.tone]} />)}
+    <path d={tree.traces} fill="none" stroke="#E4F2B8" stroke-opacity=".7" stroke-width="2.2" stroke-linejoin="round" />
+    {tree.pads.map(([x, y]) => <circle cx={x} cy={y} r="4.2" fill="#1E3424" stroke="#E4F2B8" stroke-width="2" />)}
+    {tree.front.map((l) => <circle cx={l.x} cy={l.y} r={l.r} fill={tones[Math.min(4, l.tone + 1)]} />)}
+  </g>
+  <ellipse cx="1240" cy="690" rx="520" ry="46" fill="#EEF0EA" opacity=".45" filter="url(#sc-blur)" />
+  <path d={hill(near, W, H)} fill="url(#sc-near)" />
+  <path d={furrows(near, 26)} clip-path="url(#sc-clip-near)" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.4" />
+  <path class="road" d={roadD} fill="none" stroke="#E9EFDC" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round" />
+  {road.slice(1, -1).map(([x, y]) => <circle cx={x} cy={y} r="5" fill="#2A4F37" stroke="#E9EFDC" stroke-opacity=".7" stroke-width="2.4" />)}
+</svg>

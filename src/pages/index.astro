@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ProjectArt from '../components/ProjectArt.astro';
+import Scene from '../components/Scene.astro';
 import { site, articles, fmtDate } from '../data/site';
 import { experience } from '../data/experience';
 import { projects } from '../data/projects';
@@ -10,33 +11,20 @@ import { outside } from '../data/background';
 import { stack } from '../data/stack';
 import { Picture } from 'astro:assets';
 import portrait from '../assets/portrait-cut.png';
-import { conifers, circuitTrees } from '../lib/forest';
+import { conifers } from '../lib/forest';
 
 const featured = articles.find((a) => a.featured) ?? articles[0];
-const recent = experience.slice(0, 4);
+const recent = experience.slice(0, 5);
+const year = (when: string) => when.match(/\d{4}/)?.[0] ?? '';
+const firstYear = Math.min(...experience.map((r) => +year(r.when)));
+// two-tone statements: first sentence strong, the rest soft
+const [posStrong, posSoft] = site.positioning.split(/(?<=\.)\s+(?=Lately)/);
+const [outStrong, ...outRest] = outside.long.split(/(?<=\.)\s+/);
+const tones = ['light', 'mist', 'green', 'dark'];
 
-// hero: one growth ring that is also a circuit trace, ending in a leaf
-const C = { x: 200, y: 218 };
-const polar = (r: number, deg: number) => {
-  const a = ((deg - 90) * Math.PI) / 180;
-  return [+(C.x + r * Math.cos(a)).toFixed(1), +(C.y + r * Math.sin(a)).toFixed(1)];
-};
-const [t1x, t1y] = polar(172, 122);
-const [t2x, t2y] = polar(192, 122);
-const [t3x, t3y] = polar(192, 136);
-const trace = `M${t1x} ${t1y}L${t2x} ${t2y}L${t3x} ${t3y}`;
-const leafAt = { x: t3x, y: t3y, deg: 136 - 90 + 35 };
-const pads = [218, 300].map((deg) => {
-  const [x1, y1] = polar(172, deg);
-  const [x2, y2] = polar(186, deg);
-  return { d: `M${x1} ${y1}L${x2} ${y2}`, x: x2, y: y2 };
-});
-
-// closing forest
 const forestBack = conifers(7, 26, 196, 80, 150);
 const forestMid = conifers(19, 20, 214, 60, 115);
 const forestFront = conifers(31, 30, 232, 34, 74);
-const circuits = circuitTrees(5, [170, 520, 905, 1090], 214);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -49,60 +37,75 @@ const jsonLd = {
   image: `${site.url}/og/portrait.jpg`,
   knowsAbout: ['Identity and access management', 'Platform architecture', 'Engineering leadership', 'Agentic architecture'],
 };
+const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 <Base title={site.name} description={site.description} type="profile" jsonLd={jsonLd}>
-<header class="home-hero">
-  <div>
-    <p class="kicker"><span class="dotlive" aria-hidden="true"></span>Engineering leader and architect · {site.city}</p>
-    <h1>Martin Schmidt<em>builds platforms, and the teams behind them.</em></h1>
-    <p class="pos">{site.positioning}</p>
-    <div class="cta">
-      <a class="btn primary" href={`/articles/${featured.slug}/`}>Read the latest article <span class="arrow" aria-hidden="true"></span></a>
-      <a class="btn ghost" href="/cv/">CV</a>
+<header class="lx-hero">
+  <Scene />
+  <div class="lx-hero-txt">
+    <p class="lx-chip glass"><span class="dot" aria-hidden="true"></span>{site.name} · engineering leader and architect</p>
+    <h1>I build platforms, and the <em>teams</em> behind them.</h1>
+    <p class="lx-sub">Identity and access, platform architecture, and lately: how agents get responsibilities, limits and owners.</p>
+    <div class="lx-cta">
+      <a class="lx-btn lime" href={`/articles/${featured.slug}/`}>Read the latest article<span class="ic" set:html={arrow} /></a>
+      <a class="lx-btn glass" href="/cv/">CV</a>
     </div>
   </div>
-  <div class="halo">
-    <span class="disc" aria-hidden="true"></span>
-    <svg class="rings" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-      <g class="rb">
-        <circle cx={C.x} cy={C.y} r="172" pathLength="100" />
-        <path class="trace" d={trace} />
-        <path class="leaf" d="M0 0C6-8 18-8 26 0C18 8 6 8 0 0Z" transform={`translate(${leafAt.x} ${leafAt.y}) rotate(${leafAt.deg})`} />
-        {pads.map((p) => <><path class="trace" d={p.d} /><circle class="pad" cx={p.x} cy={p.y} r="3.6" /></>)}
-      </g>
-    </svg>
-    <Picture class="face" src={portrait} formats={['avif', 'webp']} width={1200} height={1200} widths={[480, 800, 1200]} sizes="(max-width: 860px) 230px, 440px" alt="Portrait of Martin Schmidt" loading="eager" fetchpriority="high" />
-  </div>
-  <dl class="now-strip" aria-label="Currently">
-    <div><dt>Role</dt><dd>{site.role} at {site.employer}</dd></div>
-    <div><dt>Writing</dt><dd><a href={`/articles/${featured.slug}/`}>{featured.title}</a></dd></div>
-    <div><dt>Building</dt><dd><a href="/tools/arcc/">The ARCC card builder</a></dd></div>
-    <div><dt>Based in</dt><dd>{site.city}, Germany</dd></div>
-  </dl>
+  <aside class="lx-now glass" aria-label="Currently">
+    <div class="top"><span class="lx-tag"><span class="dot" aria-hidden="true"></span>Now</span><span class="where">{site.city}</span></div>
+    <p class="role">{site.role}</p>
+    <p class="org">at {site.employer}</p>
+    <a class="row" href="/tools/arcc/">Try the ARCC card builder<span class="ic light" set:html={arrow} /></a>
+  </aside>
 </header>
 
-<section class="home-sec" aria-labelledby="focus-h">
-  <div class="sec-title"><h2 id="focus-h"><span class="no">01</span>What I work on</h2></div>
-  <div class="focus">
-    {focus.map((f) => (
-      <div class="panel">
-        <span class="ico"><Icon name={f.icon} /></span>
+<section class="lx-sec" aria-labelledby="about-h">
+  <div class="lx-split">
+    <div class="lx-panel about">
+      <p class="lx-label"><span>(01)</span>About</p>
+      <h2 id="about-h">Engineering leader <em>and</em> architect.</h2>
+      <p class="lx-statement"><span>{posStrong}</span> <span class="soft">{posSoft}</span></p>
+      <dl class="lx-stats">
+        <div><dt>In software since</dt><dd>{firstYear}</dd></div>
+        <div><dt>Co-founded</dt><dd>Qyotta</dd></div>
+        <div><dt>Based in</dt><dd>{site.city}</dd></div>
+      </dl>
+    </div>
+    <div class="lx-portrait">
+      <Picture src={portrait} formats={['avif', 'webp']} width={1200} height={1200} widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 600px" alt="Portrait of Martin Schmidt" loading="eager" />
+      <span class="lx-chip glass dark"><span class="dot" aria-hidden="true"></span>{site.role.split(',')[0]} at {site.employer}</span>
+    </div>
+  </div>
+</section>
+
+<section class="lx-sec" aria-labelledby="focus-h">
+  <div class="lx-head">
+    <div><p class="lx-label"><span>(02)</span>What I work on</p><h2 id="focus-h">Platforms, people <em>and</em> agents.</h2></div>
+    <p class="lx-lede">Four fields that keep meeting each other: who may do what, what teams build on, how engineers grow, and what changes when agents join.</p>
+  </div>
+  <div class="lx-tiles">
+    {focus.map((f, i) => (
+      <article class={`lx-tile ${tones[i % 4]}`}>
+        <div class="tt"><span class="ico"><Icon name={f.icon} size={20} /></span><span class="n">0{i + 1}.</span></div>
         <h3>{f.title}</h3>
         <p>{f.text}</p>
-      </div>
+      </article>
     ))}
   </div>
 </section>
 
-<section class="home-sec" aria-labelledby="writing-h">
-  <div class="sec-title"><h2 id="writing-h"><span class="no">02</span>Writing</h2><a href="/writing/">All writing <span class="arrow" aria-hidden="true"></span></a></div>
-  <a class="panel feature" href={`/articles/${featured.slug}/`}>
+<section class="lx-sec lx-dark" aria-labelledby="writing-h">
+  <div class="lx-write">
     <div>
-      <div class="meta"><span class="badge sage">{featured.topic}</span><time datetime={featured.date}>{fmtDate(featured.date)}</time><span>{featured.minutes} min read</span></div>
-      <h3>{featured.title}</h3>
-      <p class="hook">{featured.hook}</p>
-      <p class="sum">{featured.summary}</p>
-      <p class="go">Read the article <span class="arrow" aria-hidden="true"></span></p>
+      <p class="lx-label"><span>(03)</span>Writing</p>
+      <h2 id="writing-h">Notes from the <em>workbench</em>.</h2>
+      <div class="meta"><span>{featured.topic}</span><time datetime={featured.date}>{fmtDate(featured.date)}</time><span>{featured.minutes} min read</span></div>
+      <h3><a href={`/articles/${featured.slug}/`}>{featured.title}</a></h3>
+      <p class="sum">{featured.hook}</p>
+      <div class="lx-cta">
+        <a class="lx-btn lime" href={`/articles/${featured.slug}/`}>Read the article<span class="ic" set:html={arrow} /></a>
+        <a class="lx-btn glass" href="/writing/">All writing</a>
+      </div>
     </div>
     <div class="card mini" aria-hidden="true">
       <div class="nm"><b>Agent name</b><span class="fine">Owner</span></div>
@@ -117,69 +120,76 @@ const jsonLd = {
       </div>
       <div class="deny">Anything not listed is not allowed.</div>
     </div>
-  </a>
+  </div>
 </section>
 
-<section class="home-sec" aria-labelledby="projects-h">
-  <div class="sec-title"><h2 id="projects-h"><span class="no">03</span>Projects and tools</h2><a href="/projects/">All projects <span class="arrow" aria-hidden="true"></span></a></div>
-  <div class="projects">
+<section class="lx-sec" aria-labelledby="projects-h">
+  <div class="lx-head">
+    <div><p class="lx-label"><span>(04)</span>Projects and tools</p><h2 id="projects-h">Things I <em>build</em> and share.</h2></div>
+    <a class="lx-more" href="/projects/">All projects<span class="ic" set:html={arrow} /></a>
+  </div>
+  <div class="lx-projects">
     {projects.map((p) => (
-      <a class="panel proj" href={`/projects/#${p.slug}`}>
-        <div class="art"><ProjectArt mark={p.mark} /></div>
+      <a class="lx-proj" href={`/projects/#${p.slug}`}>
+        <div class="art"><ProjectArt mark={p.mark} size={84} /></div>
         <span class="kind">{p.kind}</span>
         <h3>{p.name}</h3>
         <p>{p.summary}</p>
-        <div class="foot"><span class="badge">{p.status}</span></div>
+        <span class="lx-tag plain">{p.status}</span>
       </a>
     ))}
   </div>
 </section>
 
-<section class="home-sec" aria-labelledby="stack-h">
-  <div class="sec-title"><h2 id="stack-h"><span class="no">04</span>Toolbox</h2></div>
-  <div class="toolbox">
+<section class="lx-sec" aria-labelledby="stack-h">
+  <div class="lx-head">
+    <div><p class="lx-label"><span>(05)</span>Toolbox</p><h2 id="stack-h">What I <em>reach</em> for.</h2></div>
+  </div>
+  <div class="lx-rows">
     {stack.map((g) => (
-      <div class={`tb-row tone-${g.tone}`}>
+      <div class="lx-row">
         <h3>{g.title}</h3>
-        <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+        <ul class="lx-pills">{g.items.map((i) => <li>{i}</li>)}</ul>
       </div>
     ))}
   </div>
 </section>
 
-<section class="home-sec" aria-labelledby="exp-h">
-  <div class="sec-title"><h2 id="exp-h"><span class="no">05</span>Experience</h2><a href="/cv/">Full CV <span class="arrow" aria-hidden="true"></span></a></div>
-  <ol class="exp">
+<section class="lx-sec" aria-labelledby="exp-h">
+  <div class="lx-head">
+    <div><p class="lx-label"><span>(06)</span>Experience</p><h2 id="exp-h">Where I have <em>worked</em>.</h2></div>
+    <a class="lx-more" href="/cv/">Full CV<span class="ic" set:html={arrow} /></a>
+  </div>
+  <ol class="lx-exp">
     {recent.map((r) => (
       <li>
-        <span class="when">{r.when}</span>
-        <div><h3>{r.role}</h3><span class="org">{r.org}</span></div>
-        {r.now && <span class="badge sage">Now</span>}
+        <span class="yr">{year(r.when)}</span>
+        <div><h3>{r.role}</h3><p>{r.org} · {r.when}</p></div>
+        {r.now && <span class="lx-tag"><span class="dot" aria-hidden="true"></span>Now</span>}
       </li>
     ))}
   </ol>
 </section>
 
-<section class="home-sec outside" aria-labelledby="out-h">
-  <div class="sec-title"><h2 id="out-h"><span class="no">06</span>Away from the keyboard</h2></div>
-  <p class="big">{outside.long}</p>
+<section class="lx-sec" aria-labelledby="out-h">
+  <div class="lx-story">
+    <p class="lx-label"><span>(07)</span><span id="out-h">Away from the keyboard</span></p>
+    <p class="lx-statement big"><span>{outStrong}</span> <span class="soft">{outRest.join(' ')}</span></p>
+  </div>
 </section>
 
-<section class="closing-wrap" aria-label="Get in touch">
-<svg class="forest" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-  <path class="f-back" d={forestBack} />
-  <path class="f-mid" d={forestMid} />
-  <g class="f-circ">
-    {circuits.map((t) => <><path d={t.trunk} />{t.nodes.map((n) => <circle cx={n.x} cy={n.y} r="3.4" />)}</>)}
-  </g>
-  <path class="f-front" d={forestFront} />
-</svg>
-<div class="closing">
-  <p>Working on agents, identity or platforms? <em>I am happy to compare notes.</em></p>
-  <div class="cta">
-    {site.linkedin && <a class="btn primary" href={site.linkedin}>LinkedIn</a>}
-    <a class={`btn ${site.linkedin ? 'ghost' : 'primary'}`} href={site.github}>GitHub</a>
+<section class="lx-close" aria-label="Get in touch">
+  <div class="txt">
+    <h2>Working on agents, identity or platforms? I am happy to <em>compare notes</em>.</h2>
+    <div class="lx-cta">
+      {site.linkedin && <a class="lx-btn lime" href={site.linkedin}>LinkedIn<span class="ic" set:html={arrow} /></a>}
+      <a class="lx-btn glass" href={site.github}>GitHub</a>
+    </div>
   </div>
-</div>
+  <svg class="forest" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <path class="f-back" d={forestBack} />
+    <path class="f-mid" d={forestMid} />
+    <path class="f-front" d={forestFront} />
+  </svg>
 </section>
 </Base>

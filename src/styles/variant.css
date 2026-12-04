@@ -319,3 +319,13 @@ html:has(nav.toc){scroll-padding-top:calc(10px + var(--bar-h,56px) + 70px)}
 .lx-write .lx-cardslot::before,.lx-write .lx-cardslot::after{content:"";position:absolute;top:clamp(40px,7vw,104px);left:50%;width:min(500px,100%);height:640px;border-radius:14px;border:1px solid #D9CFBC;box-shadow:0 20px 40px rgb(0 0 0 / 20%)}
 .lx-write .lx-cardslot::before{background:#E9E1D1;z-index:0;transform:translateX(-50%) rotate(-4deg) translate(-26px,-14px)}
 .lx-write .lx-cardslot::after{background:#F0EADD;z-index:1;transform:translateX(-50%) rotate(-1deg) translate(14px,-6px)}
+/* hero sits on the page ground, no panel */
+.lx-hero{background:none}
+/* G2 (curvature-continuous) corners on frames where the browser supports corner-shape.
+   A squircle corner reads smaller than a round one at the same radius, so the radius grows by 1.5x. */
+@supports (corner-shape: squircle){
+  .lx-panel,.lx-portrait,.lx-dark,.lx-close{corner-shape:squircle;border-radius:calc(var(--r-xl) * 1.5)}
+  .lx-tile,.lx-proj{corner-shape:squircle;border-radius:36px}
+  .lx-proj .art{corner-shape:squircle;border-radius:24px}
+  .panel,.grp,.closing{corner-shape:squircle;border-radius:33px}
+}

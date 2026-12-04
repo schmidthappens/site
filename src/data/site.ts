@@ -46,7 +46,7 @@ export const articles: Article[] = [
     date: '2026-12-03',
     minutes: 11,
     topic: 'Agentic architecture',
-    status: 'Draft v0.2',
+    status: 'Draft',
     featured: true,
   },
 ];

@@ -49,7 +49,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
       <a class="lx-btn lime" href={`/articles/${featured.slug}/`}>Read my latest article<span class="ic" set:html={arrow} /></a>
       <a class="lx-btn line" href="/cv/">CV</a>
     </div>
-    <p class="lx-meta"><span class="dot" aria-hidden="true"></span>{site.role.split(',')[0]} at {site.employer}<span aria-hidden="true">·</span>{site.city}</p>
+    <p class="lx-meta"><span class="dot" aria-hidden="true"></span>Engineering leader and architect at {site.employer}<span aria-hidden="true">·</span>{site.city}</p>
   </div>
   <figure class="lx-art"><LineTree face={face.src} /><span class="lx-face-m"><img src={face.src} alt={`Portrait of ${site.name}`} width="640" height="640" decoding="async" /></span></figure>
 </header>
@@ -148,7 +148,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
     {recent.map((r) => (
       <li>
         <span class="yr">{year(r.when)}</span>
-        <div><h3>{r.role}</h3><p>{r.org} · {r.when}</p></div>
+        <div><h3>{r.role}</h3><p>{r.org}{!r.now && ` · until ${year(r.when.split('–')[1] ?? '')}`}</p></div>
         {r.now && <span class="lx-tag"><span class="dot" aria-hidden="true"></span>Now</span>}
       </li>
     ))}

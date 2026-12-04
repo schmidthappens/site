@@ -329,3 +329,26 @@ html:has(nav.toc){scroll-padding-top:calc(10px + var(--bar-h,56px) + 70px)}
   .lx-proj .art{corner-shape:squircle;border-radius:24px}
   .panel,.grp,.closing{corner-shape:squircle;border-radius:33px}
 }
+/* review fixes */
+/* nav bar and on-page nav: opaque, nothing shows through while scrolling */
+.bar,nav.toc{background:var(--sheet)}
+/* contrast: muted and soft text a step darker in light mode */
+:root{--muted:#4B5E51;--soft:#5A6B5F}
+:root[data-theme=dark]{--muted:#B3BFA4;--soft:#9DAD97}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--muted:#B3BFA4;--soft:#9DAD97}}
+/* visible focus ring everywhere, not just a background change */
+.main-nav a:focus-visible,.links a:focus-visible,.theme:focus-visible,.site-foot a:focus-visible,nav.toc a:focus-visible,.lx-write h3 a:focus-visible,.mark:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+/* tap targets */
+.main-nav a,.theme{min-height:44px;display:inline-flex;align-items:center}
+.theme{width:44px}
+.site-foot nav{gap:2px}
+.site-foot a{display:inline-flex;align-items:center;min-height:32px}
+.lx-write h3 a{display:inline-block;padding-block:4px}
+/* mobile writing teaser: meta stays on one line, a cut-off card anchors the panel */
+@media(max-width:860px){
+  .lx-write .meta{gap:10px;font-size:12.5px}
+  .lx-write .lx-cardslot{display:block;min-height:150px;margin-bottom:calc(-1 * clamp(28px,3.6vw,52px));margin-top:8px}
+  .lx-write .lx-cardslot .card.mini{display:block}
+  .lx-write .lx-cardslot::before,.lx-write .lx-cardslot::after,.lx-write .lx-cardslot .card.mini{top:24px;width:min(360px,94%)}
+}
+.lx-hero{min-height:min(74vh,700px)}

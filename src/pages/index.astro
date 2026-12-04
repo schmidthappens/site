@@ -19,8 +19,7 @@ const featured = articles.find((a) => a.featured) ?? articles[0];
 const recent = experience.slice(0, 5);
 const year = (when: string) => when.match(/\d{4}/)?.[0] ?? '';
 const firstYear = Math.min(...experience.map((r) => +year(r.when)));
-// two-tone statements: first sentence strong, the rest soft
-const [posStrong, posSoft] = site.positioning.split(/(?<=\.)\s+(?=Lately)/);
+// two-tone statement: first sentence strong, the rest soft
 const [outStrong, ...outRest] = outside.long.split(/(?<=\.)\s+/);
 const tones = ['light', 'mist', 'green', 'dark'];
 
@@ -51,29 +50,16 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
       <a class="lx-btn lime" href={`/articles/${featured.slug}/`}>Read the latest article<span class="ic" set:html={arrow} /></a>
       <a class="lx-btn line" href="/cv/">CV</a>
     </div>
+    <p class="lx-meta"><span class="dot" aria-hidden="true"></span>{site.role.split(',')[0]} at {site.employer}<span aria-hidden="true">·</span>In software since {firstYear}<span aria-hidden="true">·</span>{site.city}</p>
     <a class="lx-new" href="/tools/arcc/">New: the ARCC card builder<span aria-hidden="true">→</span></a>
   </div>
   <figure class="lx-art"><LineTree face={face.src} /></figure>
 </header>
 
-<section class="lx-sec" aria-labelledby="about-h">
-  <div class="lx-split solo">
-    <div class="lx-panel about">
-      <p class="lx-label"><span>(01)</span>About</p>
-      <h2 id="about-h">Engineering leader <em>and</em> architect.</h2>
-      <p class="lx-statement"><span>{posStrong}</span> <span class="soft">{posSoft}</span></p>
-      <p class="lx-role"><span class="dot" aria-hidden="true"></span>{site.role.split(',')[0]} at {site.employer}</p>
-      <dl class="lx-stats">
-        <div><dt>In software since</dt><dd>{firstYear}</dd></div>
-        <div><dt>Based in</dt><dd>{site.city}</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
 
 <section class="lx-sec" aria-labelledby="focus-h">
   <div class="lx-head">
-    <div><p class="lx-label"><span>(02)</span>What I work on</p><h2 id="focus-h">Platforms, people <em>and</em> agents.</h2></div>
+    <div><p class="lx-label"><span>(01)</span>What I work on</p><h2 id="focus-h">Platforms, people <em>and</em> agents.</h2></div>
     <p class="lx-lede">Four fields that keep meeting each other: who may do what, what teams build on, how engineers grow, and what changes when agents join.</p>
   </div>
   <div class="lx-tiles">
@@ -90,7 +76,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
 <section class="lx-sec lx-dark" aria-labelledby="writing-h">
   <div class="lx-write">
     <div>
-      <p class="lx-label"><span>(03)</span>Writing</p>
+      <p class="lx-label"><span>(02)</span>Writing</p>
       <h2 id="writing-h">Notes from the <em>workbench</em>.</h2>
       <div class="meta"><span>{featured.topic}</span><time datetime={featured.date}>{fmtDate(featured.date)}</time><span>{featured.minutes} min read</span></div>
       <h3><a href={`/articles/${featured.slug}/`}>{featured.title}</a></h3>
@@ -118,7 +104,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
 
 <section class="lx-sec" aria-labelledby="projects-h">
   <div class="lx-head">
-    <div><p class="lx-label"><span>(04)</span>Projects and tools</p><h2 id="projects-h">Things I <em>build</em> and share.</h2></div>
+    <div><p class="lx-label"><span>(03)</span>Projects and tools</p><h2 id="projects-h">Things I <em>build</em> and share.</h2></div>
     <a class="lx-more" href="/projects/">All projects<span class="ic" set:html={arrow} /></a>
   </div>
   <div class="lx-projects">
@@ -136,7 +122,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
 
 <section class="lx-sec" aria-labelledby="stack-h">
   <div class="lx-head">
-    <div><p class="lx-label"><span>(05)</span>Toolbox</p><h2 id="stack-h">What I <em>reach</em> for.</h2></div>
+    <div><p class="lx-label"><span>(04)</span>Toolbox</p><h2 id="stack-h">What I <em>reach</em> for.</h2></div>
   </div>
   <div class="lx-rows">
     {stack.map((g) => (
@@ -150,7 +136,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
 
 <section class="lx-sec" aria-labelledby="exp-h">
   <div class="lx-head">
-    <div><p class="lx-label"><span>(06)</span>Experience</p><h2 id="exp-h">Where I have <em>worked</em>.</h2></div>
+    <div><p class="lx-label"><span>(05)</span>Experience</p><h2 id="exp-h">Where I have <em>worked</em>.</h2></div>
     <a class="lx-more" href="/cv/">Full CV<span class="ic" set:html={arrow} /></a>
   </div>
   <ol class="lx-exp">
@@ -166,7 +152,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
 
 <section class="lx-sec" aria-labelledby="out-h">
   <div class="lx-story">
-    <p class="lx-label"><span>(07)</span><span id="out-h">Away from the keyboard</span></p>
+    <p class="lx-label"><span>(06)</span><span id="out-h">Away from the keyboard</span></p>
     <p class="lx-statement big"><span>{outStrong}</span> <span class="soft">{outRest.join(' ')}</span></p>
   </div>
 </section>

@@ -112,9 +112,8 @@ a:hover>.ic{transform:rotate(45deg)}
 .lx-statement.big{font-size:clamp(28px,3.4vw,48px);line-height:1.12;max-width:26ch}
 
 .lx-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.lx-split.solo{grid-template-columns:1fr}
-.lx-role{display:inline-flex;align-items:center;gap:8px;margin:20px 0 8px;font-size:14px;color:var(--muted)}
-.lx-role .dot{width:7px;height:7px;border-radius:50%;background:#E0A84A}
+.lx-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:22px 0 0;font-size:14px;color:#56695C}
+.lx-meta .dot{width:7px;height:7px;border-radius:50%;background:#E0A84A}
 .lx-panel{background:var(--paper);border-radius:var(--r-xl);padding:clamp(26px,4vw,52px);display:flex;flex-direction:column}
 .lx-panel h2{margin-bottom:28px}
 .lx-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:auto 0 0;padding-top:40px}
@@ -225,7 +224,3 @@ body .site-foot{width:auto;max-width:calc(var(--wide) - 2*(var(--gut) + var(--pa
 .lx-portrait img{width:auto;height:112%}
 @media(max-width:860px){.lx-portrait img{width:120%;height:auto}}
 
-/* hero and about read as one card: no gap, shared ground */
-.lx-hero{border-end-start-radius:0;border-end-end-radius:0;min-height:min(74vh,720px)}
-.lx-hero + .lx-sec{margin-top:calc(-1 * var(--gap))}
-.lx-hero + .lx-sec .lx-panel.about{position:relative;background:#F4F1E7;border-start-start-radius:0;border-start-end-radius:0}

@@ -74,6 +74,7 @@ a:hover>.ic{transform:rotate(45deg)}
 .lx-art{margin:0;align-self:stretch;display:grid;place-items:center}
 .linetree{width:100%;max-width:720px;height:auto}
 .linetree .amber{fill:#E0A84A}
+.linetree .ring{fill:none;stroke:var(--pink);stroke-width:2.2}
 .linetree .wash{mix-blend-mode:multiply;transform:translate(-5px,6px)}
 .linetree .wash path{opacity:.85}
 .linetree .w-tree{fill:#2E5D45}.linetree .w-tree.far{fill:#647D63}
@@ -89,7 +90,7 @@ a:hover>.ic{transform:rotate(45deg)}
   .linetree .tl{animation-duration:.6s;animation-timing-function:ease-out}
   .linetree .who{opacity:0;animation:lx-fade .5s ease forwards}
   .linetree .flow{animation:lx-flow 1s cubic-bezier(.3,.6,.25,1) both}
-  .linetree .amber{transform-origin:548px 150px;animation:lx-sun 1.2s cubic-bezier(.2,.7,.1,1) both}
+  .linetree .sun{animation:lx-sun 1.2s cubic-bezier(.2,.7,.1,1) both}
 }
 @keyframes lx-draw{to{stroke-dashoffset:0}}
 @keyframes lx-fade{to{opacity:1}}
@@ -109,6 +110,9 @@ a:hover>.ic{transform:rotate(45deg)}
 .lx-statement.big{font-size:clamp(28px,3.4vw,48px);line-height:1.12;max-width:26ch}
 
 .lx-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lx-split.solo{grid-template-columns:1fr}
+.lx-role{display:inline-flex;align-items:center;gap:8px;margin:20px 0 8px;font-size:14px;color:var(--muted)}
+.lx-role .dot{width:7px;height:7px;border-radius:50%;background:#E0A84A}
 .lx-panel{background:var(--paper);border-radius:var(--r-xl);padding:clamp(26px,4vw,52px);display:flex;flex-direction:column}
 .lx-panel h2{margin-bottom:28px}
 .lx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:auto 0 0;padding-top:40px}
@@ -119,9 +123,6 @@ a:hover>.ic{transform:rotate(45deg)}
 .lx-stats dt{font-size:13.5px;color:var(--muted);margin-top:4px}
 .lx-portrait{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:520px;background:radial-gradient(120% 90% at 30% 20%,#C5CFB8 0%,#A8B59A 55%,#8A9B7E 100%)}
 .lx-portrait img{position:absolute;inset:auto 0 0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.lx-portrait{--pink:#183D2B}
-.lx-portrait .linetree{position:absolute;inset:0;width:100%;height:100%;max-width:none}
-.lx-portrait .linetree:not(.in) *{animation-play-state:paused}
 .lx-portrait .lx-chip{position:absolute;left:18px;bottom:18px}
 @media(max-width:860px){.lx-split{grid-template-columns:1fr}.lx-portrait{min-height:0;aspect-ratio:1}.lx-stats{grid-template-columns:1fr 1fr 1fr}}
 

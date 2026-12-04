@@ -9,9 +9,11 @@ import { projects } from '../data/projects';
 import { focus } from '../data/focus';
 import { outside } from '../data/background';
 import { stack } from '../data/stack';
-import { Picture } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import portrait from '../assets/portrait-cut.png';
 import { conifers } from '../lib/forest';
+
+const face = await getImage({ src: portrait, width: 640, format: 'webp' });
 
 const featured = articles.find((a) => a.featured) ?? articles[0];
 const recent = experience.slice(0, 5);
@@ -51,25 +53,21 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
     </div>
     <a class="lx-new" href="/tools/arcc/">New: the ARCC card builder<span aria-hidden="true">→</span></a>
   </div>
-  <figure class="lx-art"><LineTree /></figure>
+  <figure class="lx-art"><LineTree face={face.src} /></figure>
 </header>
 
 <section class="lx-sec" aria-labelledby="about-h">
-  <div class="lx-split">
+  <div class="lx-split solo">
     <div class="lx-panel about">
       <p class="lx-label"><span>(01)</span>About</p>
       <h2 id="about-h">Engineering leader <em>and</em> architect.</h2>
       <p class="lx-statement"><span>{posStrong}</span> <span class="soft">{posSoft}</span></p>
+      <p class="lx-role"><span class="dot" aria-hidden="true"></span>{site.role.split(',')[0]} at {site.employer}</p>
       <dl class="lx-stats">
         <div><dt>In software since</dt><dd>{firstYear}</dd></div>
         <div><dt>Co-founded</dt><dd>Qyotta</dd></div>
         <div><dt>Based in</dt><dd>{site.city}</dd></div>
       </dl>
-    </div>
-    <div class="lx-portrait">
-      <LineTree idp="pt" fit="xMidYMax slice" decorative />
-      <Picture src={portrait} formats={['avif', 'webp']} width={1200} height={1200} widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 600px" alt="Portrait of Martin Schmidt" loading="eager" />
-      <span class="lx-chip glass dark"><span class="dot" aria-hidden="true"></span>{site.role.split(',')[0]} at {site.employer}</span>
     </div>
   </div>
 </section>
@@ -188,14 +186,4 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
     <path class="f-front" d={forestFront} />
   </svg>
 </section>
-<script>
-  // the drawing behind the portrait plays when it scrolls into view
-  const scape = document.querySelector('.lx-portrait .linetree');
-  if (scape) {
-    const io = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) { scape.classList.add('in'); io.disconnect(); }
-    }, { threshold: 0.35 });
-    io.observe(scape);
-  }
-</script>
 </Base>

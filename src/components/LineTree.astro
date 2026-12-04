@@ -1,6 +1,9 @@
 ---
 // idp keeps ids unique when the drawing is used twice on a page; fit sets preserveAspectRatio
-const { idp = 'lt', fit = 'xMidYMid meet', decorative = false } = Astro.props as { idp?: string; fit?: string; decorative?: boolean };
+const { idp = 'lt', fit = 'xMidYMid meet', decorative = false, face } = Astro.props as { idp?: string; fit?: string; decorative?: boolean; face?: string };
+// with a face, the sun moves into the open sky top right and carries the round portrait
+const sun = face ? { cx: 676, cy: 112, r: 92 } : { cx: 548, cy: 150, r: 90 };
+const fw = sun.r * 2 * 1.62;
 // One continuous line in three bands, like the three strokes of the logo:
 // a flat trace with open nodes, the hill, and a detailed ridge. The trees are
 // drawn afterwards, one by one: along the trace, and smaller up the hill.
@@ -212,7 +215,16 @@ const inked = [
       </mask>
     ))}
   </defs>
-  <circle class="amber" cx="548" cy="150" r="90" />
+  <g class="sun" style={`transform-origin:${sun.cx}px ${sun.cy}px`}>
+    <circle class="amber" cx={sun.cx} cy={sun.cy} r={sun.r} />
+    {face && (
+      <>
+        <clipPath id={`${idp}-face`}><circle cx={sun.cx} cy={sun.cy} r={sun.r} /></clipPath>
+        <image href={face} x={sun.cx - fw / 2} y={sun.cy - sun.r - 0.24 * fw} width={fw} height={fw} clip-path={`url(#${idp}-face)`} preserveAspectRatio="xMidYMid meet" />
+        <circle class="ring" cx={sun.cx} cy={sun.cy} r={sun.r} />
+      </>
+    )}
+  </g>
   <g class="wash">
     {strokes.map((s, i) => (
       <g mask={`url(#${idp}-m-${i})`}><path class={s.cls || undefined} d={s.d} fill={s.fill} filter={`url(#${idp}-wash)`} /></g>

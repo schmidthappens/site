@@ -182,7 +182,10 @@ a:hover>.ic{transform:rotate(45deg)}
 .lx-write h3 a{color:inherit;text-decoration:none}.lx-write h3 a:hover{text-decoration:underline}
 .lx-write .sum{margin-top:12px;color:rgb(244 241 231 / 75%);max-width:48ch}
 .lx-write .card.mini{transform:rotate(2deg);max-width:380px;justify-self:center;border-radius:14px;box-shadow:0 30px 60px rgb(0 0 0 / 25%)}
-:root[data-theme=dark] .lx-write .card.mini{background:#FFFDF8;color:#22392C}
+/* the card is a paper index card in both themes: it keeps the light tokens, so nothing turns cream on cream */
+.lx-write .card.mini{--bg:#FBF6EE;--paper:#F3ECDF;--sheet:#F4F1E7;--raised:#F4F1E7;--line:#D9CFBC;--well:#E9E1D1;
+  --ink:#183D2B;--text:#22392C;--muted:#56695C;--soft:#6B7C70;--hi:#183D2B;
+  background:#F4F1E7;color:#22392C;border-color:#D9CFBC}
 @media(max-width:860px){.lx-write{grid-template-columns:1fr}.lx-write .card.mini{display:none}}
 
 .lx-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}

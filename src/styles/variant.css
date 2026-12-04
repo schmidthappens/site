@@ -126,7 +126,7 @@ a:hover>.ic{transform:rotate(45deg)}
 @media(max-width:860px){.lx-split{grid-template-columns:1fr}.lx-portrait{min-height:0;aspect-ratio:1}.lx-stats{grid-template-columns:1fr 1fr}}
 
 .lx-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.lx-tile{border-radius:24px;padding:24px;min-height:360px;display:flex;flex-direction:column;gap:12px}
+.lx-tile{border-radius:24px;padding:24px;min-height:310px;display:flex;flex-direction:column;gap:12px}
 .lx-tile .tt{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto}
 .lx-tile .ico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%}
 .lx-tile .n{font-size:13px;letter-spacing:.04em;opacity:.6}

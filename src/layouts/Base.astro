@@ -69,7 +69,7 @@ const current = (href: string) => path === href || path.startsWith(href) || (hre
   <nav class="main-nav" aria-label="Main">{mainNav.map(([href, label]) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}</nav>
   <button type="button" class="theme" id="theme" aria-label="Switch colour theme"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><mask id="ti-bite"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="21" cy="7" r="6.5" fill="#000"/></mask><circle class="core" cx="12" cy="12" r="7.5" fill="currentColor" mask="url(#ti-bite)"/><g class="rays" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(0 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(45 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(90 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(135 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(180 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(225 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(270 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(315 12 12)"/></g></svg><span class="lbl">Theme</span></button>
 </header>
-{nav.length > 0 && <nav class="toc" aria-label="On this page">{nav.map(([href, label]) => <a href={href}>{label}</a>)}</nav>}
+{nav.length > 0 && <nav class="toc" aria-label="On this page"><div class="toc-in">{nav.map(([href, label]) => <a href={href}>{label}</a>)}</div></nav>}
 
 <main id="content">
 <slot />
@@ -111,6 +111,18 @@ const current = (href: string) => path === href || path.startsWith(href) || (hre
   if(flip&&fb)fb.addEventListener('click',()=>{const on=flip.classList.toggle('is-flipped');fb.setAttribute('aria-pressed',String(on));fb.querySelector('.hint').textContent=on?'turn back':'turn over'});
   const btn=document.getElementById('copy'),tpl=document.getElementById('tpl');
   if(btn&&tpl)btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(tpl.textContent);btn.textContent='Copied'}catch(e){btn.textContent='Select and copy'}setTimeout(()=>{btn.textContent='Copy'},2000)});
+  // on-page nav: sits under the sticky bar, marks the current section and keeps it in view
+  const toc=document.querySelector('nav.toc'),bar=document.querySelector('.bar');
+  if(toc){
+    if(bar&&'ResizeObserver' in window)new ResizeObserver(()=>root.style.setProperty('--bar-h',bar.offsetHeight+'px')).observe(bar);
+    const links=[...toc.querySelectorAll('a[href^="#"]')],secs=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    let cur=null;
+    const mark=()=>{const y=innerHeight*.3;let hit=null;for(const s of secs){if(s.getBoundingClientRect().top<=y)hit=s}
+      const a=hit&&links.find(l=>decodeURIComponent(l.hash.slice(1))===hit.id);if(a===cur)return;
+      cur?.removeAttribute('aria-current');cur=a||null;
+      if(cur){cur.setAttribute('aria-current','true');const sc=toc.firstElementChild,l=cur.offsetLeft-sc.offsetLeft-sc.clientWidth/2+cur.offsetWidth/2;sc.scrollTo({left:l,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}};
+    addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark();
+  }
   const NS='http://www.w3.org/2000/svg';
   const figs=[...document.querySelectorAll('svg.fig')];
   figs.forEach(svg=>svg.querySelectorAll('path[marker-end]').forEach(p=>{

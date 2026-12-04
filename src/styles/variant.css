@@ -300,3 +300,9 @@ html.switched[data-theme=dark] .linetree .beam,html.switched[data-theme=dark] .l
   .lx-face-m img{position:absolute;left:-16%;top:-25%;width:132%;height:auto;max-width:none;transform:scaleX(-1)}
   .lx-face-m::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(80% 80% at 35% 28%,rgba(255,255,255,.12),rgba(255,255,255,0) 55%,rgba(13,36,24,.14))}
 }
+/* on-page nav: sticky under the bar on every width, scroll cue at the edges, current section marked */
+nav.toc{position:sticky;top:calc(10px + var(--bar-h,56px) + 6px);z-index:30;display:block;overflow:hidden}
+nav.toc .toc-in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 28px),transparent)}
+nav.toc .toc-in::-webkit-scrollbar{display:none}
+nav.toc a[aria-current]{background:var(--paper);color:var(--ink)}
+html:has(nav.toc){scroll-padding-top:calc(10px + var(--bar-h,56px) + 70px)}

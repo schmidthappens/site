@@ -9,9 +9,11 @@ export type Project = {
   status: string;
   links: { href: string; label: string }[];
   mark?: 'factory' | 'card' | 'flow';
+  /** Drafts show in `astro dev` only, never in the published build. */
+  draft?: boolean;
 };
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: 'arcc',
     name: 'ARCC toolbox',
@@ -46,6 +48,7 @@ export const projects: Project[] = [
     status: 'In daily use, write-up planned',
     links: [],
     mark: 'factory',
+    draft: true,
   },
   {
     slug: 'this-site',
@@ -61,5 +64,8 @@ export const projects: Project[] = [
     status: 'Live soon',
     links: [],
     mark: 'flow',
+    draft: true,
   },
 ];
+
+export const projects = allProjects.filter((p) => import.meta.env.DEV || !p.draft);

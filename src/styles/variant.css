@@ -196,6 +196,8 @@ a:hover>.ic{transform:rotate(45deg)}
 .lx-proj h3{font-size:22px}
 .lx-proj p{font-size:15px;color:var(--muted);margin-bottom:auto}
 .lx-proj .lx-tag{align-self:flex-start;margin-top:14px}
+/* a single project: art beside the text instead of a full-width banner */
+@media(min-width:861px){.lx-proj:only-child{display:grid;grid-template-columns:minmax(220px,32%) minmax(0,1fr);column-gap:36px;align-items:center}.lx-proj:only-child .art{grid-row:1/span 4;height:100%;min-height:200px;margin:0}.lx-proj:only-child>:not(.art){grid-column:2}.lx-proj:only-child p{margin-bottom:0;max-width:60ch}.lx-proj:only-child .lx-tag{justify-self:start}}
 
 .lx-rows{border-top:1px solid var(--line)}
 .lx-row{display:grid;grid-template-columns:16em minmax(0,1fr);gap:12px 32px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}

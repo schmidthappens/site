@@ -3,11 +3,11 @@ import Base from '../../layouts/Base.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
 import { projects } from '../../data/projects';
 ---
-<Base title="Projects" description="Tools and projects by Martin Schmidt: the ARCC toolbox, a personal software factory, and this site.">
+<Base title="Projects" description="Tools and projects by Martin Schmidt, starting with the ARCC toolbox for designing systems of agents.">
 <header class="page-head">
   <p class="kicker">Projects and tools</p>
   <h1>Things I build on the side</h1>
-  <p class="lede">Small tools that came out of real questions at work: how to design agents with a team, how to let coding agents help without losing control, and how to keep a personal site simple.</p>
+  <p class="lede">Small tools that came out of real questions at work, starting with one: how to design a system of agents together with a team.</p>
 </header>
 {projects.map((p) => (
   <section class="pdetail" id={p.slug} aria-labelledby={`${p.slug}-h`}>

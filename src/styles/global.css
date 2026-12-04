@@ -373,6 +373,12 @@ a.panel:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 .cv-head .actions{display:flex;gap:10px;flex-wrap:wrap}
 .cv-contact{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--muted)}
 .cv-contact a{color:var(--muted)}
+.cv-contact span+span{margin-left:16px}
+.cv-social{display:flex;gap:10px;list-style:none;margin:4px 0 0;padding:0}
+.cv-social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.cv-social a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cv-social a:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.cv-social svg{width:20px;height:20px}
 @media(max-width:700px){.cv-head{grid-template-columns:1fr}}
 @media print{
   @page{margin:16mm 16mm 18mm}
@@ -534,9 +540,9 @@ a.panel:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
 .cv-side{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
-.cv-photo{display:block;width:128px;height:128px;border-radius:var(--r-md);object-fit:cover;border:1px solid var(--line)}
-@media(max-width:640px){.cv-head{grid-template-columns:1fr}.cv-side{flex-direction:row;align-items:center;justify-content:flex-start}.cv-photo{width:88px;height:88px}}
-@media print{.cv-head{grid-template-columns:1fr auto}.cv-photo{width:30mm;height:30mm;border-radius:3mm}}
+.cv-photo{display:block;width:clamp(180px,22vw,320px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:var(--sh-soft,0 10px 30px rgba(24,61,43,.12))}
+@media(max-width:640px){.cv-head{grid-template-columns:1fr}.cv-side{flex-direction:row;align-items:center;justify-content:flex-start}.cv-photo{width:140px}}
+@media print{.cv-head{grid-template-columns:1fr auto}.cv-photo{width:30mm;height:30mm;border-radius:50%;box-shadow:none}}
 
 /* ---------- home: tech grows into forest ---------- */
 .halo{position:relative;width:min(100%,440px);aspect-ratio:1;justify-self:center;container-type:inline-size}

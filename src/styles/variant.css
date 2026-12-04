@@ -220,3 +220,21 @@ body .site-foot{width:auto;max-width:calc(var(--wide) - 2*(var(--gut) + var(--pa
 .lx-portrait img{width:auto;height:112%}
 @media(max-width:860px){.lx-portrait img{width:120%;height:auto}}
 
+
+/* dark theme: the hero turns night green, the line and figures cream */
+@media(prefers-color-scheme:dark){
+:root:not([data-theme=light]) .lx-hero{--poster:#123222;--pink:#F4F1E7}
+:root:not([data-theme=light]) .lx-hi,:root:not([data-theme=light]) .lx-hero .lx-sub{color:#C9D2C0}
+:root:not([data-theme=light]) .lx-meta{color:#A9B699}
+:root:not([data-theme=light]) .lx-btn.line{border-color:rgb(244 241 231 / 30%)}
+:root:not([data-theme=light]) .linetree .wash{mix-blend-mode:normal}
+:root:not([data-theme=light]) .linetree .wash path{opacity:.35}
+:root:not([data-theme=light]) .linetree .w-tree{fill:#647D63;opacity:.55}:root:not([data-theme=light]) .linetree .w-tree.far{fill:#A8B59A;opacity:.45}
+}
+:root[data-theme=dark] .lx-hero{--poster:#123222;--pink:#F4F1E7}
+:root[data-theme=dark] .lx-hi,:root[data-theme=dark] .lx-hero .lx-sub{color:#C9D2C0}
+:root[data-theme=dark] .lx-meta{color:#A9B699}
+:root[data-theme=dark] .lx-btn.line{border-color:rgb(244 241 231 / 30%)}
+:root[data-theme=dark] .linetree .wash{mix-blend-mode:normal}
+:root[data-theme=dark] .linetree .wash path{opacity:.35}
+:root[data-theme=dark] .linetree .w-tree{fill:#647D63;opacity:.55}:root[data-theme=dark] .linetree .w-tree.far{fill:#A8B59A;opacity:.45}

@@ -1,5 +1,4 @@
 // Projects and tools. Status lines are honest about what is public.
-// TODO(Martin): confirm each entry may be shown publicly (employment / IP check).
 export type Project = {
   slug: string;
   name: string;

@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 
-# Manual only while the repo is private (GitHub Pages needs a public repo on the free plan).
-# Once public: add `push: branches: [main]` back.
+# Manual only until imprint and privacy are published.
+# Then add `push: branches: [main]` back.
 on:
   workflow_dispatch:
 

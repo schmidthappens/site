@@ -1,10 +1,10 @@
 ---
 // idp keeps ids unique when the drawing is used twice on a page; fit sets preserveAspectRatio
 const { idp = 'lt', fit = 'xMidYMid meet', decorative = false, face } = Astro.props as { idp?: string; fit?: string; decorative?: boolean; face?: string };
-// the round portrait sits left of the mountain, towards the hero text; it shows from the start
-// and the line and trees are drawn over it
+// the round portrait sits in front, left of the mountain and reaching towards the page centre;
+// it shows from the start while the drawing appears around it
 const sun = { cx: 548, cy: 150, r: 90 };
-const pc = { cx: 130, cy: 168, r: 200 };
+const pc = { cx: 40, cy: 196, r: 224 };
 const fw = pc.r * 2 * 1.32;
 // One continuous line in three bands, like the three strokes of the logo:
 // a flat trace with open nodes, the hill, and a detailed ridge. The trees are
@@ -201,6 +201,20 @@ const inked = [
       <g mask={`url(#${idp}-m-${i})`}><path class={s.cls || undefined} d={s.d} fill={s.fill} filter={`url(#${idp}-wash)`} /></g>
     ))}
   </g>
+  <path class="line" d={d} pathLength="1" />
+  {team.map((c, i) => (
+    <g class={`who${c.guide ? ' guide' : ''}`} transform={`translate(${c.x} ${c.y}) scale(${c.s})`} style={`animation-delay:${(2.7 + i * 0.12).toFixed(2)}s`}>
+      <path class="limb" d={fig.legs} />
+      <path class="limb arm" d={c.guide ? fig.back : fig.arm} />
+      <path class="pk" d={fig.pack} />
+      <path class="jk" d={fig.torso} />
+      <circle cx="-1.3" cy="-21.4" r="2.6" />
+      {c.guide
+        ? <><path class="limb arm" d={fig.point} /><path class="limb thin" d={fig.finger} /></>
+        : <path class="limb thin" d={fig.pole} />}
+    </g>
+  ))}
+  {inked.map((t, i) => <path class={`line ${t.cls}`} d={t.d} pathLength="1" style={`animation-delay:${(1.5 + i * 0.055).toFixed(2)}s`} />)}
   {face && (
     <g class="face" style={`transform-origin:${pc.cx}px ${pc.cy}px`}>
       <defs>
@@ -224,18 +238,4 @@ const inked = [
       </g>
     </g>
   )}
-  <path class="line" d={d} pathLength="1" />
-  {team.map((c, i) => (
-    <g class={`who${c.guide ? ' guide' : ''}`} transform={`translate(${c.x} ${c.y}) scale(${c.s})`} style={`animation-delay:${(2.7 + i * 0.12).toFixed(2)}s`}>
-      <path class="limb" d={fig.legs} />
-      <path class="limb arm" d={c.guide ? fig.back : fig.arm} />
-      <path class="pk" d={fig.pack} />
-      <path class="jk" d={fig.torso} />
-      <circle cx="-1.3" cy="-21.4" r="2.6" />
-      {c.guide
-        ? <><path class="limb arm" d={fig.point} /><path class="limb thin" d={fig.finger} /></>
-        : <path class="limb thin" d={fig.pole} />}
-    </g>
-  ))}
-  {inked.map((t, i) => <path class={`line ${t.cls}`} d={t.d} pathLength="1" style={`animation-delay:${(1.5 + i * 0.055).toFixed(2)}s`} />)}
 </svg>

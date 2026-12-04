@@ -57,6 +57,21 @@ const hillPts: P[] = hillSegs.flatMap(([p0, p1, p2, p3]) =>
   }));
 const hillY = (x: number) => hillPts.reduce((best, p) => (Math.abs(p[0] - x) < Math.abs(best[0] - x) ? p : best))[1] + 1;
 
+// the ground rolls gently instead of running flat
+const gy = (x: number) => G + 6 * Math.sin((x - 40) / 64) + 3 * Math.sin((x - 40) / 29 + 0.8);
+// smooth run along the ground from x0 to x1 (Catmull-Rom through samples, as cubics)
+function ground(x0: number, x1: number) {
+  const pts: P[] = [];
+  for (let x = x0; x < x1; x += 14) pts.push([x, gy(x)]);
+  pts.push([x1, gy(x1)]);
+  let d = '';
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] ?? pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] ?? p2;
+    d += ` C ${n(p1[0] + (p2[0] - p0[0]) / 6)} ${n(p1[1] + (p2[1] - p0[1]) / 6)}, ${n(p2[0] - (p3[0] - p1[0]) / 6)} ${n(p2[1] - (p3[1] - p1[1]) / 6)}, ${n(p2[0])} ${n(p2[1])}`;
+  }
+  return d;
+}
+
 // [centre, half-width, height, tiers, lean, asym]
 type Tree = [number, number, number, number, number?, number?];
 // front: single trees spread along the ground line, between the nodes
@@ -71,7 +86,7 @@ const back: Tree[] = [
   [432, 12, 54, 3, -0.1], [556, 10, 46, 3, 0.2], [582, 14, 64, 3, -0.2, 0.1], [606, 9, 38, 2],
   [664, 8, 32, 2, 0.1],
 ];
-const frontLines = front.map(([c, ...r]) => conifer(c, G, ...(r as [number, number, number])));
+const frontLines = front.map(([c, ...r]) => conifer(c, gy(c) + 1, ...(r as [number, number, number])));
 const backLines = back.map(([c, ...r]) => conifer(c, hillY(c), ...(r as [number, number, number])));
 
 // ridge, left to right: foothills, a shoulder, rocky steps to the summit,
@@ -92,10 +107,10 @@ const flanks = [
 ];
 
 const d = [
-  // the ground: a flat trace with open nodes between the trees
-  `M 40 ${G}`, node, `L 272 ${G}`, node, `L 512 ${G}`, node, `L 744 ${G}`, node,
+  // the ground: a gently rolling trace with open nodes between the trees
+  `M 40 ${n(gy(40))}`, node, ground(52, 272), node, ground(284, 512), node, ground(524, 744), node,
   // chamfered connector up into the hill band
-  `L 762 ${G} L 778 ${G - 16} L 778 560`,
+  `L 762 ${n(gy(762))} L 778 ${G - 16} L 778 560`,
   'C 778 470, 742 418, 668 404 C 560 384, 400 382, 268 362 C 196 352, 140 340, 108 330',
   // chamfered connector up into the ridge
   'L 76 330 L 60 314 L 76 298 L 100 298',

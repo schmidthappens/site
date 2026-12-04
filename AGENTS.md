@@ -1,6 +1,6 @@
 # schmidthappens.de
 
-Martin Schmidt's personal website: home, writing, projects, CV, colophon. Astro (static) with MDX, deployed to GitHub Pages under the custom domain schmidthappens.de.
+Martin Schmidt's personal website: home, writing, projects, CV. Astro (static) with MDX, deployed to GitHub Pages under the custom domain schmidthappens.de.
 
 ## Rules
 
@@ -16,7 +16,7 @@ Martin Schmidt's personal website: home, writing, projects, CV, colophon. Astro 
 - `src/layouts/Base.astro`: page frame (top bar, optional in-page nav, footer), SEO/Open Graph/JSON-LD head, inline script (theme, card flip, copy button, sketch animation).
 - Components: `Mark.astro` (B3-02), `Factory.astro` (SF-B3-02), `Icon.astro` (icons from `design/system/icons`), `ProjectArt.astro`.
 - Data: `src/data/site.ts` (site info, positioning, main nav, articles), `experience.ts`, `skills.ts` (draft), `projects.ts`, `focus.ts`.
-- Pages: `/` home, `/writing/`, `/articles/<slug>/`, `/projects/`, `/cv/` (prints to PDF), `/colophon/` (design system showcase), `/tools/arcc/` (ARCC card builder), `/404`, `/rss.xml`, `/imprint/`, `/privacy/`.
+- Pages: `/` home, `/writing/`, `/articles/<slug>/`, `/projects/`, `/cv/` (prints to PDF), `/tools/arcc/` (ARCC card builder), `/404`, `/rss.xml`. Dev-only (injected in `astro.config.mjs` from `src/dev/`, not published): `/colophon/`, `/imprint/`, `/privacy/`.
 - New article: add a page under `src/pages/articles/`, an entry in `articles`, and an Open Graph card in `design/tools/og.mjs` (`node design/tools/og.mjs` writes `public/og/*.png`).
 - ARCC card builder: pure logic in `src/scripts/arcc.ts` (checks, text/Markdown export, share-link encoding), DOM in `src/scripts/arcc-ui.ts`. Everything renders via `textContent`, never `innerHTML`; the card lives in `localStorage` (`arcc-card-v1`) or the URL fragment `#c=`. Checks follow the fill-in guide in `schmidthappens/ai-agentic-architecture`; change both together.
 - Home motif "tech grows into forest": round portrait with growth rings that double as circuit traces (rotate with scroll), a trace in the left gutter whose junctions turn from chip to leaf, and a low-poly forest with circuit trees above the closing band (`src/lib/forest.ts`, deterministic). All motion is CSS scroll-driven animation, static without support or with reduced motion.

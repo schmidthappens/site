@@ -18,7 +18,8 @@ export const mainNav: [string, string][] = [
   ['/writing/', 'Writing'],
   ['/projects/', 'Projects'],
   ['/cv/', 'CV'],
-  ['/colophon/', 'Colophon'],
+  // dev-only page, see astro.config.mjs
+  ...(import.meta.env.DEV ? [['/colophon/', 'Colophon'] as [string, string]] : []),
 ];
 
 export type Article = {

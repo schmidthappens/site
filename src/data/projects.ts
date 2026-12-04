@@ -56,11 +56,11 @@ export const projects: Project[] = [
       'A static site built on my own small design system: no tracking, no cookies, no third-party requests, light and dark themes.',
     detail: [
       'Astro and MDX, self-hosted fonts, a few hundred lines of CSS, and very little JavaScript.',
-      'The logo, colours, type and icons come from the schmidthappens. design system, documented on the colophon page.',
+      'The logo, colours, type and icons come from the schmidthappens. design system.',
     ],
     stack: ['Astro', 'MDX', 'GitHub Pages'],
     status: 'Live soon',
-    links: [{ href: '/colophon/', label: 'Colophon and design system' }],
+    links: [],
     mark: 'flow',
   },
 ];

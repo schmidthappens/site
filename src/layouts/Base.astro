@@ -80,7 +80,6 @@ const current = (href: string) => path === href || path.startsWith(href) || (hre
   <div class="foot-brand">
     <a class="mark" href="/" aria-label={`${site.brand}, home`}><Mark size={26} /><span>{site.brand}<i>.</i></span></a>
     <p>{site.name}, engineering leader and architect in {site.city}.</p>
-    <p class="colo">Built with Astro on the schmidthappens. design system. No cookies, no tracking. <a href="/colophon/">Colophon</a></p>
   </div>
   <nav aria-label="Site">
     <span class="h">Site</span>
@@ -94,8 +93,8 @@ const current = (href: string) => path === href || path.startsWith(href) || (hre
   </nav>
   <nav aria-label="Legal">
     <span class="h">Legal</span>
-    <a href="/imprint/">Imprint</a>
-    <a href="/privacy/">Privacy</a>
+    {import.meta.env.DEV && <a href="/imprint/">Imprint</a>}
+    {import.meta.env.DEV && <a href="/privacy/">Privacy</a>}
     <span class="fine">© 2026 {site.name}</span>
   </nav>
 </footer>

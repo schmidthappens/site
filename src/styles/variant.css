@@ -1,5 +1,5 @@
 /* LIGHT VARIANT: lighter type and surfaces. Sans headlines in medium weight with one serif italic
-   accent word, warm grey ground, rounded panels, a floating pill bar, one amber accent per view (design system palette, see the colophon).
+   accent word, warm grey ground, rounded panels, a floating pill bar, one amber accent per view (design system palette).
    Loaded after global.css, so it only overrides. */
 :root{
   --bg:#FBF6EE;--paper:#F3ECDF;--sheet:#FFFDF8;--raised:#FFFDF8;--line:#E3DACA;--well:#E9E1D1;

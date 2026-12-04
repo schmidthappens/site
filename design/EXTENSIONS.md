@@ -39,7 +39,7 @@ The B3-02 layers brighten one step on Night, so the three layers stay distinct:
 | middle | `#4F8A55` | `#5E9F62` |
 | bottom | `#0B5232` | `#2E7A4C` |
 
-The SVG favicon switches with `prefers-color-scheme`. The SF-B3-02 Factory is never recoloured; on dark ground it sits on a cream stage (see the colophon page).
+The SVG favicon switches with `prefers-color-scheme`. The SF-B3-02 Factory is never recoloured; on dark ground it sits on a cream stage.
 
 ## 4. Web components
 

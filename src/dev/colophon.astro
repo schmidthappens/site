@@ -1,8 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
-import Mark from '../../components/Mark.astro';
-import Factory from '../../components/Factory.astro';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Mark from '../components/Mark.astro';
+import Factory from '../components/Factory.astro';
 
 const palette = [
   ['Forest Green', '#183D2B', 'Primary brand, text'],
@@ -15,7 +15,7 @@ const palette = [
   ['Copper', '#A65A2A', 'Highlight in light theme (web extension)'],
   ['Night', '#0D2418', 'Dark ground (web extension)'],
 ];
-const icons = import.meta.glob('../../../design/system/icons/*.svg');
+const icons = import.meta.glob('../../design/system/icons/*.svg');
 const iconNames = Object.keys(icons).map((p) => p.split('/').pop()!.replace('.svg', '')).filter((n) => n !== 'factory');
 const nav: [string, string][] = [['#site', 'This site'], ['#marks', 'Marks'], ['#colour', 'Colour'], ['#type', 'Type'], ['#icons', 'Icons'], ['#components', 'Components']];
 ---

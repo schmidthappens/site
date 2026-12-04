@@ -61,7 +61,7 @@ a:hover>.ic{transform:rotate(45deg)}
 
 /* hero */
 /* poster hero: warm off-white in both themes, one black line, one amber disc */
-.lx-hero{--poster:#F2EADB;--pink:#17140F;position:relative;overflow:hidden;border-radius:var(--r-xl);min-height:min(86vh,820px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);padding-block:clamp(40px,6vw,88px);background:var(--poster);color:var(--pink)}
+.lx-hero{--poster:#F4F1E7;--pink:#183D2B;position:relative;overflow:hidden;border-radius:var(--r-xl);min-height:min(86vh,820px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);padding-block:clamp(40px,6vw,88px);background:var(--poster);color:var(--pink)}
 .lx-hi{font-size:clamp(18px,1.6vw,22px);font-weight:500;letter-spacing:-.02em;color:#5B544A}
 .lx-hero h1{color:var(--pink);font-size:clamp(42px,5.4vw,84px);line-height:.98;letter-spacing:-.045em;margin:14px 0 24px;max-width:13ch}
 .lx-hero .lx-sub{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#4E483F;max-width:40ch}
@@ -73,10 +73,10 @@ a:hover>.ic{transform:rotate(45deg)}
 .lx-new:focus-visible{outline:2px solid #C9821F;outline-offset:4px}
 .lx-art{margin:0;align-self:stretch;display:grid;place-items:center}
 .linetree{width:100%;max-width:720px;height:auto}
-.linetree .amber{fill:#E3A33A}
+.linetree .amber{fill:#E0A84A}
 .linetree .wash{mix-blend-mode:multiply;transform:translate(-5px,6px)}
 .linetree .wash path{opacity:.85}
-.linetree .w-tree{fill:#56805A}.linetree .w-tree.far{fill:#7E9A6E}
+.linetree .w-tree{fill:#2E5D45}.linetree .w-tree.far{fill:#647D63}
 .linetree .line.fl{stroke-width:2.2}
 .linetree .line{fill:none;stroke:var(--pink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:860px){.lx-hero{grid-template-columns:1fr;min-height:0}.lx-art{order:-1}.linetree{max-width:420px}}

@@ -92,7 +92,6 @@ a:hover>.ic{transform:rotate(45deg)}
   .linetree .who{opacity:0;animation:lx-fade .5s ease forwards}
   .linetree .flow{animation:lx-flow 1s cubic-bezier(.3,.6,.25,1) both}
   .linetree .sun{animation:lx-sun 1.2s cubic-bezier(.2,.7,.1,1) both}
-  .linetree .face{animation:lx-sun 1s cubic-bezier(.2,.7,.1,1) 2.6s both}
 }
 @keyframes lx-draw{to{stroke-dashoffset:0}}
 @keyframes lx-fade{to{opacity:1}}

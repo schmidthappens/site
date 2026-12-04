@@ -14,7 +14,7 @@ Martin Schmidt's personal website: home, writing, projects, CV. Astro (static) w
 ## Structure
 
 - Design: `design/system/` is design system v2.2 (do not edit; it is Martin's download). `design/EXTENSIONS.md` lists what the site adds (dark theme, copper highlight, web components), proposed as v2.3. Brand marks are traced from the boards in `design/sources/` (`design/tools/README.md`). The SF-B3-02 Factory is a locked master: scale only, never recolour or redraw.
-- `src/styles/global.css`: tokens and base components; `src/styles/variant.css` (loaded after it) is the current look: wide floating pill bar, rounded panels, one amber accent. Light = cream, dark = night green. Default follows the OS; the sun/moon button stores the choice in `localStorage.theme`.
+- `src/styles/global.css`: tokens and base components; `src/styles/variant.css` (loaded after it) is the current look: wide floating pill bar, rounded panels, one amber accent. Light = cream, dark = night green. Light is the default (`data-theme="light"` on `<html>`), whatever the OS says; the sun/moon button switches and stores the choice in `localStorage.theme`.
 - `src/layouts/Base.astro`: page frame (top bar, optional in-page nav, footer), SEO/Open Graph/JSON-LD head, inline script (theme, card flip, copy button, sketch animation).
 - Components: `Mark.astro` (B3-02), `Factory.astro` (SF-B3-02), `Icon.astro` (icons from `design/system/icons`), `ProjectArt.astro`.
 - Data: `src/data/site.ts` (site info, positioning, main nav, articles), `experience.ts`, `skills.ts` (draft), `projects.ts`, `focus.ts`.

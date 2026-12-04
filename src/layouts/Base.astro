@@ -27,7 +27,7 @@ const path = Astro.url.pathname;
 const current = (href: string) => path === href || path.startsWith(href) || (href === '/writing/' && path.startsWith('/articles/'));
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -36,8 +36,7 @@ const current = (href: string) => path === href || path.startsWith(href) || (hre
 <meta name="description" content={description}>
 <meta name="author" content={site.name}>
 {noindex && <meta name="robots" content="noindex">}
-<meta name="theme-color" content="#FBF6EE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0D2418" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBF6EE">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

@@ -18,7 +18,6 @@ const face = await getImage({ src: portrait, width: 640, format: 'webp' });
 const featured = articles.find((a) => a.featured) ?? articles[0];
 const recent = experience.slice(0, 5);
 const year = (when: string) => when.match(/\d{4}/)?.[0] ?? '';
-const firstYear = Math.min(...experience.map((r) => +year(r.when)));
 // two-tone statement: first sentence strong, the rest soft
 const [outStrong, ...outRest] = outside.long.split(/(?<=\.)\s+/);
 const tones = ['light', 'mist', 'green'];
@@ -50,7 +49,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
       <a class="lx-btn lime" href={`/articles/${featured.slug}/`}>Read my latest article<span class="ic" set:html={arrow} /></a>
       <a class="lx-btn line" href="/cv/">CV</a>
     </div>
-    <p class="lx-meta"><span class="dot" aria-hidden="true"></span>{site.role.split(',')[0]} at {site.employer}<span aria-hidden="true">·</span>In software since {firstYear}<span aria-hidden="true">·</span>{site.city}</p>
+    <p class="lx-meta"><span class="dot" aria-hidden="true"></span>{site.role.split(',')[0]} at {site.employer}<span aria-hidden="true">·</span>{site.city}</p>
   </div>
   <figure class="lx-art"><LineTree face={face.src} /></figure>
 </header>

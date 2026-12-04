@@ -26,10 +26,11 @@ const allProjects: Project[] = [
       'The repository holds the definition, a usage guide, a plain-text template and a worked example. The card builder on this site checks a card against the fill-in guide and exports it as text, Markdown, a share link or a printout.',
     ],
     stack: ['Markdown', 'Workshop format', 'TypeScript', 'CC BY 4.0'],
-    status: 'Repository goes public with the article',
+    status: 'Open source, CC BY 4.0, v0.2 draft',
     links: [
       { href: '/tools/arcc/', label: 'Build a card in your browser' },
       { href: '/articles/arcc/', label: 'Read the article' },
+      { href: 'https://github.com/schmidthappens/ai-agentic-architecture/tree/main/arcc', label: 'Template and guide on GitHub' },
     ],
     mark: 'card',
   },

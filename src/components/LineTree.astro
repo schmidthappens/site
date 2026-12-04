@@ -1,9 +1,10 @@
 ---
 // idp keeps ids unique when the drawing is used twice on a page; fit sets preserveAspectRatio
 const { idp = 'lt', fit = 'xMidYMid meet', decorative = false, face } = Astro.props as { idp?: string; fit?: string; decorative?: boolean; face?: string };
-// with a face, the sun moves into the open sky top right and carries the round portrait
-const sun = face ? { cx: 676, cy: 112, r: 92 } : { cx: 548, cy: 150, r: 90 };
-const fw = sun.r * 2 * 1.62;
+// the round portrait sits in its own circle in the sky, overlapping the sun's right edge
+const sun = { cx: 548, cy: 150, r: 90 };
+const pc = { cx: 680, cy: 116, r: 112 };
+const fw = pc.r * 2 * 1.32;
 // One continuous line in three bands, like the three strokes of the logo:
 // a flat trace with open nodes, the hill, and a detailed ridge. The trees are
 // drawn afterwards, one by one: along the trace, and smaller up the hill.
@@ -217,13 +218,6 @@ const inked = [
   </defs>
   <g class="sun" style={`transform-origin:${sun.cx}px ${sun.cy}px`}>
     <circle class="amber" cx={sun.cx} cy={sun.cy} r={sun.r} />
-    {face && (
-      <>
-        <clipPath id={`${idp}-face`}><circle cx={sun.cx} cy={sun.cy} r={sun.r} /></clipPath>
-        <image href={face} x={sun.cx - fw / 2} y={sun.cy - sun.r - 0.24 * fw} width={fw} height={fw} clip-path={`url(#${idp}-face)`} preserveAspectRatio="xMidYMid meet" />
-        <circle class="ring" cx={sun.cx} cy={sun.cy} r={sun.r} />
-      </>
-    )}
   </g>
   <g class="wash">
     {strokes.map((s, i) => (
@@ -244,4 +238,12 @@ const inked = [
     </g>
   ))}
   {inked.map((t, i) => <path class={`line ${t.cls}`} d={t.d} pathLength="1" style={`animation-delay:${(1.5 + i * 0.055).toFixed(2)}s`} />)}
+  {face && (
+    <g class="face" style={`transform-origin:${pc.cx}px ${pc.cy}px`}>
+      <clipPath id={`${idp}-face`}><circle cx={pc.cx} cy={pc.cy} r={pc.r} /></clipPath>
+      <circle class="disc" cx={pc.cx} cy={pc.cy} r={pc.r} />
+      <image href={face} x={pc.cx - fw / 2} y={pc.cy - pc.r - 0.19 * fw} width={fw} height={fw} clip-path={`url(#${idp}-face)`} preserveAspectRatio="xMidYMid meet" />
+      <circle class="ring" cx={pc.cx} cy={pc.cy} r={pc.r} />
+    </g>
+  )}
 </svg>

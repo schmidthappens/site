@@ -7,7 +7,7 @@ Martin Schmidt's personal website: home, writing, projects, CV. Astro (static) w
 - Language on the site: English. Short, plain sentences; no superlatives.
 - Nothing work-internal: no internal projects, meetings, roles or strategy details from the employer. Public LinkedIn facts are fine.
 - Do not invent personal facts (address, contact, CV entries). Mark gaps as TODO.
-- Imprint (`/imprint/`, German, `src/pages/imprint.astro`) is published; its email `me@schmidthappens.de` is the one allowed contact address on the site. Privacy is still a dev-only draft with TODOs; complete it before publishing.
+- Imprint (`/imprint/`, English, `src/pages/imprint.astro`) is published; its email `me@schmidthappens.de` is the one allowed contact address on the site. Privacy is still a dev-only draft with TODOs; complete it before publishing.
 - The repo is public: no personal contact data beyond the imprint, no employer-internal details, no secrets in code, docs or commit messages.
 - Commits: conventional commits (`feat:`, `fix:`, `docs:`, `content:`, `style:`), no ticket id.
 

@@ -285,7 +285,7 @@ body .site-foot{width:auto;max-width:calc(var(--wide) - 2*(var(--gut) + var(--pa
 .linetree .beam,.linetree .lamp{opacity:0}
 .linetree .lamp{fill:#FFE7A8}
 :root[data-theme=dark] .linetree .beam,:root[data-theme=dark] .linetree .lamp{opacity:1;animation:lx-torch .9s steps(1,end) 3.3s both}
-html.theme-anim[data-theme=dark] .linetree .beam,html.theme-anim[data-theme=dark] .linetree .lamp{animation:lx-torch-on .9s steps(1,end) .5s both}
+html.switched[data-theme=dark] .linetree .beam,html.switched[data-theme=dark] .linetree .lamp{animation:lx-torch-on .9s steps(1,end) .5s both}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .linetree .beam,:root:not([data-theme=light]) .linetree .lamp{opacity:1;animation:lx-torch .9s steps(1,end) 3.3s both}}
 @keyframes lx-torch{0%{opacity:0}12%{opacity:.7}22%{opacity:.1}34%{opacity:.9}44%{opacity:.25}58%{opacity:1}100%{opacity:1}}
 @keyframes lx-torch-on{0%{opacity:0}12%{opacity:.7}22%{opacity:.1}34%{opacity:.9}44%{opacity:.25}58%{opacity:1}100%{opacity:1}}

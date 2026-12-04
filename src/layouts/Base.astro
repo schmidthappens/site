@@ -105,7 +105,7 @@ const current = (href: string) => path === href || path.startsWith(href) || (hre
   const dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
   const label=()=>{if(!tb)return;const d=dark();tb.querySelector('.lbl').textContent=d?'Light':'Dark';tb.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme')};
   label();
-  if(tb)tb.addEventListener('click',()=>{const next=dark()?'light':'dark';root.classList.add('theme-anim');clearTimeout(window.__ta);window.__ta=setTimeout(()=>root.classList.remove('theme-anim'),1600);root.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}label()});
+  if(tb)tb.addEventListener('click',()=>{const next=dark()?'light':'dark';root.classList.add('theme-anim','switched');clearTimeout(window.__ta);window.__ta=setTimeout(()=>root.classList.remove('theme-anim'),1600);root.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}label()});
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',label);
   const flip=document.getElementById('flip'),fb=document.getElementById('flipbtn');
   if(flip&&fb)fb.addEventListener('click',()=>{const on=flip.classList.toggle('is-flipped');fb.setAttribute('aria-pressed',String(on));fb.querySelector('.hint').textContent=on?'turn back':'turn over'});

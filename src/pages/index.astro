@@ -67,6 +67,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
       </dl>
     </div>
     <div class="lx-portrait">
+      <LineTree idp="pt" fit="xMidYMax slice" decorative />
       <Picture src={portrait} formats={['avif', 'webp']} width={1200} height={1200} widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 600px" alt="Portrait of Martin Schmidt" loading="eager" />
       <span class="lx-chip glass dark"><span class="dot" aria-hidden="true"></span>{site.role.split(',')[0]} at {site.employer}</span>
     </div>
@@ -187,4 +188,14 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
     <path class="f-front" d={forestFront} />
   </svg>
 </section>
+<script>
+  // the drawing behind the portrait plays when it scrolls into view
+  const scape = document.querySelector('.lx-portrait .linetree');
+  if (scape) {
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { scape.classList.add('in'); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(scape);
+  }
+</script>
 </Base>

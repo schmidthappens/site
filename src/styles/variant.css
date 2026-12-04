@@ -68,9 +68,6 @@ a:hover>.ic{transform:rotate(45deg)}
 .lx-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .lx-btn.line{color:var(--pink);background:transparent;border-color:rgb(24 61 43 / 28%)}
 .lx-btn.line:hover{border-color:var(--pink)}
-.lx-new{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-size:15px;font-weight:500;color:var(--pink);text-decoration:none;border-bottom:1px solid rgb(24 61 43 / 25%);padding-bottom:2px}
-.lx-new:hover{border-color:var(--pink)}
-.lx-new:focus-visible{outline:2px solid #A65A2A;outline-offset:4px}
 .lx-art{margin:0;align-self:stretch;display:grid;place-items:center}
 .linetree{width:100%;max-width:720px;height:auto}
 .linetree .amber{fill:#E0A84A}
@@ -86,7 +83,7 @@ a:hover>.ic{transform:rotate(45deg)}
 @media(max-width:860px){.lx-hero{grid-template-columns:1fr;min-height:0}.lx-art{order:-1}.linetree{max-width:420px}}
 @media(prefers-reduced-motion:no-preference){
   .lx-hero-txt>*{animation:rise .9s cubic-bezier(.2,.7,.1,1) both}
-  .lx-hero h1{animation-delay:.06s}.lx-hero .lx-sub{animation-delay:.12s}.lx-hero .lx-cta{animation-delay:.18s}.lx-new{animation-delay:.24s}
+  .lx-hero h1{animation-delay:.06s}.lx-hero .lx-sub{animation-delay:.12s}.lx-hero .lx-cta{animation-delay:.18s}
   .linetree .line{stroke-dasharray:1;stroke-dashoffset:1;animation:lx-draw 1.7s cubic-bezier(.45,.05,.25,1) .1s forwards}
   .linetree .tl{animation-duration:.6s;animation-timing-function:ease-out}
   .linetree .who{opacity:0;animation:lx-fade .5s ease forwards}

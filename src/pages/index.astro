@@ -21,7 +21,7 @@ const year = (when: string) => when.match(/\d{4}/)?.[0] ?? '';
 const firstYear = Math.min(...experience.map((r) => +year(r.when)));
 // two-tone statement: first sentence strong, the rest soft
 const [outStrong, ...outRest] = outside.long.split(/(?<=\.)\s+/);
-const tones = ['light', 'mist', 'green', 'dark'];
+const tones = ['light', 'mist', 'green'];
 
 const forestBack = conifers(7, 26, 196, 80, 150);
 const forestMid = conifers(19, 20, 214, 60, 115);
@@ -58,12 +58,12 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6
 
 <section class="lx-sec" aria-labelledby="focus-h">
   <div class="lx-head">
-    <div><p class="lx-label"><span>(01)</span>What I work on</p><h2 id="focus-h">Platforms, people <em>and</em> agents.</h2></div>
-    <p class="lx-lede">Four fields that keep meeting each other: who may do what, what teams build on, how engineers grow, and what changes when agents join.</p>
+    <div><p class="lx-label"><span>(01)</span>What I work on</p><h2 id="focus-h">Platforms <em>and</em> people.</h2></div>
+    <p class="lx-lede">Three fields that keep meeting each other: who may do what, what teams build on, and how engineers grow.</p>
   </div>
   <div class="lx-tiles">
     {focus.map((f, i) => (
-      <article class={`lx-tile ${tones[i % 4]}`}>
+      <article class={`lx-tile ${tones[i % tones.length]}`}>
         <div class="tt"><span class="ico"><Icon name={f.icon} size={20} /></span><span class="n">0{i + 1}.</span></div>
         <h3>{f.title}</h3>
         <p>{f.text}</p>

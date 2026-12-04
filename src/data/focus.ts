@@ -15,9 +15,4 @@ export const focus = [
     title: 'Leading engineers',
     text: 'Helping engineers grow through coaching, ownership, clear expectations, and teams that enable each other.',
   },
-  {
-    icon: 'cube',
-    title: 'Agentic architecture',
-    text: 'How agents get responsibilities, limits and owners, so that a system of agents stays explainable and controllable.',
-  },
 ];

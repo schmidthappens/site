@@ -86,26 +86,27 @@ const back: Tree[] = [
   [432, 12, 54, 3, -0.1], [582, 14, 64, 3, -0.2, 0.1], [606, 9, 38, 2],
   [664, 8, 32, 2, 0.1],
 ];
-// a rope team on the hill, walking uphill to the left: a guide out front with an
-// ice axe, three climbers behind, joined by one rope
-function climber(x: number, s: number, guide = false) {
-  const b = hillY(x) - 1;
-  const hip: P = [x, b - 9 * s], sh: P = [x - 2.4 * s, b - 17 * s];
-  const head = [x - 3.6 * s, b - 21.2 * s], r = 2.7 * s;
-  const legs = `M ${n(x - 4.5 * s)} ${n(hillY(x - 4.5 * s) - 1)} L ${n(hip[0])} ${n(hip[1])} L ${n(x + 4 * s)} ${n(hillY(x + 4 * s) - 1)}`;
-  const body = `M ${n(hip[0])} ${n(hip[1])} L ${n(sh[0])} ${n(sh[1])}`;
-  const skull = `M ${n(head[0] - r)} ${n(head[1])} a ${n(r)} ${n(r)} 0 1 1 ${n(2 * r)} 0 a ${n(r)} ${n(r)} 0 1 1 ${n(-2 * r)} 0`;
-  const pack = `M ${n(sh[0] + 1.6 * s)} ${n(sh[1] + 0.4 * s)} L ${n(sh[0] + 5 * s)} ${n(sh[1] + 1.6 * s)} L ${n(x + 3 * s)} ${n(b - 10.5 * s)} L ${n(x + 0.6 * s)} ${n(b - 10.5 * s)}`;
-  const arm = guide
-    ? `M ${n(sh[0])} ${n(sh[1] + 1 * s)} L ${n(x - 7.5 * s)} ${n(b - 15 * s)} M ${n(x - 9.5 * s)} ${n(hillY(x - 9.5 * s) - 1)} L ${n(x - 6.5 * s)} ${n(b - 22 * s)} l ${n(-2.6 * s)} ${n(-0.6 * s)}`
-    : `M ${n(sh[0])} ${n(sh[1] + 1 * s)} L ${n(x - 6 * s)} ${n(b - 11 * s)} L ${n(x - 7.5 * s)} ${n(hillY(x - 7.5 * s) - 1)}`;
-  return { d: `${legs} ${body} ${skull} ${pack} ${arm}`, hip };
-}
-const team = [climber(470, 1.6, true), climber(504, 1.45), climber(530, 1.45), climber(556, 1.45)];
+// a rope team on the hill, walking uphill to the left: a guide out front pointing
+// the way up, three climbers behind with poles, joined by one rope.
+// Figures are small filled silhouettes in local units (24 high, facing left, feet at 0).
+type Climber = { x: number; y: number; s: number; guide: boolean };
+const climber = (x: number, s: number, guide = false): Climber => ({ x, y: n(hillY(x) - 1), s, guide });
+const team = [climber(468, 1.5, true), climber(502, 1.4), climber(528, 1.4), climber(554, 1.4)];
+const hipOf = (c: Climber): P => [c.x + 1.2 * c.s, c.y - 10.6 * c.s];
 const rope = team.slice(1).reduce((d, c, i) => {
-  const a = team[i].hip, z = c.hip;
+  const a = hipOf(team[i]), z = hipOf(c);
   return `${d} M ${n(a[0])} ${n(a[1])} Q ${n((a[0] + z[0]) / 2)} ${n((a[1] + z[1]) / 2 + 5)} ${n(z[0])} ${n(z[1])}`;
 }, '').trim();
+const fig = {
+  torso: 'M -2.9 -18.4 C -3.3 -15.2 -2.4 -12.4 -1.5 -10.2 L 2.4 -10.2 C 2.8 -13 2.5 -16.6 1.2 -18.9 C 0 -19.4 -1.9 -19.2 -2.9 -18.4 Z',
+  pack: 'M 1.1 -19.4 C 4.4 -20 5.6 -17.6 5.3 -13.2 C 5.1 -11.4 3.9 -10.9 2.3 -11.2 Z',
+  legs: 'M 0 -10.6 L -2.7 -5.6 L -3.8 -0.5 M 1.4 -10.4 L 2.3 -5.2 L 4.4 -0.6',
+  arm: 'M -1.7 -17.2 L -3.2 -13.6 L -4.6 -11.8',
+  pole: 'M -4.6 -12.6 L -6.6 0',
+  point: 'M -1.9 -17.8 L -8.4 -21.4',
+  finger: 'M -8.4 -21.4 L -10.2 -22.4',
+  back: 'M 0.8 -17.6 L 1.6 -13.8 L 0.6 -11.6',
+};
 
 const frontLines = front.map(([c, ...r]) => conifer(c, gy(c) + 1, ...(r as [number, number, number])));
 const backLines = back.map(([c, ...r]) => conifer(c, hillY(c), ...(r as [number, number, number])));
@@ -159,11 +160,10 @@ const inked = [
   ...frontLines.map((d) => ({ d, cls: 'tl' })),
   ...backLines.map((d) => ({ d, cls: 'tl fl' })),
   ...flanks.map((d) => ({ d, cls: 'tl fl' })),
-  ...team.map((c) => ({ d: c.d, cls: 'tl fl' })),
   { d: rope, cls: 'tl rope' },
 ];
 ---
-<svg class="linetree" viewBox="0 0 800 670" role="img" aria-label="A mountain ridge and a hill drawn in one continuous line that becomes a routed trace with connection nodes below; single trees stand along it between the nodes and thin out up the hill, like services on a shared platform; on the hill a mountain guide leads a roped team of three climbers uphill, washed in watercolour layers" focusable="false">
+<svg class="linetree" viewBox="0 0 800 670" role="img" aria-label="A mountain ridge and a hill drawn in one continuous line that becomes a routed trace with connection nodes below; single trees stand along it between the nodes and thin out up the hill, like services on a shared platform; on the hill a mountain guide leads a roped team of three climbers uphill, pointing the way to the summit, washed in watercolour layers" focusable="false">
   <defs>
     <filter id="wash" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="4" result="warp" />
@@ -199,5 +199,17 @@ const inked = [
     ))}
   </g>
   <path class="line" d={d} pathLength="1" />
+  {team.map((c, i) => (
+    <g class={`who${c.guide ? ' guide' : ''}`} transform={`translate(${c.x} ${c.y}) scale(${c.s})`} style={`animation-delay:${(2.7 + i * 0.12).toFixed(2)}s`}>
+      <path class="limb" d={fig.legs} />
+      <path class="limb arm" d={c.guide ? fig.back : fig.arm} />
+      <path class="pk" d={fig.pack} />
+      <path class="jk" d={fig.torso} />
+      <circle cx="-1.3" cy="-21.4" r="2.6" />
+      {c.guide
+        ? <><path class="limb arm" d={fig.point} /><path class="limb thin" d={fig.finger} /></>
+        : <path class="limb thin" d={fig.pole} />}
+    </g>
+  ))}
   {inked.map((t, i) => <path class={`line ${t.cls}`} d={t.d} pathLength="1" style={`animation-delay:${(1.5 + i * 0.055).toFixed(2)}s`} />)}
 </svg>

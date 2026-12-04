@@ -306,3 +306,16 @@ nav.toc .toc-in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webki
 nav.toc .toc-in::-webkit-scrollbar{display:none}
 nav.toc a[aria-current]{background:var(--paper);color:var(--ink)}
 html:has(nav.toc){scroll-padding-top:calc(10px + var(--bar-h,56px) + 70px)}
+/* home writing teaser: the full article card, larger than the panel and cut off by its bottom edge */
+.lx-dark:has(.lx-cardslot){overflow:hidden}
+.lx-write .lx-cardslot{position:relative;align-self:stretch;min-height:320px}
+.lx-write .lx-cardslot .card.mini{position:absolute;top:clamp(40px,7vw,104px);left:50%;width:min(500px,100%);max-width:none;transform:translateX(-50%) rotate(2deg)}
+@media(max-width:860px){.lx-write .lx-cardslot{display:none}}
+.lx-dark:has(.lx-cardslot){padding-block:clamp(28px,3.6vw,52px)}
+.lx-dark:has(.lx-cardslot) .lx-write h2{margin-bottom:24px}
+/* a small stack: two more cards peek out behind the front one */
+.lx-write .lx-cardslot{isolation:isolate}
+.lx-write .lx-cardslot .card.mini{z-index:2}
+.lx-write .lx-cardslot::before,.lx-write .lx-cardslot::after{content:"";position:absolute;top:clamp(40px,7vw,104px);left:50%;width:min(500px,100%);height:640px;border-radius:14px;border:1px solid #D9CFBC;box-shadow:0 20px 40px rgb(0 0 0 / 20%)}
+.lx-write .lx-cardslot::before{background:#E9E1D1;z-index:0;transform:translateX(-50%) rotate(-4deg) translate(-26px,-14px)}
+.lx-write .lx-cardslot::after{background:#F0EADD;z-index:1;transform:translateX(-50%) rotate(-1deg) translate(14px,-6px)}

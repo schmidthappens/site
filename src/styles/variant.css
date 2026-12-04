@@ -187,3 +187,10 @@ a:hover>.ic{transform:rotate(45deg)}
 .lx-label>span:first-child{color:var(--muted)}
 .lx-tile .n{opacity:.85}
 .lx-dark .lx-label>span:first-child{color:rgb(245 247 240 / 72%)}
+/* bar, toc and footer share the content column of main */
+.bar{max-width:calc(1240px - 2*max(4vw,16px))}
+@media(max-width:560px){.bar{width:calc(100% - 2*max(4vw,16px))}}
+.site-foot{width:calc(100% - 2*max(4vw,16px));max-width:calc(1240px - 2*max(4vw,16px));padding-left:0;padding-right:0}
+nav.toc{width:calc(100% - 2*max(4vw,16px));max-width:calc(1240px - 2*max(4vw,16px));margin:8px auto 0;padding:4px 0;border-bottom:0;background:none}
+nav.toc a{border-radius:999px}
+nav.toc a:first-child{margin-left:-10px}

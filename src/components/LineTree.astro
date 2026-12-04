@@ -240,10 +240,26 @@ const inked = [
   {inked.map((t, i) => <path class={`line ${t.cls}`} d={t.d} pathLength="1" style={`animation-delay:${(1.5 + i * 0.055).toFixed(2)}s`} />)}
   {face && (
     <g class="face" style={`transform-origin:${pc.cx}px ${pc.cy}px`}>
-      <clipPath id={`${idp}-face`}><circle cx={pc.cx} cy={pc.cy} r={pc.r} /></clipPath>
-      <circle class="disc" cx={pc.cx} cy={pc.cy} r={pc.r} />
-      <image href={face} x={pc.cx - fw / 2} y={pc.cy - pc.r - 0.19 * fw} width={fw} height={fw} clip-path={`url(#${idp}-face)`} preserveAspectRatio="xMidYMid meet" />
-      <circle class="ring" cx={pc.cx} cy={pc.cy} r={pc.r} />
+      <defs>
+        <clipPath id={`${idp}-face`}><circle cx={pc.cx} cy={pc.cy} r={pc.r} /></clipPath>
+        <filter id={`${idp}-lift`} x="-40%" y="-40%" width="180%" height="190%">
+          <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0D2418" flood-opacity=".18" />
+          <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#0D2418" flood-opacity=".22" />
+        </filter>
+        <radialGradient id={`${idp}-shade`} cx="35%" cy="28%" r="80%">
+          <stop offset="0" stop-color="#fff" stop-opacity=".22" />
+          <stop offset=".55" stop-color="#fff" stop-opacity="0" />
+          <stop offset="1" stop-color="#0D2418" stop-opacity=".28" />
+        </radialGradient>
+      </defs>
+      <g class="bob">
+        <circle class="disc" cx={pc.cx} cy={pc.cy} r={pc.r} filter={`url(#${idp}-lift)`} />
+        <g clip-path={`url(#${idp}-face)`}>
+          {/* mirrored so the face turns towards the mountain */}
+          <image href={face} x={pc.cx - fw / 2} y={pc.cy - pc.r - 0.19 * fw} width={fw} height={fw} transform={`translate(${2 * pc.cx} 0) scale(-1 1)`} preserveAspectRatio="xMidYMid meet" />
+          <circle cx={pc.cx} cy={pc.cy} r={pc.r} fill={`url(#${idp}-shade)`} />
+        </g>
+      </g>
     </g>
   )}
 </svg>

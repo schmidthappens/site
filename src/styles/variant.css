@@ -74,8 +74,8 @@ a:hover>.ic{transform:rotate(45deg)}
 .lx-art{margin:0;align-self:stretch;display:grid;place-items:center}
 .linetree{width:100%;max-width:720px;height:auto}
 .linetree .amber{fill:#E0A84A}
-.linetree .ring{fill:none;stroke:var(--pink);stroke-width:2.2}
 .linetree .disc{fill:#A8B59A}
+.linetree{overflow:visible}
 .linetree .wash{mix-blend-mode:multiply;transform:translate(-5px,6px)}
 .linetree .wash path{opacity:.85}
 .linetree .w-tree{fill:#2E5D45}.linetree .w-tree.far{fill:#647D63}
@@ -93,11 +93,13 @@ a:hover>.ic{transform:rotate(45deg)}
   .linetree .flow{animation:lx-flow 1s cubic-bezier(.3,.6,.25,1) both}
   .linetree .sun{animation:lx-sun 1.2s cubic-bezier(.2,.7,.1,1) both}
   .linetree .face{animation:lx-sun 1s cubic-bezier(.2,.7,.1,1) .35s both}
+  .linetree .bob{animation:lx-bob 6s ease-in-out 1.4s infinite}
 }
 @keyframes lx-draw{to{stroke-dashoffset:0}}
 @keyframes lx-fade{to{opacity:1}}
 @keyframes lx-flow{from{transform:translateY(-1.5px)}}
 .linetree .flow{transform:translateY(.08px)}
+@keyframes lx-bob{50%{transform:translateY(-6px)}}
 @keyframes lx-sun{from{opacity:0;transform:scale(.85)}}
 
 /* sections */

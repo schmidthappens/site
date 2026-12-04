@@ -6,6 +6,7 @@ import '@fontsource-variable/newsreader/opsz-italic.css';
 import '../styles/global.css';
 import '../styles/variant.css';
 import { site, mainNav } from '../data/site';
+import Legal from '../components/Legal.astro';
 import Mark from '../components/Mark.astro';
 
 interface Props {
@@ -97,11 +98,13 @@ const current = (href: string) => path === href || path.startsWith(href) || (hre
   </nav>
   <nav aria-label="Legal">
     <span class="h">Legal</span>
-    <a href="/imprint/">Imprint</a>
-    {import.meta.env.DEV && <a href="/privacy/">Privacy</a>}
+    <button class="legal-link" popovertarget="imprint">Imprint</button>
+    <button class="legal-link" popovertarget="privacy">Privacy</button>
+    <button class="legal-link" popovertarget="disclaimer">Disclaimer</button>
     <span class="fine">© 2026 {site.name}</span>
   </nav>
 </footer>
+<Legal />
 
 <script is:inline>
 {

@@ -352,3 +352,16 @@ html:has(nav.toc){scroll-padding-top:calc(10px + var(--bar-h,56px) + 70px)}
   .lx-write .lx-cardslot::before,.lx-write .lx-cardslot::after,.lx-write .lx-cardslot .card.mini{top:24px;width:min(360px,94%)}
 }
 .lx-hero{min-height:min(74vh,700px)}
+/* legal popovers (imprint, privacy, disclaimer): small, modular, opened from the footer */
+.legal-link{all:unset;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;min-height:32px;font:inherit}
+.legal-link:hover{color:var(--ink)}
+.legal-link:focus-visible,.legal-x:focus-visible{outline:2px solid var(--hi);outline-offset:2px;border-radius:4px}
+.legal-pop{width:min(520px,calc(100% - 32px));max-height:min(80vh,640px);overflow:auto;margin:auto;padding:28px 28px 24px;border:1px solid var(--line);border-radius:22px;background:var(--sheet);color:var(--text);box-shadow:0 30px 80px rgb(0 0 0 / 25%);font-size:14.5px;line-height:1.55}
+@supports (corner-shape: squircle){.legal-pop{corner-shape:squircle;border-radius:33px}}
+.legal-pop::backdrop{background:rgb(13 36 24 / 35%);backdrop-filter:blur(2px)}
+.legal-pop h2{font-size:24px;margin:0 0 12px;color:var(--ink)}
+.legal-pop h3{font-size:15px;font-weight:600;margin:16px 0 4px;color:var(--ink)}
+.legal-pop p{margin:0 0 8px}
+.legal-pop a{color:var(--ink)}
+.legal-x{all:unset;cursor:pointer;position:sticky;top:0;float:right;width:36px;height:36px;margin:-12px -12px 0 8px;display:grid;place-items:center;border-radius:50%;font-size:22px;line-height:1;color:var(--muted);background:var(--paper)}
+.legal-x:hover{color:var(--ink)}

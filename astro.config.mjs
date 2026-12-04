@@ -5,13 +5,13 @@ import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
-// dev-only pages (colophon, privacy): served by `astro dev`, not built for publishing
+// dev-only page (colophon): served by `astro dev`, not built for publishing
 const devPages = {
   name: 'dev-pages',
   hooks: {
     'astro:config:setup': ({ command, injectRoute }) => {
       if (command !== 'dev') return;
-      for (const page of ['colophon', 'privacy']) injectRoute({ pattern: `/${page}/`, entrypoint: `./src/dev/${page}.astro` });
+      for (const page of ['colophon']) injectRoute({ pattern: `/${page}/`, entrypoint: `./src/dev/${page}.astro` });
     },
   },
 };

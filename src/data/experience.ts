@@ -15,7 +15,7 @@ export const experience: Role[] = [
     when: 'Jan 2023 – Mar 2025',
     role: 'Team Lead, Core Platform & Team Enablement',
     org: 'Europace AG, Berlin',
-    text: 'Led the modernization of core platform components and the migration to AWS, with a focus on scalability, observability and cost awareness. Shaped platform architecture and engineering culture during a company-wide reorganization. Workshops on GitHub, observability, tracing and hackathons. People lead for a team of five, up to tech lead.',
+    text: 'Led the modernization and modularization of core platform components, from a grown legacy system towards a microservice architecture, and the migration to AWS, with a focus on scalability, observability and cost awareness. Shaped platform architecture and engineering culture during a company-wide reorganization. Workshops on GitHub, observability, tracing and hackathons. People lead for a team of five, up to tech lead.',
   },
   {
     when: 'Nov 2019 – Jan 2023',
@@ -27,7 +27,7 @@ export const experience: Role[] = [
     when: 'Jun 2016 – Oct 2019',
     role: 'Software Architect / IT Consultant',
     org: 'itemis AG, Berlin',
-    text: 'Lead software architect and agile coach for international teams. Modernized large legacy systems (more than 1.4 million lines of code) and led architecture work across distributed teams of 25+ developers. Coaching on test-driven development and architecture patterns, mostly for automotive clients.',
+    text: 'Lead software architect and agile coach for international teams. Modernized and modularized large legacy systems (more than 1.4 million lines of code), from a big ball of mud towards microservices, and led architecture work across distributed teams of 25+ developers. Coaching on test-driven development and architecture patterns, mostly for automotive clients.',
   },
   {
     when: 'Jul 2013 – May 2016',

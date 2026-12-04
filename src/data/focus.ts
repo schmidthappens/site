@@ -8,7 +8,7 @@ export const focus = [
   {
     icon: 'layers',
     title: 'Platform architecture',
-    text: 'Modular platforms teams can rely on: clear boundaries, migrations without drama, and operations that stay boring.',
+    text: 'Turning large legacy systems into modular platforms: from a big ball of mud to services with clear boundaries, migrations without drama, and operations that stay boring.',
   },
   {
     icon: 'users',

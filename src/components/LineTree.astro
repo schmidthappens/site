@@ -252,8 +252,8 @@ const inked = [
       <g>
         <circle class="disc" cx={pc.cx} cy={pc.cy} r={pc.r} filter={`url(#${idp}-lift)`} />
         <g clip-path={`url(#${idp}-face)`}>
-          {/* unmirrored: on the left the face already turns towards the mountain */}
-          <image href={face} x={pc.cx - fw / 2} y={pc.cy - pc.r - 0.19 * fw} width={fw} height={fw} preserveAspectRatio="xMidYMid meet" />
+          {/* mirrored around the disc centre */}
+          <image href={face} x={pc.cx - fw / 2} y={pc.cy - pc.r - 0.19 * fw} width={fw} height={fw} preserveAspectRatio="xMidYMid meet" transform={`translate(${2 * pc.cx} 0) scale(-1 1)`} />
           <circle cx={pc.cx} cy={pc.cy} r={pc.r} fill={`url(#${idp}-shade)`} />
         </g>
       </g>

@@ -370,3 +370,17 @@ html:has(nav.toc){scroll-padding-top:calc(10px + var(--bar-h,56px) + 70px)}
   .linetree .face,.lx-face-m{animation:lx-face-in 1.1s cubic-bezier(.2,.7,.1,1) .15s both}
 }
 @keyframes lx-face-in{from{opacity:0;transform:scale(.97)}}
+.tryout{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--muted);margin:0}
+
+/* ARCC: one centred reading column like the workshop article; two columns only where text sits next to a card */
+.acol{width:100%;max-width:840px;margin-inline:auto;display:flex;flex-direction:column;gap:var(--gap)}
+.acol .hero{gap:40px 48px}
+.acol .head h2,.acol .prose,.acol footer{max-width:none}
+.acol .head{grid-template-columns:minmax(0,1fr)}
+.acol .split{grid-template-columns:minmax(0,1fr)}
+.acol #origin .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:760px){.acol #origin .split{grid-template-columns:minmax(0,1fr)}}
+.acol .prose p,.acol section>p:not([class]){font-size:18px;line-height:1.6}
+.acol .item{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 40px}
+.acol .hero h1{font-size:clamp(40px,4.4vw,60px)}
+.acol .hero .lede{font-size:clamp(18px,1.6vw,21px)}

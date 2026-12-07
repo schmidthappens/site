@@ -38,6 +38,17 @@ export type Article = {
 // Newest first. Each slug is a page under src/pages/articles/.
 export const articles: Article[] = [
   {
+    slug: 'workshop-before-factory',
+    title: 'Before you build a software factory, build a workshop',
+    hook: 'Sharpen the tools before you add a station.',
+    summary:
+      'Everyone is talking about AI software factories. But if you automate and parallelize before the simple workflow is clear, you mostly scale the mess.',
+    date: '2026-12-07',
+    minutes: 12,
+    topic: 'Software factory',
+    status: 'Draft',
+  },
+  {
     slug: 'arcc',
     title: 'A thinking tool for designing agents',
     hook: 'CRC cards, grown up for agents.',
@@ -46,7 +57,6 @@ export const articles: Article[] = [
     date: '2026-12-03',
     minutes: 11,
     topic: 'Agentic architecture',
-    status: 'Draft',
     featured: true,
   },
 ];

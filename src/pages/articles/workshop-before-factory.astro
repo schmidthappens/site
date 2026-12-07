@@ -1,0 +1,319 @@
+---
+// Article: Before you build a software factory, build a workshop.
+// Sketches are inline SVG; pencil filter + colours are local to this page (.wbf).
+import Base from '../../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import hero from '../../assets/articles/workshop-hero.webp';
+import stages from '../../assets/articles/workshop-stages.webp';
+import intake from '../../assets/articles/workshop-intake.webp';
+import build from '../../assets/articles/workshop-build.webp';
+import review from '../../assets/articles/workshop-review.webp';
+import ship from '../../assets/articles/workshop-ship.webp';
+import sharpen from '../../assets/articles/workshop-sharpen.webp';
+import drawers from '../../assets/articles/workshop-drawers.webp';
+import toolwall from '../../assets/articles/workshop-toolwall.webp';
+import { site, articles, fmtDate } from '../../data/site';
+const a = articles.find((x) => x.slug === 'workshop-before-factory')!;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.summary,
+  datePublished: a.date, author: { '@type': 'Person', name: site.name, url: site.url }, inLanguage: 'en',
+};
+---
+<Base title={a.title} description={a.summary} og="workshop" type="article" published={a.date} jsonLd={jsonLd}>
+<div class="wbf">
+<section class="w-head">
+  <div class="w-meta article-meta"><span><a href="/writing/">Writing</a> / {a.topic}</span><span><time datetime={a.date}>{fmtDate(a.date)}</time> · {a.minutes} min read · {a.status}</span></div>
+  <div class="rule"></div>
+  <h1>Before you build a software factory, build a <em>workshop</em></h1>
+  <p class="w-dek">Everyone is talking about AI software factories. But if you automate and parallelize before the simple workflow is clear, you mostly scale the mess.</p>
+</section>
+<figure class="w-hero" style="margin-block:0">
+<Image src={hero} alt="Sketch of a tidy workshop with a tool wall and workbench, an arrow labelled first, then, and a faded factory whose conveyor belt runs off the page" widths={[720, 1125, 1600, 2172]} sizes="(max-width: 1240px) 100vw, 1125px" loading="eager" fetchpriority="high" class="w-heroimg w-img" />
+<figcaption>First the workshop. Then, maybe, the factory.</figcaption>
+</figure>
+
+<article class="w-body">
+<p>I'm building my own software factory right now. And I keep catching myself optimizing: one more reviewer, a bit more prompt tuning, another idea for running two agents in parallel.</p>
+<p>What easily gets lost along the way: you first have to keep the simple workflow in front of your eyes. Which stations are there? Which tool hangs where? What moves from where to where? Just like in a workshop.</p>
+<p>Only once that workflow is clear does it pay off to automate and parallelize it. Before that, you're just automating the mess.</p>
+
+<h2 id="factory-fever"><span class="w-n">(01)</span>Factory <em>fever</em></h2>
+<p>"Software factory" is the term of the moment in 2026. It was one of the core themes at the AI Engineer World's Fair, Gartner published a dedicated report on it, and it feels like a new product with "factory" in its name shows up every week.<sup><a href="#fn1" id="r1" aria-label="Note 1">1</a></sup></p>
+<p>The idea is easy to follow: a ticket goes in, agents plan, build, test and review, and a pull request comes out the other end. Ideally without a human having to kick off every single step.</p>
+<p>The term itself isn't new. It goes back to Hitachi in the late 1960s, came back later for model-driven product lines, and in the 2010s stood for DevOps platforms. Now it's having its third wave, this time with agents that write the code themselves.</p>
+
+<h2 id="factory-workshop-atelier"><span class="w-n">(02)</span>Factory, workshop, <em>atelier</em></h2>
+<p>While researching, I came across three positions.</p>
+<p><strong>Factory instead of workshop.</strong> Vendors like 8090 explicitly describe their factory as a replacement for the "workshop" of traditional development, one that runs on tribal knowledge and improvisation. The factory is meant to replace it: governed stations, repeatable, scalable.</p>
+<p><strong>Workshop instead of factory.</strong> Simon Martinelli argues against that. In <a href="https://martinelli.ch/not-a-factory-why-ai-development-is-a-workshop/">"Not a Factory: Why AI Development Is a Workshop"</a><sup><a href="#fn2" id="r2" aria-label="Note 2">2</a></sup>, he argues that software development fundamentally isn't a factory. Factories repeat a finished design, while software gets designed fresh every time. The agent is the tool, the spec is the plan, the engineer is the craftsman.</p>
+<p><strong>Atelier before factory.</strong> And then there's Armin Ronacher's talk <a href="https://ai.engineer/code/2026/talks/armin-ronacher">"The Software Atelier"</a> at AI Engineer CODE 2026.<sup><a href="#fn3" id="r3" aria-label="Note 3">3</a></sup> One of his slides is titled "Before the factory, the atelier" – which is pretty much the title of this post, and he said it first. His point: most of us haven't yet learned to use these tools well in the workshop. Agents should be like power tools for an artist – raising the ambition and quality of the work, not the number of pieces produced. And the real bottleneck isn't the machine, it's human attention: he started 141 projects with agents, but kept caring for only ten to fifteen of them.</p>
+<p>I agree with Ronacher on the order:</p>
+<blockquote class="w-quote">The workshop isn't the opposite of the factory. It's its prerequisite.</blockquote>
+<p>I'm after the same thing he is: <em>quality</em>. But his atelier gets there through the artist – taste, ambition, attention. What I keep running into in my own factory is the more mundane route: <em>order and sharp tools</em>. Stations, sorted tools, a workflow you can see, and the discipline to sharpen what you have before adding more. Less art studio, more bike shop. That's the side of the workshop this post is about: what it actually looks like when you set one up, and how it raises quality before you automate anything.</p>
+
+<figure class="w-wide" style="margin-block:36px">
+<Image src={stages} alt="Sketch of three buildings in a row – workshop, manufactory, factory – with an arrow beneath" widths={[720, 1125, 1600, 2172]} sizes="(max-width: 1240px) 100vw, 1125px" class="w-img" />
+</figure>
+
+<h2 id="what-makes-a-workshop"><span class="w-n">(03)</span>What makes a <em>workshop</em></h2>
+<p>If you've ever stood in a good carpentry shop or bike workshop, you know the picture:</p>
+<ul>
+<li><strong>Fixed stations.</strong> Sawing happens here, sanding over there, painting in the back. Every station has a clear purpose.</li>
+<li><strong>Sorted tools.</strong> Every tool hangs in its place on the wall, often with its outline painted behind it. You see at a glance what's missing.</li>
+<li><strong>One workpiece at a time.</strong> It visibly moves from station to station. When something goes wrong, you know where.</li>
+<li><strong>A human keeps the overview.</strong> They decide when a workpiece may move on and when it has to go back.</li>
+</ul>
+<p>None of this is automated. But all of it is <strong>clear</strong>. And that clarity is exactly what you need before you automate anything.</p>
+
+<h2 id="my-workshop"><span class="w-n">(04)</span>My <em>workshop</em></h2>
+<p>Reduced to the essentials, this is what my factory's workflow looks like:</p>
+
+<figure class="w-wide">
+<div class="w-flow">
+  <div class="w-st"><Image src={intake} alt="" widths={[320, 560, 808]} sizes="(max-width: 760px) 50vw, 280px" class="w-img" /><h4>Intake</h4><p>Grill with docs, then a spec.</p></div>
+  <div class="w-st"><Image src={build} alt="" widths={[320, 560, 808]} sizes="(max-width: 760px) 50vw, 280px" class="w-img" /><h4>Build</h4><p>The agent builds to spec, guided by principles.</p></div>
+  <div class="w-st w-rev"><Image src={review} alt="" widths={[320, 560, 808]} sizes="(max-width: 760px) 50vw, 280px" class="w-img" /><h4>Review</h4><p>User experience, user interface, security, code. A change auditor runs alongside as a gauge.</p></div>
+  <div class="w-st"><Image src={ship} alt="" widths={[320, 560, 808]} sizes="(max-width: 760px) 50vw, 280px" class="w-img" /><h4>Ship</h4><p>A pull request gets created.</p></div>
+</div>
+<p class="w-back">↺ not good enough? back to the workbench · a human decides at every handoff</p>
+</figure>
+
+<ol>
+<li><strong>Intake.</strong> The workpiece comes in. Tools: a grilling session against the docs ("grill with docs"), which turns into a spec.</li>
+<li><strong>Build.</strong> The agent builds to spec.</li>
+<li><strong>Review.</strong> Four reviewers take a look: user experience (UX), user interface (UI), security and code. A change auditor runs alongside as a gauge (more on that below). If it doesn't fit, it goes back to the workbench.</li>
+<li><strong>Ship.</strong> A pull request gets created.</li>
+</ol>
+<p>In between, I sit at the handoffs as the human and decide whether a workpiece may move on.</p>
+<p>That sounds trivial. But I've noticed: the clearer I keep these stations and their tools in mind, the better my optimizations get. And the more I optimize without that picture in my head, the more I end up building in places that aren't the actual problem.</p>
+<p>I'll show you one of those places further down.</p>
+
+<h2 id="sharpen-the-tools-before-you-add-a-station"><span class="w-n">(05)</span>Sharpen the tools before you add a <em>station</em></h2>
+<p>There's a second rule a good workshop follows, and it's one I have to remind myself of constantly: <strong>before you open a new station, make the existing ones better.</strong></p>
+<p>For me, this is where quality actually comes from. Not from more stations, but from better ones.</p>
+<p>A carpenter doesn't buy a new machine because the cuts are sloppy. They sharpen the blade, adjust the fence, clean up the bench. Only when a station really runs well – and the work still keeps piling up somewhere – does a new one make sense.</p>
+<p>In an agentic workflow, the temptation runs the other way. Adding a station is cheap: one more agent, one more reviewer, one more step in the pipeline. Sharpening a tool is tedious: rewriting a prompt for the fifth time, trimming the context a skill gets, figuring out why a reviewer keeps flagging the same non-issue.</p>
+<p>But a new station on top of blunt tools doesn't fix anything. It adds another handoff, another place where context gets lost, another thing to review. Five mediocre reviewers aren't better than three sharp ones.</p>
+<blockquote class="w-quote">Adding stations raises output. Sharpening tools raises quality.</blockquote>
+
+<figure class="w-wide" style="margin-block:28px">
+<Image src={sharpen} alt="Sketch of a workbench where a chisel is sharpened on a whetstone, and next to it an empty new workbench with a sign saying not yet" widths={[720, 1125, 1600, 2172]} sizes="(max-width: 1240px) 100vw, 1125px" class="w-img" />
+</figure>
+
+<p>What sharpening looks like in practice:</p>
+<ul>
+<li><strong>Tune the tool, not the pipeline.</strong> If a reviewer misses things or reports noise, improve that reviewer before adding another one next to it.</li>
+<li><strong>Hang the tool where it's used.</strong> A skill or piece of context belongs at the station that needs it – not loaded everywhere "just in case".</li>
+<li><strong>Clean up the handoffs.</strong> What does a station hand to the next one? A clear spec, a clear diff, a clear verdict? Most problems live at the transitions, not inside the stations.</li>
+<li><strong>Throw out what you don't use.</strong> A tool that hasn't been picked up in weeks doesn't belong on the wall.</li>
+</ul>
+
+<h3>Label the workshop</h3>
+<p>Sharpening isn't only about single tools. The workshop itself needs labels.</p>
+<p>In a good workshop, someone new finds the right drill bits without asking. The drawers are labeled, and the house standards hang on the wall: which screws we use, which units we measure in, where the material is.</p>
+<p>Agents are new in the workshop every single session. If they first have to find out which Java version applies, which build tool to use, or what the domain terms mean, every station starts with a search. That costs time and tokens. Worse, each agent may guess differently: the builder assumes one Java version, the reviewer checks against another, and the loop is back.</p>
+<p>So the repository needs a description written for whoever walks in next:</p>
+<ul>
+<li><strong>Runtime and versions.</strong> Which Java version applies – and which one actually works.</li>
+<li><strong>Build and test.</strong> Which build tool, which commands. The exact ones, not "the usual".</li>
+<li><strong>Domain glossary.</strong> What the domain entities are called and what they mean. If the code says <code>Contract</code> and the spec says "agreement", an agent has to guess whether they're the same thing.</li>
+</ul>
+<figure class="w-wide" style="margin-block:28px">
+<Image src={drawers} alt="Sketch of a row of workshop drawers with handwritten labels Java 21, gradlew build, Contract equals agreement, and one unlabeled drawer with a question mark" widths={[720, 1125, 1600, 2172]} sizes="(max-width: 1240px) 100vw, 1125px" class="w-img" />
+<figcaption class="w-note">Agents are new here every session. Label the drawers.</figcaption>
+</figure>
+<p>Where you can, don't just write it down – make it hard to get wrong: pin the version in the toolchain, ship a build wrapper, let the build fail on the wrong version. A rule that only lives in a README is an instruction. A rule in the build is enforced.</p>
+
+<section class="w-case">
+<h3>My own blunt-tool moment</h3>
+<p>I fell into exactly this trap myself. My review station had four reviewers: UX, UI, security and code. But I had the feeling they weren't catching everything – especially when the build did more than the spec had asked for.</p>
+<p>So I added a fifth one: a change auditor, whose job was to check what had actually changed against what was requested.</p>
+<p>It did find things. And every finding sent the workpiece back to the build station. More findings, more loops, more waiting.</p>
+<p>Looking back, the auditor was a good measuring instrument but a poor permanent station. It showed me <em>where</em> the problem was – but it caught it at the end of the line, when the work was already done. The problem itself started much earlier, in two places:</p>
+<ul>
+<li><strong>The spec left room.</strong> If a spec doesn't say clearly what's in scope and what isn't, the build will fill the gaps.</li>
+<li><strong>The build station had no compass.</strong> Agents like to do more than asked. Without guidance, "more" is the default.</li>
+</ul>
+<p>So the real fix was sharpening two existing tools instead of adding a new one: a better spec at intake, and a set of principles for the build station. Principles that don't just apply tactically – to the change at hand – but strategically, to the direction the codebase should be heading.</p>
+<div class="w-vs">
+  <div class="w-bad"><b>auditor as a gate</b>Catches drift at the end of the line. Every finding means another loop.</div>
+  <div class="w-good"><b>auditor as a gauge</b>Sharper spec and build principles prevent drift. The auditor shows whether that works.</div>
+</div>
+<p>The auditor is still there – but its job has changed. It's no longer a gate the work has to pass. It's a gauge: it tells me whether the sharper tools upstream are doing their job.</p>
+<p>And so far, they are. This week, the builder got through to the reviewers with noticeably fewer loops. One week isn't proof, but it's the right signal.</p>
+<p>That's the difference in a nutshell. The auditor as an extra gate raised the number of loops. Sharper specs and build principles raise quality where the problem actually starts – and the auditor, as a gauge, shows whether it's working.</p>
+</section>
+
+<h2 id="why-not-go-straight-to-the-factory"><span class="w-n">(06)</span>Why not go straight to the <em>factory?</em></h2>
+<h3>Complex systems grow out of simple ones</h3>
+<p>John Gall put it this way back in 1975, in what's now known as <em>Gall's Law</em><sup><a href="#fn4" id="r4" aria-label="Note 4">4</a></sup>: a complex system that works has always evolved from a simple system that worked. A complex system designed from scratch never works and can't be patched up to make it work.</p>
+<p>With AI, the temptation to ignore this rule is bigger than ever. You can design a complete factory architecture with Claude in an afternoon. It looks great – but it's a concept car, not a car you'd take grocery shopping.</p>
+<h3>Parallelizing multiplies the mess too</h3>
+<p>If a workflow is already unclear by hand, five parallel agents won't make it clearer. They'll just make it unclear faster. Mistakes that used to happen once now happen five times at once – and you pay for the tokens, too.</p>
+<h3>The bottleneck moves</h3>
+<p>Almost every report on AI software factories ends up at the same point: agents produce pull requests faster than humans can responsibly review them. If you only speed up the build station, you create a traffic jam in front of review.</p>
+<p>In a workshop, you see this immediately: workpieces pile up in front of one station. In an automated pipeline, you only see it if you know where to look.</p>
+
+<h2 id="an-example-that-got-it-right"><span class="w-n">(07)</span>An example that got it <em>right</em></h2>
+<p>Augment has <a href="https://augmentcode.com/blog/beyond-ai-coding-agents-how-we-built-augments-software-factory">described in detail</a> how their factory grew over about nine months.<sup><a href="#fn5" id="r5" aria-label="Note 5">5</a></sup> It didn't start with a platform, but with engineers working interactively with coding agents in their editors and terminals. In other words: a workshop.</p>
+<p>What they automated next didn't follow the lifecycle, but the places where work was piling up. First code review, because that's where the backlog was growing. Later feedback triage, once it ate up too much time. Their advice: start where work is piling up, and only expand once a workflow has proven itself.</p>
+<p>That's essentially the path from workshop to factory: first see where the workpieces get stuck. Then improve that one station.</p>
+
+<h2 id="are-you-ready-for-the-factory"><span class="w-n">(08)</span>Are you ready for the <em>factory?</em></h2>
+<p>A small checklist I built for myself. Tick what's true for you:</p>
+
+<div class="w-ready">
+  <div>
+    <ul class="w-checks" id="checks"></ul>
+    <p class="w-verdict" id="verdict" aria-live="polite"></p>
+  </div>
+  <figure class="w-wall" style="margin:0">
+  <Image src={toolwall} alt="Sketch of a tool wall with painted outlines for Spec, grill-with-docs, UX, UI, Security and Code reviewers, and one empty outline with a question mark" widths={[420, 840, 1374]} sizes="(max-width: 700px) 100vw, 420px" class="w-img" />
+  </figure>
+</div>
+
+<h2 id="conclusion"><span class="w-n">(09)</span><em>Conclusion</em></h2>
+<p>Martinelli is right that software development is, at its core, still a craft. The factory vendors are right that recurring workflows can and should be automated. And Ronacher is right that the atelier comes first – and that quality, not machine output, is what we should be optimizing for.</p>
+<p>The mistake is the shortcut. If you build the factory straight away, you automate workflows you've never understood by hand. If you build the workshop first – with clear stations, sorted tools, and the habit of sharpening them before adding new ones – you'll know exactly which station to automate later, and which not to.</p>
+<p>So: before you build a software factory, build a workshop.</p>
+
+<section class="w-src">
+<h2 id="sources-and-further-reading">Sources</h2>
+<ol class="refs">
+<li id="fn1">Hashnode: <a href="https://hashnode.com/blog/ai-software-factory">Suddenly everyone is building an AI software factory</a>. <a class="back" href="#r1" aria-label="Back to text">↩</a></li>
+<li id="fn2">Simon Martinelli: <a href="https://martinelli.ch/not-a-factory-why-ai-development-is-a-workshop/">Not a Factory: Why AI Development Is a Workshop</a>. See also <a href="https://martinelli.ch/software-factory-too-complicated-software-workshop/">A Software Factory Is (Too) Complicated. A Software Workshop Is Not.</a> <a class="back" href="#r2" aria-label="Back to text">↩</a></li>
+<li id="fn3">Armin Ronacher: <a href="https://ai.engineer/code/2026/talks/armin-ronacher">The Software Atelier</a>, AI Engineer CODE 2026 (<a href="https://mitsuhiko.github.io/talks/the-software-atelier/">slides</a>). <a class="back" href="#r3" aria-label="Back to text">↩</a></li>
+<li id="fn4">Jorge Arango: <a href="https://www.jarango.com/2026/06/26/still-holds-galls-law/">Still Holds: Gall's Law</a>. <a class="back" href="#r4" aria-label="Back to text">↩</a></li>
+<li id="fn5">Augment: <a href="https://augmentcode.com/blog/beyond-ai-coding-agents-how-we-built-augments-software-factory">Beyond AI Coding Agents: How We Built Augment's Software Factory</a>. <a class="back" href="#r5" aria-label="Back to text">↩</a></li>
+</ol>
+</section>
+</article>
+</div>
+<script is:inline>
+{
+  const items=["I can draw every station of my workflow on a single sheet of paper.","Every station has a clear input and a clear output.","I know which tool (skill, prompt, reviewer) hangs at which station – and why.","I've run the workflow by hand often enough to know where it gets stuck.","I know where work piles up.","My existing stations run well – I'm not adding a new one to cover for a blunt tool.","A new agent finds versions, build commands and domain terms without searching.","I know at which handoffs a human has to decide."];
+  const KEY="wbf-checks";
+  let saved=[];
+  try{saved=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){saved=[]}
+  const ul=document.getElementById("checks");
+  const out=document.getElementById("verdict");
+  ul.innerHTML=items.map((t,i)=>`<li><label for="c${i}"><input type="checkbox" id="c${i}" ${saved[i]?"checked":""}><span>${t}</span></label></li>`).join("");
+  const update=()=>{
+    const st=items.map((_,i)=>document.getElementById("c"+i).checked);
+    const n=st.filter(Boolean).length;
+    try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+    out.textContent=n===items.length?`All ${n} – go build the factory.`:`${n} of ${items.length} – build the workshop first.`;
+  };
+  ul.addEventListener("change",update);
+  update();
+}
+</script>
+</Base>
+
+<style is:global>
+.wbf{--forest:#2F5D45;--sage:#9CAF88;--w-tint:#E8ECDD;--w-card:var(--sheet);color:var(--text)}
+:root[data-theme=dark] .wbf{--forest:#9CC5A8;--sage:#6F8A64;--w-tint:#17382A}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wbf{--forest:#9CC5A8;--sage:#6F8A64;--w-tint:#17382A}}
+.wbf svg.w-sk{display:block;width:100%;height:auto;color:var(--ink)}
+.wbf svg.w-sk text{font-family:var(--serif);font-style:italic;fill:currentColor}
+.wbf h1,.wbf h2,.wbf h3{text-wrap:balance}
+.wbf a{color:var(--forest);text-underline-offset:3px}
+
+.w-body{max-width:700px;margin:0 auto;padding:16px max(5vw,16px) 40px}
+.w-body h2{font-size:clamp(28px,3.4vw,36px);margin:56px 0 14px}
+.w-body h2 .w-n{font-family:var(--sans, inherit);font-size:15px;color:var(--sage);font-weight:500;letter-spacing:0;margin-right:10px;vertical-align:.4em}
+.w-body h3{font-size:24px;margin:36px 0 10px}
+.w-body p,.w-body li{margin:0 0 1em}
+.w-body ul,.w-body ol{padding-left:1.2em}
+.w-body li::marker{color:var(--sage)}
+.w-quote{margin:32px 0;padding:6px 0 6px 22px;border-left:3px solid var(--forest);font-family:var(--serif);font-size:clamp(23px,3vw,28px);line-height:1.3;font-style:italic}
+.w-wide{width:min(960px,100vw - 32px);margin:32px 50%;transform:translateX(-50%)}
+.w-note{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--muted);text-align:center;margin-top:4px}
+
+.w-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.w-st{background:var(--w-card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 16px;position:relative}
+.w-st svg{width:100%;height:auto;display:block;color:var(--ink)}
+.w-st h4{font-family:var(--serif);font-size:21px;font-weight:600;margin:8px 0 4px}
+.w-st p{font-size:14.5px;line-height:1.45;color:var(--muted);margin:0}
+.w-st:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:46px;font-family:var(--serif);font-style:italic;font-size:28px;color:var(--forest)}
+.w-st.w-rev{border-color:var(--forest)}
+.w-back{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--forest);text-align:center;margin:22px 0 0}
+@media(max-width:760px){.w-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.w-st:nth-child(2)::after{display:none}}
+@media(max-width:420px){.w-flow{grid-template-columns:minmax(0,1fr)}.w-st::after{display:none}}
+
+
+.w-case{background:var(--w-tint);border-radius:14px;padding:clamp(18px,3vw,30px);margin:36px 0}
+.w-case h3{margin-top:0}
+.w-case p:last-child{margin-bottom:0}
+.w-vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 20px}
+.w-vs div{background:var(--w-card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.45}
+.w-vs b{display:block;font-family:var(--serif);font-style:italic;font-size:22px;font-weight:700}
+.w-vs .w-bad b{color:var(--muted)}.w-vs .w-good b{color:var(--forest)}
+@media(max-width:560px){.w-vs{grid-template-columns:minmax(0,1fr)}}
+
+
+.w-ready{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.w-checks{list-style:none;padding:0;margin:0}
+.w-checks li{margin:0 0 4px}
+.w-checks label{display:flex;gap:12px;align-items:flex-start;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:16px;line-height:1.45}
+.w-checks label:hover{background:var(--w-tint)}
+.w-checks input{appearance:none;flex:none;width:22px;height:22px;margin-top:1px;border:2px solid var(--forest);border-radius:5px;background:var(--w-card);display:grid;place-content:center;cursor:pointer}
+.w-checks input:checked{background:var(--forest)}
+.w-checks input:checked::after{content:"";width:6px;height:11px;border:solid var(--sheet);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.w-checks input:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.w-verdict{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--forest);margin:14px 0 0;min-height:1.4em}
+.w-wall{background:var(--w-card);border:1px solid var(--line);border-radius:12px;padding:10px}
+@media(max-width:700px){.w-ready{grid-template-columns:minmax(0,1fr)}}
+
+
+.w-src{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:15px}
+.w-src h2{font-size:24px;margin:0 0 12px}
+.w-src li{margin-bottom:.5em}
+
+
+/* fit into the site: header in the reading column, wider sketches */
+.wbf .w-head{max-width:700px;margin:0 auto;padding:clamp(16px,3vw,40px) max(5vw,16px) 0}
+.wbf .w-head h1{font-size:clamp(34px,4.4vw,54px);line-height:1.05;margin:20px 0 16px;max-width:18ch}
+.wbf .w-head .w-dek{font-size:clamp(18px,1.8vw,21px);color:var(--muted)}
+.wbf .w-hero figcaption,.wbf .w-note{text-align:center;font-size:20px}
+@media(max-width:420px){.wbf .w-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wbf .w-st{padding:10px}.wbf .w-st h4{font-size:18px}.wbf .w-st p{font-size:13.5px}}
+.wbf section.w-case,.wbf section.w-src{display:block}
+@media(max-width:600px){.wbf .w-hero figcaption,.wbf .w-note{font-size:17px}}
+/* same grid as the ARCC article: left-aligned in the page, text 68ch, every figure full content width */
+.wbf .w-head,.wbf .w-body,.wbf .w-hero{max-width:none;margin-inline:0;padding-inline:0}
+.wbf .w-head h1{font-size:clamp(38px,5vw,68px);max-width:16ch}
+.wbf .w-head .w-dek{max-width:44ch;font-size:clamp(19px,1.9vw,24px)}
+.wbf .w-body>*{max-width:726px}
+.wbf .w-body h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;margin-top:72px}
+.wbf .w-wide{width:100%;margin:36px 0;transform:none}
+.wbf .w-hero{padding-top:32px}
+.wbf .w-hero figcaption,.wbf .w-note,.wbf .w-back{text-align:left}
+.wbf .w-img{display:block;width:100%;height:auto}
+.wbf .w-hero figcaption{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:19px;margin-top:10px}
+/* light: feather the image edges so its paper melts into the page */
+:root:not([data-theme=dark]) .wbf .w-img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wbf .w-img{-webkit-mask-image:none;mask-image:none}}
+.wbf .w-st .w-img{-webkit-mask-image:none;mask-image:none}
+/* dark mode: invert the drawings and turn the hue back, then screen them onto the dark page so the paper disappears */
+:root[data-theme=dark] .wbf .w-img{filter:invert(1) hue-rotate(180deg) saturate(.45) brightness(1.08);mix-blend-mode:lighten}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wbf .w-img{filter:invert(1) hue-rotate(180deg) saturate(.45) brightness(1.08);mix-blend-mode:lighten}}
+.wbf .w-st{background:var(--bg)}
+.wbf .w-wall{background:none;border:0;padding:0}
+.wbf .w-body h2{max-width:none;text-wrap:balance}
+.wbf .w-body :is(p,li) em{font-family:inherit;font-size:inherit;font-style:italic}
+.wbf sup{line-height:0}
+.wbf .w-body>.w-wide,.wbf .w-body>.w-ready{max-width:none}
+.wbf .w-meta{justify-content:space-between}
+.wbf .w-head .rule{margin:16px 0 -10px}
+.wbf .w-head h1{margin-top:0}
+.wbf .w-body>*{max-width:820px}
+.wbf .w-body>.w-wide,.wbf .w-body>.w-ready,.wbf .w-hero{max-width:980px}
+.wbf .w-head .w-dek{max-width:820px}
+.wbf .w-head h1{max-width:820px}
+/* one centred reading column: text and figures share the same width */
+.wbf{max-width:840px;margin-inline:auto}
+.wbf .w-body>*,.wbf .w-body>.w-wide,.wbf .w-body>.w-ready,.wbf .w-hero,.wbf .w-head h1,.wbf .w-head .w-dek{max-width:none}
+.wbf .w-body :is(p,li){font-size:18px;line-height:1.6}
+.wbf .w-st p{font-size:14.5px;line-height:1.45}
+.wbf .w-wide>p.w-back{margin:22px 0 0}
+</style>

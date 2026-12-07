@@ -17,6 +17,7 @@ const mark = readFileSync(`${root}/design/b3-02-chromatic-flow.traced.svg`, 'utf
 
 const cards = {
   default: { kicker: 'Engineering leader and architect · Berlin', title: 'Martin Schmidt', sub: 'Platforms, identity and access, and the teams behind them. Lately: agentic architecture.' },
+  workshop: { kicker: 'Writing · Software factory', title: 'Build a workshop first', sub: 'Before you build a software factory: sharpen the tools before you add a station.' },
   arcc: { kicker: 'Writing · Agentic architecture', title: 'A thinking tool for designing agents', sub: 'ARCC: CRC cards, grown up for agents.' },
 };
 

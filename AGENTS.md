@@ -10,6 +10,7 @@ Martin Schmidt's personal website: home, writing, projects, CV. Astro (static) w
 - Legal texts (imprint, privacy, disclaimer) are small popovers in `src/components/Legal.astro`, opened from the footer (popover API, no JS needed; `/#imprint`, `/#privacy`, `/#disclaimer` open one). Keep them short. The imprint email `me@schmidthappens.de` is the one allowed contact address on the site. Imprint deliberately shows postcode and city only, no street (owner's decision). Update privacy when the site adds anything that processes data (embeds, analytics, forms, third-party requests). Disclaimer is own wording, modelled on common templates (no third-party text that requires attribution).
 - The repo is public: no personal contact data beyond the imprint, no employer-internal details, no secrets in code, docs or commit messages.
 - Commits: conventional commits (`feat:`, `fix:`, `docs:`, `content:`, `style:`), no ticket id.
+- Articles share one layout and one type scale: a centred column (`--article-w`), text and figures the same width, two columns only where text sits next to a card. Sizes, spacing and accent colours come from the article tokens in `src/styles/variant.css` (`--fs-*`, `--lh-body`, `--article-*` spacing, `--accent`, `--tint`, `--card`). Do not hard-code font sizes or colours in an article page; add or change a token instead. Headings get one serif italic accent word (`<em>`) in the heading colour. Sources are numbered superscript footnotes with a `Notes` list at the end (`ol.fine.refs`, `↩` back links).
 
 ## Structure
 

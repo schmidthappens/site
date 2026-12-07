@@ -8,6 +8,13 @@
   --lime:#E0A84A;--on-lime:#183D2B;--hi:#183D2B;--btn:#183D2B;--on-btn:#FBF6EE;
   --shadow:none;--shadow-hover:0 10px 30px rgb(24 61 43 / 8%);--grain-o:0;
   --r-xl:28px;
+  /* article tokens: shared by every article page */
+  --article-w:840px;--article-gap:clamp(64px,8vw,112px);
+  --article-top:clamp(16px,3vw,40px);--article-meta-gap:56px;--article-rule-gap:30px;--article-lede-gap:28px;
+  --fs-h1:clamp(40px,4.4vw,60px);--fs-h2:clamp(32px,4.4vw,52px);--fs-h3:24px;
+  --fs-lede:clamp(18px,1.6vw,21px);--fs-body:18px;--lh-body:1.6;
+  --fs-quote:clamp(22px,2.4vw,28px);--fs-caption:18px;--fs-label:15px;--fs-fine:14px;
+  --accent:var(--ink);--tint:var(--mist);--card:var(--sheet);
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){
   --bg:#0D2418;--paper:#123222;--sheet:#123222;--raised:#123222;--line:#244A33;--well:#1A3A2A;
@@ -370,17 +377,42 @@ html:has(nav.toc){scroll-padding-top:calc(10px + var(--bar-h,56px) + 70px)}
   .linetree .face,.lx-face-m{animation:lx-face-in 1.1s cubic-bezier(.2,.7,.1,1) .15s both}
 }
 @keyframes lx-face-in{from{opacity:0;transform:scale(.97)}}
-.tryout{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--muted);margin:0}
+.tryout{font-family:var(--serif);font-style:italic;font-size:var(--fs-caption);color:var(--muted);margin:0}
 
 /* ARCC: one centred reading column like the workshop article; two columns only where text sits next to a card */
-.acol{width:100%;max-width:840px;margin-inline:auto;display:flex;flex-direction:column;gap:var(--gap)}
+.acol{width:100%;max-width:var(--article-w);margin-inline:auto;display:flex;flex-direction:column;gap:var(--article-gap)}
 .acol .hero{gap:40px 48px}
 .acol .head h2,.acol .prose,.acol footer{max-width:none}
 .acol .head{grid-template-columns:minmax(0,1fr)}
 .acol .split{grid-template-columns:minmax(0,1fr)}
 .acol #origin .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:760px){.acol #origin .split{grid-template-columns:minmax(0,1fr)}}
-.acol .prose p,.acol section>p:not([class]){font-size:18px;line-height:1.6}
+.acol .prose p,.acol section>p:not([class]){font-size:var(--fs-body);line-height:var(--lh-body)}
 .acol .item{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 40px}
-.acol .hero h1{font-size:clamp(40px,4.4vw,60px)}
-.acol .hero .lede{font-size:clamp(18px,1.6vw,21px)}
+
+/* Shared article typography: ARCC (.acol) and workshop (.wbf) use the same scale */
+html body :is(.acol .hero,.wbf .w-head) h1{font-size:var(--fs-h1);line-height:.98}
+html :is(.acol .hero .lede,.wbf .w-head .w-dek){font-size:var(--fs-lede);color:var(--muted);line-height:1.55}
+html :is(.acol,.wbf) h3:not(.item h3,.cards h3){font-size:var(--fs-h3);line-height:1.3}
+html :is(.acol .prose,.acol section>p:not([class]),.wbf .w-body) :is(p,li):not(footer *),
+html .acol section>p:not([class]){font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text)}
+html body :is(.acol,.wbf) :is(p,li) em{font-family:inherit;font-size:inherit;font-style:italic;color:inherit}
+html :is(.acol .note,.wbf .w-quote){font-family:var(--serif);font-style:italic;font-weight:400;font-size:var(--fs-quote);line-height:1.3;color:var(--ink);border:0;padding:0;max-width:none}
+html body :is(.acol,.wbf) figcaption,html body .wbf :is(.w-note,.w-back,.w-hero figcaption){font-family:var(--serif);font-style:italic;font-size:var(--fs-caption);color:var(--muted)}
+/* section opener: thin rule, small label, then the heading (as ARCC's .head) */
+html .wbf .w-body>h2:not(footer *){border-top:1px solid var(--line);padding-top:26px}
+html .wbf .w-body h2 .w-n{display:block;font-family:inherit;font-size:var(--fs-label);font-weight:400;color:var(--muted);letter-spacing:0;vertical-align:baseline;margin:0 0 16px}
+html body .acol .head p{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text)}
+html body .acol .head h2,html body .wbf .w-body h2{font-size:var(--fs-h2)}
+html body .acol .head .idx{font-size:var(--fs-label)}
+html body :is(.acol,.wbf) footer :is(li,p){font-size:var(--fs-fine)}
+/* article head: same spacing nav → meta → rule → title → lede on every article */
+html body :is(.acol .hero,.wbf .w-head){padding-top:var(--article-top)}
+html body .acol .hero{row-gap:var(--article-meta-gap)}
+html body .acol .hero .top{margin-bottom:0}
+html body .acol .hero .rule{margin-bottom:var(--article-rule-gap)}
+html body .acol .hero .lede{margin-top:var(--article-lede-gap)}
+html body .wbf .w-head{gap:0}
+html body .wbf .w-head .rule{margin:var(--article-meta-gap) 0 var(--article-rule-gap)}
+html body .wbf .w-head h1{margin:0}
+html body .wbf .w-head .w-dek{margin:var(--article-lede-gap) 0 0}

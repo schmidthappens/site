@@ -22,7 +22,7 @@ const jsonLd = {
 <Base title={a.title} description={a.summary} og="workshop" type="article" published={a.date} jsonLd={jsonLd}>
 <div class="wbf">
 <section class="w-head">
-  <div class="w-meta article-meta"><span><a href="/writing/">Writing</a> / {a.topic}</span><span><time datetime={a.date}>{fmtDate(a.date)}</time> · {a.minutes} min read · {a.status}</span></div>
+  <div class="w-meta article-meta"><span><a href="/writing/">Writing</a> / {a.topic}</span><span><time datetime={a.date}>{fmtDate(a.date)}</time> · {a.minutes} min read{a.status && ` · ${a.status}`}</span></div>
   <div class="rule"></div>
   <h1>Before you build a software factory, build a <em>workshop</em></h1>
   <p class="w-dek">Everyone is talking about AI software factories. But if you automate and parallelize before the simple workflow is clear, you mostly scale the mess.</p>

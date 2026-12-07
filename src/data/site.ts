@@ -46,7 +46,6 @@ export const articles: Article[] = [
     date: '2026-12-07',
     minutes: 12,
     topic: 'Software factory',
-    status: 'Draft',
   },
   {
     slug: 'arcc',

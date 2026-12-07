@@ -12,6 +12,8 @@ import ship from '../../assets/articles/workshop-ship.webp';
 import sharpen from '../../assets/articles/workshop-sharpen.webp';
 import drawers from '../../assets/articles/workshop-drawers.webp';
 import toolwall from '../../assets/articles/workshop-toolwall.webp';
+import board from '../../assets/articles/workshop-factory-board.png';
+import audit from '../../assets/articles/workshop-factory-audit.png';
 import { site, articles, fmtDate } from '../../data/site';
 const a = articles.find((x) => x.slug === 'workshop-before-factory')!;
 const jsonLd = {
@@ -85,6 +87,10 @@ const jsonLd = {
 <li><strong>Ship.</strong> A pull request gets created.</li>
 </ol>
 <p>In between, I sit at the handoffs as the human and decide whether a workpiece may move on.</p>
+<figure class="w-shot">
+<Image src={board} alt="Factory dashboard with a board of five columns: Intake, Work, Review, Your move and Done. Each job card shows its review stations; one job waits for approval with a copyable approve command." widths={[840, 1680, 2400]} sizes="(max-width: 900px) 100vw, 840px" />
+<figcaption>The same stations on my factory's board. One job is waiting for me at a handoff. Demo jobs, real dashboard.</figcaption>
+</figure>
 <p>That sounds trivial. But I've noticed: the clearer I keep these stations and their tools in mind, the better my optimizations get. And the more I optimize without that picture in my head, the more I end up building in places that aren't the actual problem.</p>
 <p>I'll show you one of those places further down.</p>
 
@@ -128,6 +134,10 @@ const jsonLd = {
 <h3>My own blunt-tool moment</h3>
 <p>I fell into exactly this trap myself. My review station had four reviewers: UX, UI, security and code. But I had the feeling they weren't catching everything – especially when the build did more than the spec had asked for.</p>
 <p>So I added a fifth one: a change auditor, whose job was to check what had actually changed against what was requested.</p>
+<figure class="w-shot">
+<Image src={audit} alt="Change auditor report with verdict CHANGES. The spec's acceptance criteria are mapped to evidence, and a major scope finding says the build also restyled the home page, which the spec puts out of scope." widths={[780, 1560, 2200]} sizes="(max-width: 900px) 100vw, 780px" />
+<figcaption>A change auditor report: the spec is covered, but the build did more than asked. Back to the workbench. Demo job, real report format.</figcaption>
+</figure>
 <p>It did find things. And every finding sent the workpiece back to the build station. More findings, more loops, more waiting.</p>
 <p>Looking back, the auditor was a good measuring instrument but a poor permanent station. It showed me <em>where</em> the problem was – but it caught it at the end of the line, when the work was already done. The problem itself started much earlier, in two places:</p>
 <ul>
@@ -313,4 +323,8 @@ const jsonLd = {
 .wbf .w-body>footer{margin-top:72px}
 .wbf .w-body footer li{margin:0}
 .wbf .w-body ul.w-checks{padding-left:0}
+.wbf figure.w-shot{margin:36px 0;max-width:none}
+.wbf .w-shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line,rgba(0,0,0,.12));box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
+.wbf .w-shot figcaption{margin-top:14px}
+.wbf .w-case figure.w-shot{margin:28px 0}
 </style>

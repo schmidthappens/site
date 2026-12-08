@@ -31,12 +31,12 @@ const jsonLd = {
 </section>
 <figure class="w-hero" style="margin-block:0">
 <Image src={hero} alt="Sketch of a tidy workshop with a tool wall and workbench, an arrow labelled first, then, and a faded factory whose conveyor belt runs off the page" widths={[720, 1125, 1600, 2172]} sizes="(max-width: 1240px) 100vw, 1125px" loading="eager" fetchpriority="high" class="w-heroimg w-img" />
-<figcaption>First the workshop. Then, maybe, the factory.</figcaption>
+<figcaption>The workshop comes first. The factory may come later.</figcaption>
 </figure>
 
 <article class="w-body">
 <p>I'm building my own software factory right now. And I keep catching myself optimizing: one more reviewer, a bit more prompt tuning, another idea for running two agents in parallel.</p>
-<p>What easily gets lost along the way: you first have to keep the simple workflow in front of your eyes. Which stations are there? Which tool hangs where? What moves from where to where? Just like in a workshop.</p>
+<p>Along the way I tend to lose sight of the basics. You first have to keep the simple workflow in front of your eyes. Which stations are there? Which tool hangs where? What moves from where to where? Just like in a workshop.</p>
 <p>Only once that workflow is clear does it pay off to automate and parallelize it. Before that, you're just automating the mess.</p>
 
 <h2 id="factory-fever"><span class="w-n">(01)</span>Factory <em>fever</em></h2>
@@ -51,7 +51,7 @@ const jsonLd = {
 <p><strong>Atelier before factory.</strong> And then there's Armin Ronacher's talk <a href="https://ai.engineer/code/2026/talks/armin-ronacher">"The Software Atelier"</a> at AI Engineer CODE 2026.<sup><a href="#fn3" id="r3" aria-label="Note 3">3</a></sup> One of his slides is titled "Before the factory, the atelier" – which is pretty much the title of this post, and he said it first. His point: most of us haven't yet learned to use these tools well in the workshop. Agents should be like power tools for an artist – raising the ambition and quality of the work, not the number of pieces produced. And the real bottleneck isn't the machine, it's human attention: he started 141 projects with agents, but kept caring for only ten to fifteen of them.</p>
 <p>I agree with Ronacher on the order:</p>
 <blockquote class="w-quote">The workshop isn't the opposite of the factory. It's its prerequisite.</blockquote>
-<p>I'm after the same thing he is: <em>quality</em>. But his atelier gets there through the artist – taste, ambition, attention. What I keep running into in my own factory is the more mundane route: <em>order and sharp tools</em>. Stations, sorted tools, a workflow you can see, and the discipline to sharpen what you have before adding more. Less art studio, more bike shop. That's the side of the workshop this post is about: what it actually looks like when you set one up, and how it raises quality before you automate anything.</p>
+<p>I'm after the same thing he is: <em>quality</em>. But his atelier gets there through the artist – taste, ambition, attention. What I keep running into in my own factory is the more mundane route: <em>order and sharp tools</em>. Stations, sorted tools, a workflow you can see, and the discipline to sharpen what you have before adding more. That's the side of the workshop this post is about: what it actually looks like when you set one up, and how it raises quality before you automate anything.</p>
 
 <figure class="w-wide" style="margin-block:36px">
 <Image src={stages} alt="Sketch of three buildings in a row – workshop, manufactory, factory – with an arrow beneath" widths={[720, 1125, 1600, 2172]} sizes="(max-width: 1240px) 100vw, 1125px" class="w-img" />
@@ -89,14 +89,14 @@ const jsonLd = {
 <p>In between, I sit at the handoffs as the human and decide whether a workpiece may move on.</p>
 <figure class="w-shot">
 <Image src={board} alt="Factory dashboard, Build area. A sidebar lists the areas Overview, Build, Review and QA, Production and Maintenance. The header counts 2 jobs waiting on me, 3 in flight and 3 finished. The board has five columns: Intake with a spec in progress and two backlog items, Work, Review with one audit finding, Your move with a spec approval and a ship command to copy, and Done. Each job card shows its review stations." widths={[840, 1680, 2400]} sizes="(max-width: 900px) 100vw, 840px" />
-<figcaption>The same stations on my factory's board. Two jobs wait for me at a handoff: a spec to approve and a finished job to ship. Demo jobs, real dashboard.</figcaption>
+<figcaption>The same stations on my factory's board. Two jobs wait for me at a handoff: a spec to approve and a finished job to ship. The jobs are demo data; the board is the one I use.</figcaption>
 </figure>
-<p>That sounds trivial. But I've noticed: the clearer I keep these stations and their tools in mind, the better my optimizations get. And the more I optimize without that picture in my head, the more I end up building in places that aren't the actual problem.</p>
+<p>That sounds trivial, but the clearer I keep these stations and their tools in mind, the better my optimizations get. And the more I optimize without that picture in my head, the more I end up building in places that aren't the actual problem.</p>
 <p>I'll show you one of those places further down.</p>
 
 <h2 id="sharpen-the-tools-before-you-add-a-station"><span class="w-n">(05)</span>Sharpen the tools before you add a <em>station</em></h2>
 <p>There's a second rule a good workshop follows, and it's one I have to remind myself of constantly: <strong>before you open a new station, make the existing ones better.</strong></p>
-<p>For me, this is where quality actually comes from. Not from more stations, but from better ones.</p>
+<p>For me, this is where quality actually comes from: better stations, not more of them.</p>
 <p>A carpenter doesn't buy a new machine because the cuts are sloppy. They sharpen the blade, adjust the fence, clean up the bench. Only when a station really runs well – and the work still keeps piling up somewhere – does a new one make sense.</p>
 <p>In an agentic workflow, the temptation runs the other way. Adding a station is cheap: one more agent, one more reviewer, one more step in the pipeline. Sharpening a tool is tedious: rewriting a prompt for the fifth time, trimming the context a skill gets, figuring out why a reviewer keeps flagging the same non-issue.</p>
 <p>But a new station on top of blunt tools doesn't fix anything. It adds another handoff, another place where context gets lost, another thing to review. Five mediocre reviewers aren't better than three sharp ones.</p>
@@ -126,9 +126,9 @@ const jsonLd = {
 </ul>
 <figure class="w-wide" style="margin-block:28px">
 <Image src={drawers} alt="Sketch of a row of workshop drawers with handwritten labels Java 21, gradlew build, Contract equals agreement, and one unlabeled drawer with a question mark" widths={[720, 1125, 1600, 2172]} sizes="(max-width: 1240px) 100vw, 1125px" class="w-img" />
-<figcaption class="w-note">Agents are new here every session. Label the drawers.</figcaption>
+<figcaption class="w-note">Labelled drawers: the version, the build command, the domain terms.</figcaption>
 </figure>
-<p>Where you can, don't just write it down – make it hard to get wrong: pin the version in the toolchain, ship a build wrapper, let the build fail on the wrong version. A rule that only lives in a README is an instruction. A rule in the build is enforced.</p>
+<p>Where you can, don't just write it down – make it hard to get wrong: pin the version in the toolchain, ship a build wrapper, let the build fail on the wrong version. An agent may skip a rule in the README. It can't skip one the build enforces.</p>
 
 <section class="w-case">
 <h3>My own blunt-tool moment</h3>
@@ -136,7 +136,7 @@ const jsonLd = {
 <p>So I added a fifth one: a change auditor, whose job was to check what had actually changed against what was requested.</p>
 <figure class="w-shot">
 <Image src={audit} alt="Change auditor report with verdict CHANGES. The spec's acceptance criteria are mapped to evidence, and a major scope finding says the build also restyled the home page, which the spec puts out of scope." widths={[780, 1560, 2200]} sizes="(max-width: 900px) 100vw, 780px" />
-<figcaption>A change auditor report: the spec is covered, but the build did more than asked. Back to the workbench. Demo job, real report format.</figcaption>
+<figcaption>A change auditor report: the spec is covered, but the build did more than asked. Back to the workbench. The job is demo data; the report format is the real one.</figcaption>
 </figure>
 <p>It did find things. And every finding sent the workpiece back to the build station. More findings, more loops, more waiting.</p>
 <p>Looking back, the auditor was a good measuring instrument but a poor permanent station. It showed me <em>where</em> the problem was – but it caught it at the end of the line, when the work was already done. The problem itself started much earlier, in two places:</p>
@@ -150,16 +150,15 @@ const jsonLd = {
   <div class="w-good"><b>auditor as a gauge</b>Sharper spec and build principles prevent drift. The auditor shows whether that works.</div>
 </div>
 <p>The auditor is still there – but its job has changed. It's no longer a gate the work has to pass. It's a gauge: it tells me whether the sharper tools upstream are doing their job.</p>
-<p>And so far, they are. This week, the builder got through to the reviewers with noticeably fewer loops. One week isn't proof, but it's the right signal.</p>
-<p>That's the difference in a nutshell. The auditor as an extra gate raised the number of loops. Sharper specs and build principles raise quality where the problem actually starts – and the auditor, as a gauge, shows whether it's working.</p>
+<p>And so far, they are. This week, the builder got through to the reviewers with noticeably fewer loops. One week is no proof yet.</p>
 </section>
 
 <h2 id="why-not-go-straight-to-the-factory"><span class="w-n">(06)</span>Why not go straight to the <em>factory?</em></h2>
 <h3>Complex systems grow out of simple ones</h3>
 <p>John Gall put it this way back in 1975, in what's now known as <em>Gall's Law</em><sup><a href="#fn4" id="r4" aria-label="Note 4">4</a></sup>: a complex system that works has always evolved from a simple system that worked. A complex system designed from scratch never works and can't be patched up to make it work.</p>
-<p>With AI, the temptation to ignore this rule is bigger than ever. You can design a complete factory architecture with Claude in an afternoon. It looks great – but it's a concept car, not a car you'd take grocery shopping.</p>
+<p>With AI, the temptation to ignore this rule is bigger than ever. You can design a complete factory architecture with Claude in an afternoon. It looks great on paper. It has never run.</p>
 <h3>Parallelizing multiplies the mess too</h3>
-<p>If a workflow is already unclear by hand, five parallel agents won't make it clearer. They'll just make it unclear faster. Mistakes that used to happen once now happen five times at once – and you pay for the tokens, too.</p>
+<p>If a workflow is already unclear by hand, five parallel agents won't make it clearer. Mistakes that used to happen once now happen five times at once – and you pay for the tokens, too.</p>
 <h3>The bottleneck moves</h3>
 <p>Almost every report on AI software factories ends up at the same point: agents produce pull requests faster than humans can responsibly review them. If you only speed up the build station, you create a traffic jam in front of review.</p>
 <p>In a workshop, you see this immediately: workpieces pile up in front of one station. In an automated pipeline, you only see it if you know where to look.</p>
